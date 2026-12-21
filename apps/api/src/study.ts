@@ -1,4 +1,4 @@
-import { FsrsScheduler } from './scheduler';
+import { RecordPort } from './learning/port';
 import {
   Body,
   Controller,
@@ -18,7 +18,7 @@ import { Counter } from 'prom-client';
 import { Repository } from './data';
 import { AdminGuard, type Actor } from './auth';
 import { wordSchema, resultSchema } from '../../../packages/validation';
-import { dayKey } from '../../../packages/utils/study';
+
 const attempts = new Counter({
   name: 'lingo_attempts_total',
   help: 'Completed exercises',
@@ -26,44 +26,16 @@ const attempts = new Counter({
 });
 @Injectable()
 export class StudyService {
-  constructor(private db: Repository, private scheduler: FsrsScheduler) {}
-  async record(userId: string, body: unknown) {
+  constructor(private db: Repository, private port: RecordPort) {}
+  async record(userId: string, body: unknown, requestId?: string) {
     const input = resultSchema.parse(body);
-    const day = dayKey(),
-      { wordId, rating, mode, seconds } = input;
-    const key = { userId, wordId };
-    await this.db.$transaction(async (tx) => {
-      await tx.$queryRaw`SELECT id FROM "User" WHERE id=${userId} FOR UPDATE`;
-      if (!(await tx.word.findFirst({ where: { id: wordId, active: true } })))
-        throw new NotFoundException();
-      const seen = await tx.attempt.findFirst({
-        where: { ...key, day },
-        select: { id: true },
-      });
-      if (rating !== undefined) {
-        const old = await tx.card.findUnique({ where: { userId_wordId: key } });
-        const next = this.scheduler.review(old?.memory, rating);
-        await tx.card.upsert({
-          where: { userId_wordId: key },
-          create: { ...key, ...next },
-          update: next,
-        });
-      }
-      await tx.attempt.create({ data: { userId, day, ...input } });
-      await tx.day.upsert({
-        where: { userId_day: { userId, day } },
-        create: { userId, day, count: 1, seconds },
-        update: {
-          count: { increment: seen ? 0 : 1 },
-          seconds: { increment: seconds },
-        },
-      });
-    });
-    attempts.inc({ mode });
+    const id = z.string().uuid().optional().parse(requestId);
+    if (await this.port.commit(userId, input, id))
+      attempts.inc({ mode: input.mode });
     return this.db.profile(userId);
   }
 }
-@Controller('api')
+@Controller(['api/v1', 'api'])
 export class StudyController {
   constructor(private db: Repository, private service: StudyService) {}
   @Get('words') list() {
@@ -76,7 +48,7 @@ export class StudyController {
     @Req() r: Actor,
     @Body() body: unknown
   ) {
-    return this.service.record(r.user.id, body);
+    return this.service.record(r.user.id, body, r.get('Idempotency-Key'));
   }
   @Put('saved/:id') @UseGuards(AuthGuard('jwt')) async save(
     @Req() r: Actor,
@@ -95,10 +67,13 @@ export class StudyController {
     return this.db.profile(key.userId);
   }
 }
-@Controller('api/admin')
+@Controller(['api/v1/admin', 'api/admin'])
 @UseGuards(AuthGuard('jwt'), AdminGuard)
 export class AdminController {
   constructor(private db: Repository) {}
+  @Get('activity') activity() {
+    return this.db.activity.findMany({ orderBy: { day: 'desc' }, take: 120 });
+  }
   @Get('overview') async overview() {
     const [words, users, total] = await Promise.all([
       this.db.word.findMany({ orderBy: { en: 'asc' } }),

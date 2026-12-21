@@ -1,11 +1,12 @@
 import { Injectable, OnModuleDestroy } from '@nestjs/common';
 import { PrismaClient } from '@prisma/client';
+import { redis } from '../../../packages/config/redis';
 import { Queue } from 'bullmq';
 @Injectable()
 export class Repository extends PrismaClient implements OnModuleDestroy {
   readonly jobs = new Queue('lingo', {
     connection: {
-      host: process.env.REDIS_HOST || 'localhost',
+      ...redis(),
       maxRetriesPerRequest: 1,
       enableOfflineQueue: false,
     },

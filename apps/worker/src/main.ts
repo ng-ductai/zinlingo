@@ -1,3 +1,6 @@
+import { createServer } from 'node:http';
+import { startEvents } from './events';
+import { redis } from '../../../packages/config/redis';
 import { log } from '../../../packages/config/log';
 import { Worker } from 'bullmq';
 import { PrismaClient } from '@prisma/client';
@@ -5,8 +8,8 @@ import { Client } from 'minio';
 const db = new PrismaClient();
 const storage = new Client({
   endPoint: process.env.S3_HOST || 'localhost',
-  port: 9000,
-  useSSL: false,
+  port: Number(process.env.S3_PORT || 9000),
+  useSSL: process.env.S3_TLS === 'true',
   accessKey: process.env.MINIO_ROOT_USER!,
   secretKey: process.env.MINIO_ROOT_PASSWORD!,
 });
@@ -22,7 +25,7 @@ const worker = new Worker(
     return key;
   },
   {
-    connection: { host: process.env.REDIS_HOST || 'localhost' },
+    connection: redis(),
     concurrency: 1,
   }
 );
@@ -32,7 +35,35 @@ worker.on('completed', (job) =>
 worker.on('failed', (job, e) =>
   log('worker', { event: 'failed', job: job?.id, error: e.name })
 );
-process.on('SIGTERM', async () => {
-  await worker.close();
+worker.on('error', (e) =>
+  log('worker', { event: 'worker.error', error: e.name })
+);
+const events = startEvents(db);
+let closing = false;
+const probe = createServer(async (req, res) => {
+  if (req.url === '/live') return res.end('ok');
+  if (req.url !== '/ready') {
+    res.statusCode = 404;
+    return res.end();
+  }
+  try {
+    if (
+      closing ||
+      !events.consumer.isRunning() ||
+      !worker.isRunning() ||
+      (await worker.client).status !== 'ready'
+    )
+      throw Error();
+    await db.$queryRawUnsafe('SELECT 1');
+    res.end('ready');
+  } catch {
+    res.statusCode = 503;
+    res.end('unavailable');
+  }
+}).listen(4001);
+process.once('SIGTERM', async () => {
+  closing = true;
+  probe.close();
+  await Promise.all([worker.close(), events.close()]);
   await db.$disconnect();
 });

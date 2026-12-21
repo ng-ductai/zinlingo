@@ -1,0 +1,30 @@
+name: Build release images
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+  packages: write
+jobs:
+  images:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: node --test tests/*.test.mjs
+      - uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - name: Build and publish immutable source revision
+        env:
+          REGISTRY: ghcr.io/ng-ductai
+          TAG: ${{ github.sha }}
+        run: |
+          sh scripts/images.sh
+          for app in web api admin worker; do
+            docker push "$REGISTRY/lingo-$app:$TAG"
+          done

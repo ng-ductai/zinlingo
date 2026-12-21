@@ -1,0 +1,18 @@
+{
+  "$schema":"http://json-schema.org/draft-07/schema#",
+  "type":"object",
+  "required":["tag","registry","replicas","apiSecret","workerSecret","secureCookie"],
+  "properties":{
+    "tag":{"type":"string","pattern":"^[a-zA-Z0-9_][a-zA-Z0-9_.-]{0,127}$"},
+    "registry":{"type":"string","minLength":1},
+    "apiSecret":{"type":"string","minLength":1},
+    "workerSecret":{"type":"string","minLength":1},
+    "secureCookie":{"enum":["true","false"]},
+    "pullPolicy":{"enum":["Always","IfNotPresent","Never"]},
+    "replicas":{
+      "type":"object","required":["web","api","admin","worker"],
+      "propertyNames":{"enum":["web","api","admin","worker"]},
+      "additionalProperties":{"type":"integer","minimum":1}
+    }
+  }
+}

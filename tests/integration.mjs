@@ -7,11 +7,12 @@ async function request(
   status,
   body,
   cookie = '',
-  method = body ? 'POST' : 'GET'
+  method = body ? 'POST' : 'GET',
+  extra = {}
 ) {
   const r = await fetch(origin + '/api/' + path, {
     method,
-    headers: { origin, cookie, 'Content-Type': 'application/json' },
+    headers: { origin, cookie, ...extra, 'Content-Type': 'application/json' },
     body: JSON.stringify(body),
   });
   assert.equal(r.status, status, path + ' ' + r.status);
@@ -35,11 +36,31 @@ await request('login', 401, { ...credentials, password: 'invalid-value' });
 await request('admin/overview', 403, undefined, cookie);
 await request('results', 400, { mode: 'review', wordId, seconds: 5 }, cookie);
 await request('saved/' + wordId, 200, { saved: true }, cookie, 'PUT');
+const key = { 'Idempotency-Key': crypto.randomUUID() };
 const review = await request(
   'results',
   201,
   { mode: 'review', rating: 2, wordId, seconds: 6 },
-  cookie
+  cookie,
+  'POST',
+  key
+);
+const again = await request(
+  'v1/results',
+  201,
+  { mode: 'review', rating: 2, wordId, seconds: 6 },
+  cookie,
+  'POST',
+  key
+);
+assert.equal(again.data.days[0].seconds, 6);
+await request(
+  'v1/results',
+  409,
+  { mode: 'review', rating: 3, wordId, seconds: 6 },
+  cookie,
+  'POST',
+  key
 );
 assert.ok(review.data.cards[0].due);
 assert.ok(JSON.parse(review.data.cards[0].memory).reps >= 1);
@@ -84,3 +105,17 @@ for (let n = 0; n < 40; n++) {
 }
 assert.match(state.key || '', /^exports\//);
 console.log('API, RBAC, progress, export OK');
+
+let activity = [];
+for (let i = 0; i < 20; i++) {
+  activity = (await request('v1/admin/activity', 200, undefined, admin.cookie))
+    .data;
+  if (
+    activity.some((a) => a.mode === 'review') &&
+    activity.some((a) => a.mode === 'quiz')
+  )
+    break;
+  await sleep(1000);
+}
+assert.ok(activity.some((a) => a.mode === 'review' && a.total > 0));
+assert.ok(activity.some((a) => a.mode === 'quiz' && a.total > 0));

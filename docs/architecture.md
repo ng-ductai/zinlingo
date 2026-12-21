@@ -1,4 +1,4 @@
-# Lingo 2 · Quyết định kiến trúc
+# Lingo 3 · Quyết định kiến trúc
 
 ## Luồng dữ liệu
 
@@ -13,7 +13,7 @@ Trình duyệt gọi /api trên cùng origin. Nginx tách yêu cầu giao diện
 | packages/database | Prisma schema, seed và dữ liệu mẫu |
 | packages/ui, i18n, config, types, utils, validation | Thành phần và hợp đồng chia sẻ, nhập trực tiếp từ TypeScript |
 
-Backend là một ứng dụng NestJS với controller, service và Repository mở rộng PrismaClient, truyền phụ thuộc qua constructor. FsrsScheduler cô lập thư viện lịch ôn. HTTP và MinIO đóng vai trò adapter. Không có dịch vụ mạng riêng cho từng nghiệp vụ. Chỉ worker chạy tách tiến trình. Không có thanh toán hay chấm điểm AI.
+Backend tách StorageModule, IdentityModule, LearningModule và ContentAdminModule trong một ứng dụng NestJS với controller, service và Repository mở rộng PrismaClient, truyền phụ thuộc qua constructor. FsrsScheduler cô lập thư viện lịch ôn. HTTP và MinIO đóng vai trò adapter. Không có dịch vụ mạng riêng cho từng nghiệp vụ. Chỉ worker chạy tách tiến trình. Không có thanh toán hay chấm điểm AI.
 
 ## Dữ liệu
 
@@ -23,7 +23,7 @@ Không chuyển đổi tệp SQLite hoặc mật khẩu của MVP. Trước khi 
 
 ## Hợp đồng API
 
-Mọi thao tác ghi gửi Content-Type application/json và Origin trùng ORIGINS. Ngoài đăng ký, đăng nhập và danh sách từ, API dữ liệu yêu cầu cookie. Swagger hiển thị đường dẫn, xem payload cụ thể bên dưới.
+Đường dẫn /api trong bảng cũng có phiên bản /api/v1. GET /api/v1/admin/activity trả thống kê đã tổng hợp. Mọi thao tác ghi gửi Content-Type application/json và Origin trùng ORIGINS. Ngoài đăng ký, đăng nhập và danh sách từ, API dữ liệu yêu cầu cookie. Swagger hiển thị đường dẫn, xem payload cụ thể bên dưới.
 
 | Phương thức | Đường dẫn | Dữ liệu |
 | --- | --- | --- |

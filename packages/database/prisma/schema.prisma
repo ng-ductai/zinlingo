@@ -52,6 +52,8 @@ model Card {
  @@index([userId,due])
 }
 model Attempt {
+ requestId String?
+ @@unique([userId,requestId])
  id String @id @default(uuid())
  userId String
  wordId String
@@ -72,4 +74,23 @@ model Day {
  count Int
  seconds Int
  @@id([userId,day])
+}
+
+model Outbox {
+ id String @id
+ kind String
+ payload Json
+ createdAt DateTime @default(now())
+ sentAt DateTime?
+ @@index([sentAt,createdAt])
+}
+model ConsumedEvent {
+ id String @id
+ receivedAt DateTime @default(now())
+}
+model Activity {
+ day String
+ mode String
+ total Int @default(0)
+ @@id([day,mode])
 }

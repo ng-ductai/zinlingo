@@ -1,6 +1,14 @@
-# Lingo Web 2
+# Lingo Web 3
 
-Website tự học tiếng Anh với hai ứng dụng React, NestJS API, PostgreSQL và worker xuất dữ liệu. Kho mẫu có 40 từ thuộc 4 chủ đề. Nhánh rebuild/platform kế thừa bản MVP e99ec8c. SQLite cũ không tự chuyển sang PostgreSQL.
+Website tự học tiếng Anh với hai ứng dụng React, NestJS API, PostgreSQL và worker xuất dữ liệu. Kho mẫu có 40 từ thuộc 4 chủ đề. Nhánh feature/lingo-v3 kế thừa V2 (5494047). SQLite cũ không tự chuyển sang PostgreSQL.
+
+## V3 · Kiến trúc và vận hành
+
+- [Quyết định kiến trúc và cách tách service](docs/adr/001-boundaries.md)
+- [Triển khai Kubernetes bằng Helm, kiểm tra và rollback](docs/runbooks/kubernetes.md)
+- Bốn image riêng cho web, admin, API và worker được build từ các target của cùng Dockerfile. Docker Compose vẫn hỗ trợ phát triển cục bộ.
+- Client gọi /api/v1. Server giữ /api cũ. API và worker cung cấp /live, /ready. Worker xử lý sự kiện qua PostgreSQL outbox và BullMQ.
+- Bật tracing cục bộ bằng `OTEL_EXPORTER_OTLP_ENDPOINT=http://collector:4318 docker compose --profile monitoring up -d --build`. Xem Grafana → Explore → Tempo. Trace cục bộ mất khi tạo lại container.
 
 ## Bắt đầu trên Mac
 

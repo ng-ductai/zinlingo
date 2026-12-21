@@ -1,0 +1,5 @@
+registry: local
+tag: dev
+pullPolicy: Never
+secureCookie: "false"
+origins: "http://localhost:3000,http://localhost:3001"

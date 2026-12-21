@@ -1,0 +1,7 @@
+apiVersion: v2
+type: application
+name: lingo
+version: 3.0.0
+appVersion: "3.0.0"
+description: English learning web, admin, API and asynchronous worker
+kubeVersion: ">=1.25.0-0"

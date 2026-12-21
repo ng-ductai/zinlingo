@@ -1,3 +1,6 @@
+import { RecordPort } from './learning/port';
+import { PrismaRecordAdapter } from './learning/prisma';
+import { trace } from '@opentelemetry/api';
 import { FsrsScheduler } from './scheduler';
 import { log } from '../../../packages/config/log';
 import 'reflect-metadata';
@@ -57,7 +60,10 @@ class InputFilter implements ExceptionFilter {
 @Controller()
 class Health {
   constructor(private db: Repository) {}
-  @Get('health') async ready() {
+  @Get('live') live() {
+    return { ok: true };
+  }
+  @Get(['health', 'ready']) async ready() {
     await this.db.$queryRawUnsafe('SELECT 1');
     return { ok: true };
   }
@@ -65,22 +71,44 @@ class Health {
     res.type(register.contentType).send(await register.metrics());
   }
 }
+@Module({ providers: [Repository], exports: [Repository] })
+class StorageModule {}
 @Module({
   imports: [
+    StorageModule,
     PassportModule,
     JwtModule.register({ secret: secret(), signOptions: { expiresIn: '7d' } }),
+  ],
+  controllers: [AuthController],
+  providers: [SessionStrategy, AuthService, AdminGuard],
+  exports: [AdminGuard, PassportModule],
+})
+class IdentityModule {}
+@Module({
+  imports: [StorageModule, IdentityModule],
+  controllers: [StudyController],
+  providers: [
+    StudyService,
+    FsrsScheduler,
+    { provide: RecordPort, useClass: PrismaRecordAdapter },
+  ],
+})
+class LearningModule {}
+@Module({
+  imports: [StorageModule, IdentityModule],
+  controllers: [AdminController],
+})
+class ContentAdminModule {}
+@Module({
+  imports: [
+    StorageModule,
+    IdentityModule,
+    LearningModule,
+    ContentAdminModule,
     ThrottlerModule.forRoot([{ ttl: 60000, limit: 120 }]),
   ],
-  controllers: [Health, AuthController, StudyController, AdminController],
-  providers: [
-    FsrsScheduler,
-    Repository,
-    SessionStrategy,
-    StudyService,
-    AuthService,
-    AdminGuard,
-    { provide: APP_GUARD, useClass: ThrottlerGuard },
-  ],
+  controllers: [Health],
+  providers: [{ provide: APP_GUARD, useClass: ThrottlerGuard }],
 })
 class App {}
 async function main() {
@@ -99,6 +127,7 @@ async function main() {
   });
   app.use((req: Request, res: Response, next: NextFunction) => {
     const id = randomUUID();
+    const traceId = trace.getActiveSpan()?.spanContext().traceId;
     res.setHeader('X-Request-ID', id);
     res.setHeader('Cache-Control', 'no-store');
     const end = latency.startTimer();
@@ -107,6 +136,7 @@ async function main() {
       if (req.path.startsWith('/api/'))
         log('api', {
           id,
+          traceId,
           route: req.route?.path,
           method: req.method,
           status: res.statusCode,
@@ -125,7 +155,7 @@ async function main() {
     app,
     SwaggerModule.createDocument(
       app,
-      new DocumentBuilder().setTitle('Lingo API').setVersion('2').build()
+      new DocumentBuilder().setTitle('Lingo API').setVersion('3').build()
     )
   );
   await app.listen(4000, '0.0.0.0');

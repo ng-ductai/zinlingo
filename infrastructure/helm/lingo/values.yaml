@@ -1,0 +1,24 @@
+registry: ghcr.io/ng-ductai
+tag: "3.0.0"
+pullPolicy: IfNotPresent
+apiSecret: lingo-api-env
+workerSecret: lingo-worker-env
+origins: "https://learn.example.org,https://admin.example.org"
+secureCookie: "true"
+otlpEndpoint: ""
+replicas:
+  api: 1
+  worker: 1
+  web: 1
+  admin: 1
+ingress:
+  enabled: false
+  className: traefik
+  webHost: learn.example.org
+  adminHost: admin.example.org
+  tlsSecret: lingo-tls
+autoscaling:
+  enabled: false
+  min: 2
+  max: 6
+  cpu: 70

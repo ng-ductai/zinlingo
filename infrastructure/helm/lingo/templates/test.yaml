@@ -1,0 +1,29 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: {{ .Release.Name }}-test
+  annotations:
+    helm.sh/hook: test
+    helm.sh/hook-delete-policy: before-hook-creation,hook-succeeded
+spec:
+  restartPolicy: Never
+  automountServiceAccountToken: false
+  securityContext:
+    runAsNonRoot: true
+    runAsUser: 1000
+    seccompProfile: {type: RuntimeDefault}
+  containers:
+    - name: smoke
+      image: "{{ .Values.registry }}/lingo-api:{{ .Values.tag }}"
+      imagePullPolicy: {{ .Values.pullPolicy }}
+      securityContext:
+        allowPrivilegeEscalation: false
+        capabilities: {drop: ["ALL"]}
+      command: ["node","-e"]
+      args:
+        - |
+          const targets = ['api:4000/ready','api:4000/api/v1/words','web:3000/','admin:8080/','worker:4001/ready'];
+          Promise.all(targets.map(async target => {
+            const response = await fetch('http://{{ .Release.Name }}-'+target, {signal:AbortSignal.timeout(10000)});
+            if(!response.ok) throw Error(target+' '+response.status);
+          })).catch(error => { console.error(error.message); process.exitCode=1 });

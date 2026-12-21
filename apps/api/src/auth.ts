@@ -106,7 +106,7 @@ export class AuthService {
     return this.db.profile(account.id);
   }
 }
-@Controller('api')
+@Controller(['api/v1', 'api'])
 export class AuthController {
   constructor(private auth: AuthService, private db: Repository) {}
   @Throttle({ default: { limit: 8, ttl: 60000 } }) @Post('register') register(

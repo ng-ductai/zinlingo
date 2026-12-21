@@ -1,0 +1,23 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: lingo-bootstrap-v3
+spec:
+  backoffLimit: 1
+  template:
+    spec:
+      restartPolicy: Never
+      automountServiceAccountToken: false
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1000
+        seccompProfile: {type: RuntimeDefault}
+      containers:
+        - name: init
+          image: ghcr.io/ng-ductai/lingo-api:3.0.0
+          command: ["sh","-ec","node node_modules/prisma/build/index.js db push --skip-generate --schema packages/database/prisma/schema.prisma && node packages/database/seed.cjs"]
+          envFrom:
+            - secretRef: {name: lingo-bootstrap-env}
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities: {drop: ["ALL"]}

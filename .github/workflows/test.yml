@@ -3,6 +3,18 @@ on: [push, pull_request]
 permissions:
   contents: read
 jobs:
+  chart:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: azure/setup-helm@v4
+        with:
+          version: v3.17.3
+      - run: sh scripts/check-chart.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: lingo-kubernetes
+          path: dist/manifests/
   platform:
     runs-on: ubuntu-latest
     timeout-minutes: 35
