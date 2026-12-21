@@ -1,0 +1,400 @@
+:root {
+  --brand: #047857;
+  --bright: #059669;
+  --secondary: #4f46e5;
+  --accent: #f59e0b;
+  --bg: #f8fafc;
+  --ink: #0f172a;
+  --muted: #526377;
+  --panel: #fff;
+  --line: #dce5ea;
+  --active: #d8f5e8;
+  --s: 4px;
+  --r: 12px;
+  --large: 24px;
+  color-scheme: light;
+}
+:root[data-theme='dark'] {
+  --bg: #0d1725;
+  --ink: #edf5fb;
+  --muted: #aec1d5;
+  --line: #304457;
+  --panel: #172537;
+  --active: #125445;
+  color-scheme: dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root[data-theme='system'] {
+    --bg: #0d1725;
+    --ink: #edf5fb;
+    --muted: #aec1d5;
+    --line: #304457;
+    --panel: #172537;
+    --active: #125445;
+    color-scheme: dark;
+  }
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  color: var(--ink);
+  background: var(--bg);
+  font: 15px/1.6 'Be Vietnam Pro', system-ui, sans-serif;
+}
+h1,
+h2,
+p {
+  margin: 0 0 12px;
+}
+h1,
+h2,
+.logo,
+.big {
+  font-weight: 800;
+  letter-spacing: -0.035em;
+}
+h1 {
+  font-size: clamp(25px, 3vw, 36px);
+}
+h2 {
+  font-size: 22px;
+  margin-top: 26px;
+}
+.big,
+.goal h2 {
+  font-size: clamp(26px, 3vw, 36px);
+  line-height: 1.25;
+  margin: 14px 0;
+  overflow-wrap: anywhere;
+}
+p,
+small {
+  color: var(--muted);
+}
+small {
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  font-weight: 600;
+}
+header {
+  background: var(--panel);
+  border-bottom: 1px solid var(--line);
+}
+header section,
+main {
+  width: min(1180px, 94%);
+  margin: auto;
+  padding: 16px 0;
+}
+main {
+  padding: 28px 0 64px;
+}
+.logo {
+  font-size: 24px;
+  display: flex;
+  gap: 9px;
+  align-items: center;
+}
+.logo i {
+  font: 18px system-ui;
+  background: var(--brand);
+  color: white;
+  padding: 9px 11px;
+  border-radius: 14px 14px 14px 4px;
+}
+.row,
+nav,
+.tools {
+  display: flex;
+  gap: calc(2 * var(--s));
+  align-items: center;
+  flex-wrap: wrap;
+}
+nav {
+  margin: auto;
+}
+nav button {
+  border-color: transparent;
+}
+.spread {
+  justify-content: space-between;
+}
+button,
+input,
+select {
+  color: inherit;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.5;
+  padding: 11px 14px;
+  border-radius: var(--r);
+  cursor: pointer;
+  overflow-wrap: anywhere;
+}
+input {
+  display: block;
+  width: 100%;
+  cursor: text;
+  margin: 5px 0;
+}
+input[type='checkbox'] {
+  display: inline;
+  width: auto;
+}
+button:hover,
+.active {
+  background: var(--active);
+}
+button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+.primary {
+  color: white;
+  background: var(--brand);
+  border-color: transparent;
+}
+.primary:hover {
+  background: #065f46;
+}
+.tools > * {
+  padding: 9px;
+}
+.tools button {
+  max-width: 145px;
+}
+.box,
+dialog {
+  padding: 24px;
+  border-radius: var(--large);
+  background: var(--panel);
+  border: 1px solid var(--line);
+  color: var(--ink);
+}
+.hero,
+.grid4,
+.split {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: 1.85fr 1fr;
+}
+.grid4 {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.goal {
+  background: #d8f3e9 url('/hills.svg') right bottom/65% auto no-repeat;
+  color: #16382f;
+  padding: 36px;
+}
+.goal p,
+.goal small {
+  color: #24584a;
+}
+.goal progress {
+  width: 45%;
+  margin: 14px 0 24px;
+}
+.goal .primary {
+  display: block;
+  margin-bottom: 10px;
+  padding: 14px 20px;
+}
+.goal button:not(.primary) {
+  color: var(--ink);
+}
+progress {
+  display: block;
+  width: 100%;
+  accent-color: var(--bright);
+  height: 12px;
+  margin-top: 12px;
+}
+.tile {
+  text-align: left;
+  font-size: 17px;
+  font-weight: 700;
+  transition: transform 0.18s;
+}
+.tile:hover {
+  transform: translateY(-2px);
+  border-color: var(--brand);
+}
+.tile small,
+.ratings small {
+  display: block;
+  margin: 6px 0;
+}
+.tile i {
+  display: grid;
+  place-items: center;
+  font: 26px system-ui;
+  color: #134e4a;
+  background: #d7f5e9;
+  width: 46px;
+  height: 46px;
+  border-radius: 14px;
+  margin-bottom: 16px;
+}
+.tile:nth-child(2) i {
+  background: #ede9fe;
+  color: var(--secondary);
+}
+.tile:nth-child(3) i {
+  background: #ffe5d2;
+  color: #94311a;
+}
+.tile:nth-child(4) i {
+  background: #fff0bd;
+  color: #86570a;
+}
+.week {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-around;
+  text-align: center;
+}
+.week > div {
+  width: 13%;
+}
+.week > div > div {
+  background: var(--bright);
+  width: min(46px, 80%);
+  margin: 6px auto;
+  border-radius: 6px;
+}
+.stack {
+  display: grid;
+  gap: 10px;
+  margin: 16px 0;
+}
+.stack button span {
+  font-weight: 400;
+}
+dialog {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  width: min(500px, 94%);
+  max-height: 90vh;
+  text-align: center;
+  overflow: auto;
+}
+dialog::backdrop {
+  background: #112b2980;
+  backdrop-filter: blur(4px);
+}
+.x {
+  float: right;
+  padding: 4px 10px;
+  font-size: 20px;
+}
+fieldset {
+  border: 0;
+  min-width: 0;
+  margin: 0;
+  padding: 28px 0 0;
+  clear: both;
+}
+dialog .row {
+  margin: 18px 0;
+  justify-content: center;
+}
+dialog label {
+  text-align: left;
+}
+aside {
+  padding: 12px;
+  background: #fff2dc;
+  color: #8b4100;
+  border-radius: 12px;
+  margin: 12px 0;
+}
+.split {
+  grid-template-columns: 1fr 1.2fr;
+  align-items: start;
+}
+@media (max-width: 1080px) {
+  nav {
+    order: 4;
+    width: 100%;
+    justify-content: space-around;
+  }
+  .logo {
+    margin-right: auto;
+  }
+}
+@media (max-width: 850px) {
+  .hero,
+  .split {
+    grid-template-columns: 1fr;
+  }
+  .grid4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .goal {
+    background-size: min(54%, 400px);
+  }
+  .box {
+    padding: 18px;
+  }
+}
+@media (max-width: 600px) {
+  .row,
+  nav {
+    gap: 4px;
+  }
+  .logo {
+    font-size: 19px;
+  }
+  .logo i {
+    font-size: 12px;
+  }
+  .tools > * {
+    font-size: 12px;
+    padding: 8px 5px;
+  }
+  .tools button {
+    max-width: 76px;
+  }
+  nav button {
+    font-size: 12px;
+    padding: 9px 6px;
+  }
+  .goal {
+    background-size: 47%;
+  }
+  .goal h2 {
+    font-size: 24px;
+  }
+  .tile {
+    font-size: 15px;
+    padding: 14px;
+  }
+  .week {
+    padding: 8px;
+  }
+  .week small {
+    font-size: 10px;
+  }
+  .ratings button {
+    padding: 8px;
+  }
+  .spread strong {
+    font-size: 12px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tile:hover {
+    transform: none;
+  }
+}

@@ -1,14 +1,37 @@
 {
   "name": "lingo-web",
-  "version": "1.0.0",
   "private": true,
-  "type": "module",
-  "engines": {
-    "node": ">=24.14"
-  },
+  "packageManager": "pnpm@10.18.3",
   "scripts": {
-    "start": "node server/main.js",
-    "test": "node --test tests/*.test.*",
-    "dev": "node --watch server/main.js"
+    "generate": "prisma generate --schema packages/database/prisma/schema.prisma",
+    "initdb": "prisma db push --skip-generate --schema packages/database/prisma/schema.prisma && node packages/database/seed.cjs",
+    "build": "pnpm generate && turbo run build",
+    "dev": "pnpm generate && turbo run dev",
+    "test": "node --test tests/*.test.mjs",
+    "check": "pnpm generate && pnpm -r run check"
+  },
+  "dependencies": {
+    "@prisma/client": "6.19.0",
+    "zod": "^3.25.0"
+  },
+  "devDependencies": {
+    "prisma": "6.19.0",
+    "turbo": "^2.5.0",
+    "typescript": "5.9.3",
+    "@types/node": "^22",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "@types/passport-jwt": "^4",
+    "@types/express": "^5"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "@prisma/client",
+      "@prisma/engines",
+      "prisma",
+      "esbuild",
+      "sharp",
+      "unrs-resolver"
+    ]
   }
 }

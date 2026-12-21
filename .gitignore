@@ -4,3 +4,9 @@ data/
 node_modules/
 .DS_Store
 *.log
+!.env.example
+dist/
+.next/
+.turbo/
+*.tsbuildinfo
+storybook-static/

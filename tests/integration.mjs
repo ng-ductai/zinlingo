@@ -1,0 +1,86 @@
+import assert from 'node:assert/strict';
+import { randomBytes } from 'node:crypto';
+import { setTimeout as sleep } from 'node:timers/promises';
+const origin = 'http://localhost:3000';
+async function request(
+  path,
+  status,
+  body,
+  cookie = '',
+  method = body ? 'POST' : 'GET'
+) {
+  const r = await fetch(origin + '/api/' + path, {
+    method,
+    headers: { origin, cookie, 'Content-Type': 'application/json' },
+    body: JSON.stringify(body),
+  });
+  assert.equal(r.status, status, path + ' ' + r.status);
+  return {
+    data: await r.json(),
+    cookie: r.headers.get('set-cookie')?.split(';')[0],
+  };
+}
+const credentials = {
+  username: 'test_' + randomBytes(5).toString('hex'),
+  password: randomBytes(10).toString('hex'),
+};
+const { data: bank } = await request('words', 200);
+assert.ok(bank.length >= 40);
+const wordId = bank[0].id;
+await request('me', 401);
+const { cookie } = await request('register', 201, credentials);
+assert.ok(cookie);
+await request('register', 409, credentials);
+await request('login', 401, { ...credentials, password: 'invalid-value' });
+await request('admin/overview', 403, undefined, cookie);
+await request('results', 400, { mode: 'review', wordId, seconds: 5 }, cookie);
+await request('saved/' + wordId, 200, { saved: true }, cookie, 'PUT');
+const review = await request(
+  'results',
+  201,
+  { mode: 'review', rating: 2, wordId, seconds: 6 },
+  cookie
+);
+assert.ok(review.data.cards[0].due);
+assert.ok(JSON.parse(review.data.cards[0].memory).reps >= 1);
+assert.equal(review.data.cards[0].saved, true);
+const quiz = await request(
+  'results',
+  201,
+  { mode: 'quiz', correct: true, wordId, seconds: 2 },
+  cookie
+);
+assert.equal(quiz.data.days[0].count, 1);
+assert.equal(quiz.data.days[0].seconds, 8);
+await request('logout', 201, {}, cookie);
+await request('me', 401, undefined, cookie);
+const login = await request('login', 201, credentials);
+assert.equal(login.data.cards[0].wordId, wordId);
+const admin = await request('login', 201, {
+  username: 'admin',
+  password: process.env.ADMIN_PASSWORD,
+});
+await request('admin/overview', 200, undefined, admin.cookie);
+const item = { ...bank[0], en: credentials.username, active: false };
+const created = await request('admin/words', 201, item, admin.cookie);
+await request(
+  'admin/words/' + created.data.id,
+  200,
+  { ...item, vi: 'kiểm thử' },
+  admin.cookie,
+  'PUT'
+);
+assert.ok(
+  !(await request('words', 200)).data.some((w) => w.id === created.data.id)
+);
+const job = await request('admin/export', 201, {}, admin.cookie);
+let state;
+for (let n = 0; n < 40; n++) {
+  state = (
+    await request('admin/export/' + job.data.id, 200, undefined, admin.cookie)
+  ).data;
+  if (state.state === 'completed') break;
+  await sleep(1000);
+}
+assert.match(state.key || '', /^exports\//);
+console.log('API, RBAC, progress, export OK');

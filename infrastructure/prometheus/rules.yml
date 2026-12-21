@@ -1,0 +1,18 @@
+groups:
+  - name: lingo
+    rules:
+      - alert: APIUnavailable
+        expr: up{job="api"} == 0
+        for: 1m
+      - alert: HighServerErrorRate
+        expr: sum(rate(lingo_http_seconds_count{status=~"5.."}[5m])) / sum(rate(lingo_http_seconds_count[5m])) > 0.05
+        for: 5m
+      - alert: SlowHTTP
+        expr: histogram_quantile(0.95,sum by (le) (rate(lingo_http_seconds_bucket[5m]))) > 2
+        for: 5m
+      - alert: DatabaseUnavailable
+        expr: pg_up == 0 or up{job="database"} == 0
+        for: 1m
+      - alert: RedisUnavailable
+        expr: redis_up == 0 or up{job="redis"} == 0
+        for: 1m

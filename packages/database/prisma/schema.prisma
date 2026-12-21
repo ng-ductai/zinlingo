@@ -1,0 +1,75 @@
+generator client {
+ provider = "prisma-client-js"
+}
+datasource db {
+ provider = "postgresql"
+ url = env("DATABASE_URL")
+}
+enum Role {
+ STUDENT
+ ADMIN
+}
+model User {
+ id String @id @default(uuid())
+ username String @unique
+ password String
+ role Role @default(STUDENT)
+ sessions Session[]
+ cards Card[]
+ attempts Attempt[]
+ days Day[]
+ createdAt DateTime @default(now())
+}
+model Session {
+ id String @id @default(uuid())
+ userId String
+ user User @relation(fields:[userId], references:[id], onDelete:Cascade)
+ expires DateTime
+ @@index([expires])
+}
+model Word {
+ id String @id @default(uuid())
+ en String @unique
+ ipa String
+ vi String
+ example String
+ topic Int
+ active Boolean @default(true)
+ cards Card[]
+ attempts Attempt[]
+ @@index([active,topic])
+}
+model Card {
+ userId String
+ wordId String
+ user User @relation(fields:[userId],references:[id],onDelete:Cascade)
+ word Word @relation(fields:[wordId],references:[id])
+ saved Boolean @default(false)
+ due DateTime?
+ memory String?
+ days Int @default(0)
+ @@id([userId,wordId])
+ @@index([userId,due])
+}
+model Attempt {
+ id String @id @default(uuid())
+ userId String
+ wordId String
+ user User @relation(fields:[userId],references:[id],onDelete:Cascade)
+ word Word @relation(fields:[wordId],references:[id])
+ mode String
+ correct Boolean?
+ rating Int?
+ day String
+ seconds Int
+ createdAt DateTime @default(now())
+ @@index([userId,day])
+}
+model Day {
+ userId String
+ user User @relation(fields:[userId],references:[id],onDelete:Cascade)
+ day String
+ count Int
+ seconds Int
+ @@id([userId,day])
+}

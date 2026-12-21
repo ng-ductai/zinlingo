@@ -1,14 +1,27 @@
-name: Test
+name: Lingo CI
 on: [push, pull_request]
 permissions:
   contents: read
 jobs:
-  test:
+  platform:
     runs-on: ubuntu-latest
+    timeout-minutes: 35
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 24
-      - run: npm test
-      - run: node tests/smoke.js
+      - run: node --test tests/*.test.mjs
+      - run: node scripts/setup.mjs
+      - run: docker compose --profile monitoring config -q
+      - run: docker compose up -d --build
+      - run: |
+          curl -fsS --retry 20 --retry-connrefused --retry-delay 3 http://localhost:3000/api/words >/dev/null
+          node --env-file=.env tests/integration.mjs
+      - run: |
+          npm install --prefix /tmp/browser playwright
+          cp tests/browser.mjs /tmp/browser/
+          /tmp/browser/node_modules/.bin/playwright install --with-deps chromium
+          node --env-file=.env /tmp/browser/browser.mjs
+      - if: always()
+        run: docker compose down -v

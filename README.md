@@ -1,49 +1,53 @@
-# Lingo Web
+# Lingo Web 2
 
-Ứng dụng tự học tiếng Anh cho người Việt. Giao diện Việt và Anh, dữ liệu bài học gồm 40 từ chia thành 4 chủ đề. Bản dịch nghĩa từ vẫn là tiếng Việt khi chuyển giao diện sang tiếng Anh.
+Website tự học tiếng Anh với hai ứng dụng React, NestJS API, PostgreSQL và worker xuất dữ liệu. Kho mẫu có 40 từ thuộc 4 chủ đề. Nhánh rebuild/platform kế thừa bản MVP e99ec8c. SQLite cũ không tự chuyển sang PostgreSQL.
 
-## Chạy tại máy
+## Bắt đầu trên Mac
 
-Cài Node.js 24.14 trở lên. Không cần cài gói npm hay máy chủ SQL riêng.
+Cần Node.js 24 và Docker Compose v2 trở lên với daemon đang chạy. Nếu dùng Colima, khởi động Colima trước. Lần đầu cần Internet để tải các image và gói npm. Từ thư mục chứa compose.yaml chạy:
 
 ```sh
-npm test
-npm start
+node scripts/setup.mjs
+docker compose up -d --build
+docker compose ps -a
 ```
 
-Mở http://localhost:3000 bằng đúng tên miền này để API chấp nhận Origin. Nếu dùng 127.0.0.1, chạy `ORIGIN=http://127.0.0.1:3000 npm start`. Kiểm thử qua cổng TCP riêng bằng `node tests/smoke.js`. Dùng `npm run dev` khi sửa mã.
+Chỉ chạy setup một lần. Tệp .env được tạo với quyền 0600 và không ghi đè tệp cũ. Không đưa .env vào Git hoặc chia sẻ. Container init tạo schema, seed và kết thúc với mã 0 là bình thường. Xem tiến trình bằng `docker compose logs -f init api`. Mở bằng localhost để khớp Origin.
 
-## Học và lưu tiến độ
-
-- Khách học bằng localStorage. Khi đăng ký, dữ liệu tài khoản bắt đầu riêng, không ghi đè dữ liệu khách. Tên gồm 3–32 chữ cái Latin không dấu, số, gạch ngang hoặc gạch dưới. Mật khẩu 10–128 ký tự.
-- Bắt đầu buổi học để ôn thẻ đến hạn và học từ mới. Mục tiêu 15 từ khác nhau và 30 phút mỗi ngày. Thời gian được ước tính khi mở thẻ trong tab đang hiện. Ngày tính theo thiết bị.
-- Lại sau 10 phút, Khó sau 1 ngày, Tốt gấp đôi khoảng cũ (3–365 ngày), Dễ gấp ba (7–730 ngày). Đây là lịch ôn đơn giản. Quiz tính điểm riêng từng lượt. Luyện nói tự đối chiếu với giọng mẫu, không thu âm hay chấm điểm.
-- Chọn VI/EN để đổi ngôn ngữ. US/UK yêu cầu giọng đọc của trình duyệt. Phiên âm IPA trong dữ liệu là giọng Mỹ. Tìm kiếm bằng tiếng Anh hoặc nghĩa tiếng Việt có dấu.
-- Nếu hai tab cùng sửa, bản ghi cũ bị từ chối. Tải lại để nhận dữ liệu máy chủ. Thay đổi chưa lưu trên tab cũ sẽ mất.
-
-## Kiến trúc
-
-JavaScript chạy trên Node.js và trình duyệt. Mô hình monolith phân lớp phù hợp một máy chủ, ít tác vụ ghi đồng thời.
-
-| Thành phần | Trách nhiệm |
+| Địa chỉ | Chức năng |
 | --- | --- |
-| server/main.js | Khởi tạo và truyền Repository vào Service, Service vào HTTP handler |
-| server/http.js | Adapter HTTP, kiểm tra Origin, cookie, giới hạn 1 MiB và danh sách tệp công khai |
-| server/service.js | Đăng ký, scrypt, phiên 7 ngày, kiểm tra dữ liệu, giới hạn thử đăng nhập |
-| server/repository.js | Repository đóng gói SQL, SQLite WAL, cập nhật theo revision |
-| public/account.js | API client, hàng đợi ghi, tài khoản khách và thống kê |
-| public/app.js | Giao diện, lịch ôn và các hoạt động |
-| public/translations.js | Từ điển nhãn VI/EN và lựa chọn ngôn ngữ |
-| public/lessons.js | Nội dung tĩnh tin cậy, 10 dòng mỗi chủ đề, từ tiếng Anh là khóa |
+| http://localhost:3000 | Học khách hoặc đăng ký tài khoản |
+| http://localhost:3001 | Admin, tài khoản admin và ADMIN_PASSWORD trong .env |
+| http://localhost:4000/docs | Swagger, xem thêm docs/architecture.md |
+| http://localhost:4000/health | Kiểm tra API và kết nối PostgreSQL |
+| http://localhost:9001 | MinIO, tài khoản lingo-storage và MINIO_ROOT_PASSWORD |
+| http://localhost:3002 | Grafana khi bật monitoring, admin và GRAFANA_PASSWORD |
+| http://localhost:9090 | Prometheus khi bật monitoring |
 
-GET /api/me trả phiên hiện tại. POST /api/register và /api/login nhận name, password. PUT /api/state nhận name, revision và state. POST /api/logout thu hồi phiên. Mọi thao tác ghi dùng JSON cùng origin. Bảng users lưu một snapshot JSON cho mỗi tài khoản. Bảng sessions chỉ lưu hash token. Khi cần phân tích lịch sử chi tiết hoặc chạy nhiều máy chủ, nên tách bảng lượt học và chuyển Repository sang PostgreSQL.
+Bật giám sát bằng `docker compose --profile monitoring up -d --build`. Dừng toàn bộ bằng `docker compose --profile monitoring down`. Giữ các volume để dùng lại dữ liệu. Không thêm tùy chọn xóa volume khi còn dữ liệu cần giữ.
 
-## Design system
+## Sử dụng
 
-Token trong public/style.css. Nền paper, chữ ink, nội dung phụ muted, hành động brand, trạng thái chọn mint. Bo góc r-sm cho điều khiển và r-lg cho thẻ. Dùng system-ui, chữ nội dung 16px, tiêu đề co giãn 26–36px. Thành phần dùng chung gồm .primary, .box, .grid, .row, .list, dialog và progress. Màn hình nhỏ chuyển lưới sang hai cột, bảng mục tiêu sang một cột. Hỗ trợ focus bàn phím, nhãn trường nhập và thông báo trạng thái.
+- Trang Hôm nay có mục tiêu 30 phút, 15 thẻ, chuỗi ngày, từ tự đổi mỗi 15–120 phút và thống kê 7 ngày. Một từ được tính một lần mỗi ngày theo UTC+7. Thời gian ước lượng theo lượt hoàn thành, tối đa 300 giây mỗi câu.
+- Ôn thẻ tài khoản dùng ts-fsrs với 4 mức. Khách dùng khoảng ôn đơn giản và localStorage. Dữ liệu khách tách khỏi tài khoản, chưa có nhập dữ liệu cũ. Quiz 10 câu, nghe chép, tự đọc theo, tìm từ và lưu từ. Không chấm giọng nói.
+- VI/EN đổi ngôn ngữ giao diện học. US/UK yêu cầu giọng đọc trình duyệt. Phiên âm mẫu là giọng Mỹ. Nghĩa từ và trang quản trị là tiếng Việt.
+- Admin thêm, chỉnh sửa hoặc ẩn từ. Xuất JSON gửi job tới Redis. Worker ghi danh sách từ, không ghi thông tin người học, vào bucket lingo trong MinIO.
+- Prometheus lấy chỉ số API, PostgreSQL và Redis. Grafana có dashboard Lingo. Log JSON ứng dụng gửi qua Alloy vào Loki theo cơ chế best effort. Khi không bật monitoring, log vẫn ra stdout. Alertmanager có receiver nội bộ, chưa gửi cảnh báo ra email hay Telegram.
 
-## Triển khai
+## Phát triển và kiểm thử
 
-Cần Node.js và ổ đĩa bền vững cho data/. GitHub Pages chỉ phục vụ tệp tĩnh nên không chạy API này. Mặc định server chỉ lắng nghe loopback. Dùng reverse proxy HTTPS, đặt ORIGIN chính xác, ví dụ `ORIGIN=https://learn.example.org PORT=3000 npm start`. HOST có thể thay đổi theo hạ tầng. Sao lưu thư mục data khi đã dừng tiến trình hoặc dùng SQLite online backup. Không đưa dữ liệu lên Git.
+```sh
+node --test tests/*.test.mjs
+docker compose --profile monitoring config -q
+```
 
-Trước khi vận hành công khai, cấu hình giới hạn tần suất tại proxy theo IP thật (backend dùng địa chỉ kết nối trực tiếp), kiểm thử trình duyệt và tải, bổ sung khôi phục tài khoản và chính sách dữ liệu. Chỉ dùng bài học được kiểm duyệt vì giao diện tạo HTML từ dữ liệu tĩnh. Không có dịch máy, gia sư AI hay cổng thanh toán.
+Không cần cài dependencies cho hai bước này. Để phát triển trực tiếp cài pnpm 10.18.3 rồi chạy `pnpm install`, `pnpm check`, `pnpm build`. Cần cấu hình DATABASE_URL trỏ tới PostgreSQL khi dùng Prisma. Sau lần cài thành công, kiểm tra và commit pnpm-lock.yaml. Mở Storybook bằng `pnpm --filter @lingo/ui storybook`. Docker mặc định không mở cổng DB hoặc Redis ra máy chủ.
+
+GitHub Actions chạy kiểm thử đơn vị, dựng Docker, kiểm tra HTTP, quyền, lưu tiến độ, xuất MinIO và chạy Playwright trên desktop và mobile. Chỉ chạy tests/integration.mjs trên DB thử nghiệm riêng vì test tạo tài khoản, từ ẩn và bản xuất. Xem .github/workflows/test.yml.
+
+## Tài liệu và giới hạn
+
+- [Kiến trúc, API và checklist triển khai](docs/architecture.md)
+- [Design system](docs/design-system.md)
+- Docker Compose là cấu hình chạy thử cục bộ. Chưa có bộ migration production, reset mật khẩu, dịch máy, chấm phát âm AI, thanh toán hoặc tích hợp gửi cảnh báo ra bên ngoài.
+- Để tạo repo GitHub mới từ bản đã giải nén, khi GitHub CLI đã đăng nhập đúng ng-ductai, chạy `gh repo create ng-ductai/lingo-web --public` nếu repo chưa tồn tại, rồi `git push -u origin HEAD:main`. Không dùng force push. Nếu đã có repo chứa mã khác, đẩy nhánh riêng và mở pull request.

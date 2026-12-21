@@ -1,0 +1,282 @@
+[
+  {
+    "en": "morning",
+    "ipa": "ˈmɔrnɪŋ",
+    "vi": "buổi sáng",
+    "example": "I go for a walk every morning.",
+    "topic": 0
+  },
+  {
+    "en": "breakfast",
+    "ipa": "ˈbrekfəst",
+    "vi": "bữa sáng",
+    "example": "What do you have for breakfast?",
+    "topic": 0
+  },
+  {
+    "en": "early",
+    "ipa": "ˈɝli",
+    "vi": "sớm",
+    "example": "I wake up early on weekdays.",
+    "topic": 0
+  },
+  {
+    "en": "usually",
+    "ipa": "ˈjuʒuəli",
+    "vi": "thường xuyên",
+    "example": "We usually eat at home.",
+    "topic": 0
+  },
+  {
+    "en": "coffee",
+    "ipa": "ˈkɔfi",
+    "vi": "cà phê",
+    "example": "Would you like some coffee?",
+    "topic": 0
+  },
+  {
+    "en": "kitchen",
+    "ipa": "ˈkɪtʃən",
+    "vi": "nhà bếp",
+    "example": "The cups are in the kitchen.",
+    "topic": 0
+  },
+  {
+    "en": "ready",
+    "ipa": "ˈredi",
+    "vi": "sẵn sàng",
+    "example": "Are you ready to go?",
+    "topic": 0
+  },
+  {
+    "en": "quiet",
+    "ipa": "ˈkwaɪət",
+    "vi": "yên tĩnh",
+    "example": "My street is quiet at night.",
+    "topic": 0
+  },
+  {
+    "en": "neighbor",
+    "ipa": "ˈneɪbɚ",
+    "vi": "hàng xóm",
+    "example": "My neighbor has a little dog.",
+    "topic": 0
+  },
+  {
+    "en": "evening",
+    "ipa": "ˈivnɪŋ",
+    "vi": "buổi tối",
+    "example": "See you this evening.",
+    "topic": 0
+  },
+  {
+    "en": "ticket",
+    "ipa": "ˈtɪkɪt",
+    "vi": "vé",
+    "example": "How much is a train ticket?",
+    "topic": 1
+  },
+  {
+    "en": "station",
+    "ipa": "ˈsteɪʃən",
+    "vi": "nhà ga",
+    "example": "Is the station near here?",
+    "topic": 1
+  },
+  {
+    "en": "luggage",
+    "ipa": "ˈlʌɡɪdʒ",
+    "vi": "hành lý",
+    "example": "Can I leave my luggage here?",
+    "topic": 1
+  },
+  {
+    "en": "flight",
+    "ipa": "flaɪt",
+    "vi": "chuyến bay",
+    "example": "Our flight leaves at noon.",
+    "topic": 1
+  },
+  {
+    "en": "passport",
+    "ipa": "ˈpæspɔrt",
+    "vi": "hộ chiếu",
+    "example": "May I see your passport?",
+    "topic": 1
+  },
+  {
+    "en": "journey",
+    "ipa": "ˈdʒɝni",
+    "vi": "hành trình",
+    "example": "Have a safe journey.",
+    "topic": 1
+  },
+  {
+    "en": "platform",
+    "ipa": "ˈplætfɔrm",
+    "vi": "sân ga",
+    "example": "The train leaves from platform five.",
+    "topic": 1
+  },
+  {
+    "en": "arrive",
+    "ipa": "əˈraɪv",
+    "vi": "đến nơi",
+    "example": "When will we arrive?",
+    "topic": 1
+  },
+  {
+    "en": "explore",
+    "ipa": "ɪkˈsplɔr",
+    "vi": "khám phá",
+    "example": "Let's explore the old town.",
+    "topic": 1
+  },
+  {
+    "en": "abroad",
+    "ipa": "əˈbrɔd",
+    "vi": "ở nước ngoài",
+    "example": "I want to study abroad.",
+    "topic": 1
+  },
+  {
+    "en": "meeting",
+    "ipa": "ˈmitɪŋ",
+    "vi": "cuộc họp",
+    "example": "The meeting starts at ten.",
+    "topic": 2
+  },
+  {
+    "en": "deadline",
+    "ipa": "ˈdedlaɪn",
+    "vi": "hạn chót",
+    "example": "Can we extend the deadline?",
+    "topic": 2
+  },
+  {
+    "en": "schedule",
+    "ipa": "ˈskedʒul",
+    "vi": "lịch trình",
+    "example": "Let me check my schedule.",
+    "topic": 2
+  },
+  {
+    "en": "project",
+    "ipa": "ˈprɑdʒekt",
+    "vi": "dự án",
+    "example": "We finished the project yesterday.",
+    "topic": 2
+  },
+  {
+    "en": "client",
+    "ipa": "ˈklaɪənt",
+    "vi": "khách hàng",
+    "example": "The client called this morning.",
+    "topic": 2
+  },
+  {
+    "en": "report",
+    "ipa": "rɪˈpɔrt",
+    "vi": "báo cáo",
+    "example": "Please send me the report.",
+    "topic": 2
+  },
+  {
+    "en": "colleague",
+    "ipa": "ˈkɑliɡ",
+    "vi": "đồng nghiệp",
+    "example": "My colleague speaks French.",
+    "topic": 2
+  },
+  {
+    "en": "prepare",
+    "ipa": "prɪˈper",
+    "vi": "chuẩn bị",
+    "example": "We need to prepare for the meeting.",
+    "topic": 2
+  },
+  {
+    "en": "improve",
+    "ipa": "ɪmˈpruv",
+    "vi": "cải thiện",
+    "example": "How can we improve our service?",
+    "topic": 2
+  },
+  {
+    "en": "feedback",
+    "ipa": "ˈfidbæk",
+    "vi": "ý kiến phản hồi",
+    "example": "Thank you for your feedback.",
+    "topic": 2
+  },
+  {
+    "en": "suggest",
+    "ipa": "səˈdʒest",
+    "vi": "đề xuất",
+    "example": "What do you suggest?",
+    "topic": 3
+  },
+  {
+    "en": "agree",
+    "ipa": "əˈɡri",
+    "vi": "đồng ý",
+    "example": "I agree with you.",
+    "topic": 3
+  },
+  {
+    "en": "explain",
+    "ipa": "ɪkˈspleɪn",
+    "vi": "giải thích",
+    "example": "Can you explain that again?",
+    "topic": 3
+  },
+  {
+    "en": "repeat",
+    "ipa": "rɪˈpit",
+    "vi": "nhắc lại",
+    "example": "Could you repeat the question?",
+    "topic": 3
+  },
+  {
+    "en": "invite",
+    "ipa": "ɪnˈvaɪt",
+    "vi": "mời",
+    "example": "Let's invite them to dinner.",
+    "topic": 3
+  },
+  {
+    "en": "prefer",
+    "ipa": "prɪˈfɝ",
+    "vi": "thích hơn",
+    "example": "I prefer tea to coffee.",
+    "topic": 3
+  },
+  {
+    "en": "perhaps",
+    "ipa": "pɚˈhæps",
+    "vi": "có lẽ",
+    "example": "Perhaps we can meet tomorrow.",
+    "topic": 3
+  },
+  {
+    "en": "instead",
+    "ipa": "ɪnˈsted",
+    "vi": "thay vào đó",
+    "example": "Let's walk instead.",
+    "topic": 3
+  },
+  {
+    "en": "promise",
+    "ipa": "ˈprɑmɪs",
+    "vi": "hứa",
+    "example": "I promise to call you.",
+    "topic": 3
+  },
+  {
+    "en": "confident",
+    "ipa": "ˈkɑnfədənt",
+    "vi": "tự tin",
+    "example": "I feel confident when I speak English.",
+    "topic": 3
+  }
+]
