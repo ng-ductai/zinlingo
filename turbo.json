@@ -1,6 +1,7 @@
 {
   "tasks": {
     "build": {
+      "env": ["API_INTERNAL"],
       "outputs": [".next/**", "!.next/cache/**", "dist/**"],
       "inputs": ["$TURBO_DEFAULT$", "$TURBO_ROOT$/packages/**"]
     },

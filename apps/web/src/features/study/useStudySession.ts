@@ -59,7 +59,9 @@ export function useStudySession() {
   const today = p.days.find((d) => d.day === dayKey(0, now));
   const day = (n: number) => p.days.find((d) => d.day === dayKey(n, now))?.count || 0;
   let streak = 0;
-  for (let n = day(0) ? 0 : 1; day(n); n++) streak++;
+  const activeDay = (n: number) =>
+    p.days.some((d) => d.day === dayKey(n, now) && (d.seconds > 0 || d.count > 0));
+  for (let n = activeDay(0) ? 0 : 1; activeDay(n); n++) streak++;
   const x = queue[i];
   const featured =
     words[(Math.floor(now / 60000 / prefs.interval) * 17 + offset) % words.length];

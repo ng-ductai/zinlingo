@@ -20,6 +20,7 @@ export class Repository extends PrismaClient implements OnModuleDestroy {
       where: { id },
       select: {
         username: true,
+        profileData: { select: { minutes: true } },
         role: true,
         cards: true,
         days: { orderBy: { day: 'desc' }, take: 365 },

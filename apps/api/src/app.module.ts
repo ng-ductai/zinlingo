@@ -1,3 +1,4 @@
+import { AcademyModule } from './modules/academy/academy.module';
 import { HealthService } from './common/health.service';
 import { Module } from '@nestjs/common';
 import { APP_GUARD } from '@nestjs/core';
@@ -12,6 +13,7 @@ import { Health } from './common/health.controller';
   imports: [
     StorageModule,
     IdentityModule,
+    AcademyModule,
     LearningModule,
     ContentAdminModule,
     BillingModule,

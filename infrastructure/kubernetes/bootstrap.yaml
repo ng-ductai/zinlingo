@@ -1,7 +1,7 @@
 apiVersion: batch/v1
 kind: Job
 metadata:
-  name: lingo-bootstrap-v4
+  name: lingo-bootstrap-v6
 spec:
   backoffLimit: 1
   template:
@@ -14,7 +14,7 @@ spec:
         seccompProfile: {type: RuntimeDefault}
       containers:
         - name: init
-          image: ghcr.io/ng-ductai/lingo-api:4.0.0
+          image: ghcr.io/ng-ductai/lingo-api:6.0.0
           command: ["sh","-ec","node node_modules/prisma/build/index.js migrate deploy --schema packages/database/prisma/schema.prisma && node packages/database/seed.cjs"]
           envFrom:
             - secretRef: {name: lingo-bootstrap-env}

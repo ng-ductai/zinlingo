@@ -51,7 +51,7 @@ async function main() {
     app,
     SwaggerModule.createDocument(
       app,
-      new DocumentBuilder().setTitle('Lingo API').setVersion('4').build()
+      new DocumentBuilder().setTitle('Lingo API').setVersion('6').build()
     )
   );
   await app.listen(Number(process.env.PORT || 4000), process.env.HOST || '0.0.0.0');

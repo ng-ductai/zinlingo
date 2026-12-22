@@ -1,4 +1,6 @@
-# Lingo Web V5
+# Lingo Web V6
+
+- Xem docs/runbooks/academy.md. Module academy sở hữu hồ sơ, danh mục và lịch sử. Hồ sơ học tập khác dữ liệu luyện từ.
 
 - apps/web và apps/admin chia theo tính năng. UI dùng hợp đồng chung trong packages/contracts và packages/api-client.
 - apps/api/src/modules chứa identity, learning, content và billing. Giữ giao dịch cấp quyền và trừ lượt trong PostgreSQL. Chỉ tách service khi có nhu cầu triển khai độc lập và đã thiết kế cơ chế đồng bộ dữ liệu.

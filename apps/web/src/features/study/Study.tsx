@@ -1,4 +1,5 @@
 'use client';
+import { Academy } from '../academy/Academy';
 import React from 'react';
 import { Plans } from '../plans/Plans';
 import { Button, Logo, Modal } from '../../../../../packages/ui';
@@ -206,10 +207,13 @@ export function Study() {
                 <small>{t('goal')}</small>
                 <h2>{t('title')}</h2>
                 <p>
-                  {Math.floor((today?.seconds || 0) / 60)}/30 {t('minute')} ·{' '}
-                  {today?.count || 0}/15 {t('cards')}
+                  {Math.floor((today?.seconds || 0) / 60)}/{p.profileData?.minutes || 30}{' '}
+                  {t('minute')} · {today?.count || 0}/15 {t('cards')}
                 </p>
-                <progress value={today?.seconds || 0} max="1800" />
+                <progress
+                  value={today?.seconds || 0}
+                  max={(p.profileData?.minutes || 30) * 60}
+                />
                 <Button
                   primary
                   onClick={() => {
@@ -276,7 +280,13 @@ export function Study() {
             </div>
           </>
         ) : tab === 2 && topic < 0 ? (
-          courses
+          <Academy
+            key={me.data?.username || 'guest'}
+            user={me.data?.username || ''}
+            lang={prefs.language}
+            login={() => open('login')}
+            speak={speak}
+          />
         ) : (
           <>
             {tab === 1 ? (
@@ -323,6 +333,15 @@ export function Study() {
               <>
                 <h2>{p.username}</h2>
                 <Button
+                  onClick={() => {
+                    open(null);
+                    setTab(2);
+                    setTopic(-1);
+                  }}
+                >
+                  {t('course')}
+                </Button>
+                <Button
                   onClick={() =>
                     run(async () => {
                       await api('logout', {});
@@ -343,6 +362,10 @@ export function Study() {
                   void run(async () => {
                     client.setQueryData(['me'], await api<Profile>(panel, data));
                     await bank.refetch();
+                    if (panel === 'register') {
+                      setTab(2);
+                      setTopic(-1);
+                    }
                     open(null);
                   });
                 }}

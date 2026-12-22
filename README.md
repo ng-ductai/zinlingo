@@ -1,6 +1,12 @@
-# Lingo Web 5.1
+# Lingo Web 6
 
 Website tự học tiếng Anh với hai ứng dụng React, NestJS API, PostgreSQL và worker xuất dữ liệu. Kho mẫu có 40 từ thuộc 4 chủ đề. V5 kế thừa V4 (e30ed43). SQLite cũ không tự chuyển sang PostgreSQL.
+
+## V6 · Giáo trình
+
+[Hướng dẫn học và nâng cấp](docs/runbooks/academy.md) · [Backlog Jira](docs/jira/backlog.csv) · [Báo cáo kiểm thử](docs/project/release-v6.md)
+
+Sáu cấp A1–C2, 18 bài mẫu, 54 phần luyện tập. Đăng nhập để lưu tiến độ từng câu và học lại.
 
 ## V5 · Công cụ phát triển
 

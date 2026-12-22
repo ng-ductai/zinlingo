@@ -32,10 +32,12 @@ jobs:
           curl -fsS --retry 20 --retry-connrefused --retry-delay 3 http://localhost:3000/api/words >/dev/null
           node --env-file=.env tests/integration/platform.mjs
           TEST_API=http://127.0.0.1:4000 node --env-file=.env tests/integration/checkout.mjs
+          TEST_API=http://127.0.0.1:4000 node tests/integration/academy.mjs
       - run: |
           npm install --prefix /tmp/browser playwright
-          cp tests/e2e/browser.mjs /tmp/browser/
+          cp tests/e2e/*.mjs /tmp/browser/
           /tmp/browser/node_modules/.bin/playwright install --with-deps chromium
           node --env-file=.env /tmp/browser/browser.mjs
+          node /tmp/browser/academy.mjs
       - if: always()
         run: docker compose down -v

@@ -20,6 +20,7 @@ import { Strategy } from 'passport-jwt';
 import { randomBytes, scrypt, timingSafeEqual } from 'node:crypto';
 import type { Request, Response } from 'express';
 import { Repository, secret } from '../../infrastructure/repository';
+import { z } from 'zod';
 import { credentials } from '../../../../../packages/validation';
 export type Actor = Request & {
   user: { id: string; role: string; sid: string };
@@ -93,6 +94,28 @@ export class AuthService {
     });
     return this.db.profile(account.id);
   }
+  async change(actor: Actor['user'], body: unknown) {
+    const { current, next } = z
+      .object({ current: credentials.shape.password, next: credentials.shape.password })
+      .strict()
+      .refine((v) => v.current !== v.next)
+      .parse(body);
+    const user = await this.db.user.findUniqueOrThrow({ where: { id: actor.id } });
+    const [salt, digest] = user.password.split(':');
+    if (!timingSafeEqual(await derive(current, salt), Buffer.from(digest, 'hex')))
+      throw new ForbiddenException();
+    const fresh = randomBytes(16).toString('hex');
+    const password = fresh + ':' + (await derive(next, fresh)).toString('hex');
+    await this.db.$transaction(async (tx) => {
+      const updated = await tx.user.updateMany({
+        where: { id: user.id, password: user.password },
+        data: { password },
+      });
+      if (!updated.count) throw new ConflictException();
+      await tx.session.deleteMany({ where: { userId: user.id, id: { not: actor.sid } } });
+    });
+    return { ok: true };
+  }
   profile(id: string) {
     return this.db.profile(id);
   }
@@ -114,6 +137,12 @@ export class AuthController {
     @Res({ passthrough: true }) res: Response
   ) {
     return this.auth.open(body, false, res);
+  }
+  @Throttle({ default: { limit: 5, ttl: 60000 } })
+  @UseGuards(AuthGuard('jwt'))
+  @Post('password')
+  change(@Req() r: Actor, @Body() data: unknown) {
+    return this.auth.change(r.user, data);
   }
   @UseGuards(AuthGuard('jwt')) @Get('me') me(@Req() r: Actor) {
     return this.auth.profile(r.user.id);

@@ -8,3 +8,30 @@
 .offer li{border-bottom:1px solid var(--line)}
 .offer.chosen{border:2px solid var(--brand)}
 @media(max-width:850px){.offers{grid-template-columns:1fr}nav{justify-content:center}}
+.academy,.ac-exercise{min-width:0;width:100%;margin:0}
+.academy{border:0;padding:0}
+.academy h2,.ac-exercise h2{margin:12px 0}
+.ac-tabs{margin:5px 0 22px}
+.ac-tabs button[aria-pressed=true]{color:var(--brand);border-color:var(--brand)}
+.ac-hero{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:28px 32px;color:white;background:radial-gradient(circle at 86% 110%,#127766 0 16%,transparent 16.2% 19%,#ffffff12 19.2% 23%,transparent 23.2%),linear-gradient(105deg,#073e3b,#086a57);border-radius:22px;margin-bottom:22px}
+.ac-hero small{color:#abf6d5}
+.ac-hero h2{max-width:640px;line-height:1.35}
+.ac-hero button{background:white;color:#075348}
+.ac-levels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.ac-card{padding:22px;text-align:left;display:flex;flex-direction:column;gap:12px;border-radius:20px;border-top:4px solid var(--tone);background:linear-gradient(145deg,color-mix(in srgb,var(--tone) 7%,var(--panel)),var(--panel) 68%)}
+.ac-card:hover{border-color:var(--tone);box-shadow:0 6px 22px #17394b12}
+.ac-card b,.ac-row>b{background:var(--tone,var(--brand));color:white;border-radius:14px;padding:10px 14px;font-size:21px}
+.ac-card strong{font-size:20px;letter-spacing:-.025em}
+.ac-desc{font-weight:400;color:var(--muted);flex:1}
+.ac-card .row{width:100%}
+.academy progress,.ac-exercise progress{accent-color:var(--tone,var(--brand));width:100%;height:9px}
+.ac-row,.ac-log{border-top:1px solid var(--line);padding:18px 0}
+.ac-row{display:grid;grid-template-columns:auto 1fr auto auto;gap:18px;align-items:center}
+.ac-row p{margin:0}.ac-row progress{width:65%}
+.ac-summary,.ac-form,.ac-exercise{overflow-wrap:anywhere}
+.ac-form,.ac-exercise{max-width:660px;margin:10px auto}
+.ac-exercise progress{margin:24px 0 12px}
+.academy summary,.ac-exercise summary{cursor:pointer;padding:12px 0;font-weight:600}
+.ac-form select{max-width:100%}
+@media(max-width:850px){.ac-levels{grid-template-columns:repeat(2,minmax(0,1fr))}.ac-row{grid-template-columns:auto 1fr}.ac-row>b{font-size:15px}}
+@media(max-width:560px){.ac-levels{grid-template-columns:1fr}.ac-hero{align-items:start;flex-direction:column;padding:22px}.ac-tabs{display:grid;grid-template-columns:1fr 1fr}.ac-tabs button{font-size:13px;padding:10px 4px}.ac-row{gap:10px}.ac-row small{max-width:90px}.ac-form{padding:16px}}

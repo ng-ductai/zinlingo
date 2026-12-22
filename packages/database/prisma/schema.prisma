@@ -10,6 +10,8 @@ enum Role {
  ADMIN
 }
 model User {
+ profileData LearnerProfile?
+ lessonRuns LessonRun[]
  purchases Purchase[]
  subscriptions Subscription[]
  counters UsageCounter[]
@@ -174,4 +176,24 @@ model CreditEntry {
  reason String
  createdAt DateTime @default(now())
  @@index([purchaseId])
+}
+
+model LearnerProfile {
+ userId String @id
+ user User @relation(fields:[userId], references:[id], onDelete:Cascade)
+ name String
+ level String
+ goal String
+ minutes Int
+}
+model LessonRun {
+ id String @id
+ userId String
+ user User @relation(fields:[userId], references:[id], onDelete:Cascade)
+ lesson String
+ answers Json
+ steps Int
+ score Int
+ updatedAt DateTime @updatedAt
+ @@index([userId,updatedAt])
 }

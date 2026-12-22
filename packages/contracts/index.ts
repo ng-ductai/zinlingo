@@ -15,6 +15,7 @@ export type Card = {
 };
 export type Day = { day: string; count: number; seconds: number };
 export type Profile = {
+  profileData?: { minutes: number } | null;
   username: string;
   role: 'ADMIN' | 'STUDENT';
   cards: Card[];
