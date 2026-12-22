@@ -1,0 +1,1 @@
+Follow root AGENTS.md and the closest applicable AGENTS.md. Read specs/004-billing before changing entitlement or order state. Use node scripts/boundaries.mjs and node --test tests/unit/*.test.mjs as fast checks.

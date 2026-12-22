@@ -1,2 +1,10 @@
 @import 'tailwindcss';
 @import '../../../packages/ui/theme.css';
+.offers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:24px 0}
+.offer{display:flex;flex-direction:column}
+.offer h2{margin-top:10px;font-size:28px}
+.offer strong{font-size:24px}
+.offer ul{flex:1;line-height:2.15;list-style:none;margin:12px 0 20px}
+.offer li{border-bottom:1px solid var(--line)}
+.offer.chosen{border:2px solid var(--brand)}
+@media(max-width:850px){.offers{grid-template-columns:1fr}nav{justify-content:center}}

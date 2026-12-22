@@ -6,7 +6,7 @@ import {
   retryDelay,
   type EventBus,
   type Completion,
-} from '../../../packages/events';
+} from '../../../packages/messaging';
 import { log } from '../../../packages/config/log';
 import { redis } from '../../../packages/config/redis';
 export function startEvents(db: PrismaClient) {

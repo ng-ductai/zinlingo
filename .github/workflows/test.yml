@@ -23,16 +23,18 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 24
-      - run: node --test tests/*.test.mjs
+      - run: node --test tests/unit/*.test.mjs
+      - run: node scripts/boundaries.mjs
       - run: node scripts/setup.mjs
       - run: docker compose --profile monitoring config -q
-      - run: docker compose up -d --build
+      - run: BILLING_MODE=sandbox docker compose up -d --build
       - run: |
           curl -fsS --retry 20 --retry-connrefused --retry-delay 3 http://localhost:3000/api/words >/dev/null
-          node --env-file=.env tests/integration.mjs
+          node --env-file=.env tests/integration/platform.mjs
+          TEST_API=http://127.0.0.1:4000 node --env-file=.env tests/integration/checkout.mjs
       - run: |
           npm install --prefix /tmp/browser playwright
-          cp tests/browser.mjs /tmp/browser/
+          cp tests/e2e/browser.mjs /tmp/browser/
           /tmp/browser/node_modules/.bin/playwright install --with-deps chromium
           node --env-file=.env /tmp/browser/browser.mjs
       - if: always()

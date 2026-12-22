@@ -1,116 +1,13 @@
-import { RecordPort } from './learning/port';
-import { PrismaRecordAdapter } from './learning/prisma';
-import { trace } from '@opentelemetry/api';
-import { FsrsScheduler } from './scheduler';
-import { log } from '../../../packages/config/log';
 import 'reflect-metadata';
-import {
-  Module,
-  Controller,
-  Get,
-  Res,
-  Catch,
-  ArgumentsHost,
-  ExceptionFilter,
-} from '@nestjs/common';
-import { NestFactory, APP_GUARD } from '@nestjs/core';
-import { JwtModule } from '@nestjs/jwt';
-import { PassportModule } from '@nestjs/passport';
-import {
-  ThrottlerGuard,
-  ThrottlerModule,
-  SkipThrottle,
-} from '@nestjs/throttler';
-import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger';
-import { ZodError } from 'zod';
-import { Prisma } from '@prisma/client';
+import { trace } from '@opentelemetry/api';
+import { log } from '../../../packages/config/log';
+import { NestFactory } from '@nestjs/core';
+import { SwaggerModule, DocumentBuilder } from '@nestjs/swagger';
 import { collectDefaultMetrics, register, Histogram } from 'prom-client';
 import type { Request, Response, NextFunction } from 'express';
 import { randomUUID } from 'node:crypto';
-import { Repository, secret } from './data';
-import {
-  SessionStrategy,
-  AuthController,
-  AuthService,
-  AdminGuard,
-} from './auth';
-import { StudyController, StudyService, AdminController } from './study';
-@Catch(ZodError, Prisma.PrismaClientKnownRequestError)
-class InputFilter implements ExceptionFilter {
-  catch(
-    err: ZodError | Prisma.PrismaClientKnownRequestError,
-    host: ArgumentsHost
-  ) {
-    const code =
-      err instanceof ZodError
-        ? 400
-        : err.code === 'P2002'
-        ? 409
-        : err.code === 'P2025'
-        ? 404
-        : 500;
-    host
-      .switchToHttp()
-      .getResponse<Response>()
-      .status(code)
-      .json({ statusCode: code });
-  }
-}
-@SkipThrottle()
-@Controller()
-class Health {
-  constructor(private db: Repository) {}
-  @Get('live') live() {
-    return { ok: true };
-  }
-  @Get(['health', 'ready']) async ready() {
-    await this.db.$queryRawUnsafe('SELECT 1');
-    return { ok: true };
-  }
-  @Get('metrics') async metrics(@Res() res: Response) {
-    res.type(register.contentType).send(await register.metrics());
-  }
-}
-@Module({ providers: [Repository], exports: [Repository] })
-class StorageModule {}
-@Module({
-  imports: [
-    StorageModule,
-    PassportModule,
-    JwtModule.register({ secret: secret(), signOptions: { expiresIn: '7d' } }),
-  ],
-  controllers: [AuthController],
-  providers: [SessionStrategy, AuthService, AdminGuard],
-  exports: [AdminGuard, PassportModule],
-})
-class IdentityModule {}
-@Module({
-  imports: [StorageModule, IdentityModule],
-  controllers: [StudyController],
-  providers: [
-    StudyService,
-    FsrsScheduler,
-    { provide: RecordPort, useClass: PrismaRecordAdapter },
-  ],
-})
-class LearningModule {}
-@Module({
-  imports: [StorageModule, IdentityModule],
-  controllers: [AdminController],
-})
-class ContentAdminModule {}
-@Module({
-  imports: [
-    StorageModule,
-    IdentityModule,
-    LearningModule,
-    ContentAdminModule,
-    ThrottlerModule.forRoot([{ ttl: 60000, limit: 120 }]),
-  ],
-  controllers: [Health],
-  providers: [{ provide: APP_GUARD, useClass: ThrottlerGuard }],
-})
-class App {}
+import { App } from './app.module';
+import { InputFilter } from './common/input.filter';
 async function main() {
   const app = await NestFactory.create(App);
   app.enableShutdownHooks();
@@ -144,8 +41,7 @@ async function main() {
     });
     if (
       !['GET', 'HEAD', 'OPTIONS'].includes(req.method) &&
-      (!origins.includes(req.headers.origin || '') ||
-        !req.is('application/json'))
+      (!origins.includes(req.headers.origin || '') || !req.is('application/json'))
     )
       return res.sendStatus(403);
     next();
@@ -155,9 +51,9 @@ async function main() {
     app,
     SwaggerModule.createDocument(
       app,
-      new DocumentBuilder().setTitle('Lingo API').setVersion('3').build()
+      new DocumentBuilder().setTitle('Lingo API').setVersion('4').build()
     )
   );
-  await app.listen(4000, '0.0.0.0');
+  await app.listen(Number(process.env.PORT || 4000), process.env.HOST || '0.0.0.0');
 }
 void main();

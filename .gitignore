@@ -10,3 +10,5 @@ dist/
 .turbo/
 *.tsbuildinfo
 storybook-static/
+next-env.d.ts
+playwright-report/

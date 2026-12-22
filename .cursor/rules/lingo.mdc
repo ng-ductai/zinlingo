@@ -1,0 +1,5 @@
+---
+description: Lingo workspace ownership and verification
+alwaysApply: true
+---
+Read AGENTS.md and the scoped guides for touched directories. Follow the feature workflow in .agents/workflows/feature.md. Keep billing simulation opt-in.

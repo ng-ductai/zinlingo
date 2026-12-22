@@ -61,6 +61,7 @@ services:
       redis: {condition: service_healthy}
     environment:
       <<: *database
+      BILLING_MODE: ${BILLING_MODE:-off}
       OTEL_SERVICE_NAME: lingo-api
       JWT_SECRET: ${JWT_SECRET:?}
       ORIGINS: ${ORIGINS:-http://localhost:3000,http://localhost:3001}

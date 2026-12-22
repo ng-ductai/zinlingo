@@ -10,6 +10,9 @@ enum Role {
  ADMIN
 }
 model User {
+ purchases Purchase[]
+ subscriptions Subscription[]
+ counters UsageCounter[]
  id String @id @default(uuid())
  username String @unique
  password String
@@ -93,4 +96,82 @@ model Activity {
  mode String
  total Int @default(0)
  @@id([day,mode])
+}
+
+enum OrderState {
+ PENDING
+ PAID
+ FAILED
+ REFUNDED
+}
+model Plan {
+ code String @id
+ title String
+ monthly Int
+ yearly Int
+ reviewLimit Int?
+ speakLimit Int?
+ credits Int @default(0)
+ active Boolean @default(true)
+ purchases Purchase[]
+ subscriptions Subscription[]
+}
+model Purchase {
+ id String @id @default(uuid())
+ userId String
+ user User @relation(fields:[userId],references:[id])
+ planCode String
+ plan Plan @relation(fields:[planCode],references:[code])
+ months Int
+ amount Int
+ currency String @default("VND")
+ provider String
+ requestId String
+ state OrderState @default(PENDING)
+ createdAt DateTime @default(now())
+ subscription Subscription?
+ events PaymentEvent[]
+ @@unique([userId,requestId])
+ @@index([userId,createdAt])
+}
+model Subscription {
+ purchaseId String @id
+ purchase Purchase @relation(fields:[purchaseId],references:[id])
+ userId String
+ user User @relation(fields:[userId],references:[id])
+ planCode String
+ plan Plan @relation(fields:[planCode],references:[code])
+ startsAt DateTime
+ endsAt DateTime
+ revokedAt DateTime?
+ credits CreditEntry[]
+ @@index([userId,endsAt])
+}
+model PaymentEvent {
+ id String @id
+ purchaseId String
+ purchase Purchase @relation(fields:[purchaseId],references:[id])
+ state OrderState
+ amount Int
+ currency String
+ actor String
+ createdAt DateTime @default(now())
+ @@unique([purchaseId,state])
+}
+model UsageCounter {
+ userId String
+ user User @relation(fields:[userId],references:[id],onDelete:Cascade)
+ day String
+ feature String
+ used Int @default(0)
+ @@id([userId,day,feature])
+}
+model CreditEntry {
+ id String @id @default(uuid())
+ purchaseId String
+ subscription Subscription @relation(fields:[purchaseId],references:[purchaseId])
+ delta Int
+ reason String
+ createdAt DateTime @default(now())
+ @@index([purchaseId])
 }

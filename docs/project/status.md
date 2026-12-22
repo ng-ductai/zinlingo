@@ -1,0 +1,8 @@
+# Lingo Web V4
+
+- apps/web và apps/admin chia theo tính năng. UI dùng hợp đồng chung trong packages/contracts và packages/api-client.
+- apps/api/src/modules chứa identity, learning, content và billing. Giữ giao dịch cấp quyền và trừ lượt trong PostgreSQL. Chỉ tách service khi có nhu cầu triển khai độc lập và đã thiết kế cơ chế đồng bộ dữ liệu.
+- apps/worker dùng Redis và BullMQ cho tác vụ xuất dữ liệu. Chưa cần Kafka hoặc RabbitMQ cho gói học.
+- Agent hỗ trợ lập trình đọc AGENTS.md và hướng dẫn gần mã nguồn nhất. Xem .agents/skills và .agents/workflows. Không có tác nhân AI chạy nền hay gia sư AI.
+- Free, Premium và Pro dùng giá mẫu. Trước khi mở bán cần tích hợp nhà cung cấp, xác minh webhook, đối soát giao dịch, xử lý hoàn tiền thật và kiểm thử khôi phục.
+- Chạy pnpm check, pnpm boundaries, pnpm test, pnpm test:billing và pnpm build trước khi phát hành. Xem docs/runbooks/billing.md trước khi nâng DB cũ.

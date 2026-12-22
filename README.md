@@ -1,9 +1,11 @@
-# Lingo Web 3
+# Lingo Web 4
 
-Website tự học tiếng Anh với hai ứng dụng React, NestJS API, PostgreSQL và worker xuất dữ liệu. Kho mẫu có 40 từ thuộc 4 chủ đề. Nhánh feature/lingo-v3 kế thừa V2 (5494047). SQLite cũ không tự chuyển sang PostgreSQL.
+Website tự học tiếng Anh với hai ứng dụng React, NestJS API, PostgreSQL và worker xuất dữ liệu. Kho mẫu có 40 từ thuộc 4 chủ đề. Nhánh feature/lingo-v4 kế thừa V3 (f5867af). SQLite cũ không tự chuyển sang PostgreSQL.
 
-## V3 · Kiến trúc và vận hành
+## V4 · Kiến trúc và vận hành
 
+- [Cấu trúc V4](docs/project/status.md) và [hướng dẫn AI Agent](AGENTS.md)
+- [Gói học, thanh toán mô phỏng và nâng cấp DB V3](docs/runbooks/billing.md). Mặc định tắt thanh toán. Đọc hướng dẫn trước khi chạy với dữ liệu cũ.
 - [Quyết định kiến trúc và cách tách service](docs/adr/001-boundaries.md)
 - [Triển khai Kubernetes bằng Helm, kiểm tra và rollback](docs/runbooks/kubernetes.md)
 - Bốn image riêng cho web, admin, API và worker được build từ các target của cùng Dockerfile. Docker Compose vẫn hỗ trợ phát triển cục bộ.
@@ -45,17 +47,17 @@ Bật giám sát bằng `docker compose --profile monitoring up -d --build`. D�
 ## Phát triển và kiểm thử
 
 ```sh
-node --test tests/*.test.mjs
+node --test tests/unit/*.test.mjs
 docker compose --profile monitoring config -q
 ```
 
 Không cần cài dependencies cho hai bước này. Để phát triển trực tiếp cài pnpm 10.18.3 rồi chạy `pnpm install`, `pnpm check`, `pnpm build`. Cần cấu hình DATABASE_URL trỏ tới PostgreSQL khi dùng Prisma. Sau lần cài thành công, kiểm tra và commit pnpm-lock.yaml. Mở Storybook bằng `pnpm --filter @lingo/ui storybook`. Docker mặc định không mở cổng DB hoặc Redis ra máy chủ.
 
-GitHub Actions chạy kiểm thử đơn vị, dựng Docker, kiểm tra HTTP, quyền, lưu tiến độ, xuất MinIO và chạy Playwright trên desktop và mobile. Chỉ chạy tests/integration.mjs trên DB thử nghiệm riêng vì test tạo tài khoản, từ ẩn và bản xuất. Xem .github/workflows/test.yml.
+GitHub Actions chạy kiểm thử đơn vị, dựng Docker, kiểm tra HTTP, quyền, lưu tiến độ, xuất MinIO và chạy Playwright trên desktop và mobile. Chỉ chạy tests/integration/platform.mjs trên DB thử nghiệm riêng vì test tạo tài khoản, từ ẩn và bản xuất. Xem .github/workflows/test.yml.
 
 ## Tài liệu và giới hạn
 
 - [Kiến trúc, API và checklist triển khai](docs/architecture.md)
 - [Design system](docs/design-system.md)
-- Docker Compose là cấu hình chạy thử cục bộ. Chưa có bộ migration production, reset mật khẩu, dịch máy, chấm phát âm AI, thanh toán hoặc tích hợp gửi cảnh báo ra bên ngoài.
+- Docker Compose là cấu hình chạy thử cục bộ. Chưa có reset mật khẩu, dịch máy, chấm phát âm AI, thanh toán thật hoặc tích hợp gửi cảnh báo ra bên ngoài.
 - Để tạo repo GitHub mới từ bản đã giải nén, khi GitHub CLI đã đăng nhập đúng ng-ductai, chạy `gh repo create ng-ductai/lingo-web --public` nếu repo chưa tồn tại, rồi `git push -u origin HEAD:main`. Không dùng force push. Nếu đã có repo chứa mã khác, đẩy nhánh riêng và mở pull request.

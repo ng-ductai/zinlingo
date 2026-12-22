@@ -1,4 +1,4 @@
-# Lingo 3 · Quyết định kiến trúc
+# Lingo 4 · Quyết định kiến trúc
 
 ## Luồng dữ liệu
 
@@ -11,9 +11,9 @@ Trình duyệt gọi /api trên cùng origin. Nginx tách yêu cầu giao diện
 | apps/api | NestJS, Passport JWT, guard quyền, DTO bằng Zod, Swagger, metrics |
 | apps/worker | Xử lý job export qua BullMQ, ghi JSON riêng tư lên MinIO |
 | packages/database | Prisma schema, seed và dữ liệu mẫu |
-| packages/ui, i18n, config, types, utils, validation | Thành phần và hợp đồng chia sẻ, nhập trực tiếp từ TypeScript |
+| packages/ui, i18n, config, contracts, api-client, design-tokens, utils, validation | Thành phần và hợp đồng chia sẻ, nhập trực tiếp từ TypeScript |
 
-Backend tách StorageModule, IdentityModule, LearningModule và ContentAdminModule trong một ứng dụng NestJS với controller, service và Repository mở rộng PrismaClient, truyền phụ thuộc qua constructor. FsrsScheduler cô lập thư viện lịch ôn. HTTP và MinIO đóng vai trò adapter. Không có dịch vụ mạng riêng cho từng nghiệp vụ. Chỉ worker chạy tách tiến trình. Không có thanh toán hay chấm điểm AI.
+Backend tách StorageModule, IdentityModule, LearningModule , ContentAdminModule và BillingModule trong một ứng dụng NestJS với controller, service và Repository mở rộng PrismaClient, truyền phụ thuộc qua constructor. FsrsScheduler cô lập thư viện lịch ôn. HTTP và MinIO đóng vai trò adapter. Không có dịch vụ mạng riêng cho từng nghiệp vụ. Chỉ worker chạy tách tiến trình. Billing mô phỏng giao dịch và quản lý quyền học. Xem [runbook](runbooks/billing.md).
 
 ## Dữ liệu
 
@@ -40,4 +40,4 @@ Không chuyển đổi tệp SQLite hoặc mật khẩu của MVP. Trước khi 
 
 ## Lộ trình vận hành
 
-Docker Compose dành cho máy phát triển. Trước khi mở Internet cần khóa phiên bản phụ thuộc bằng lockfile đã kiểm thử, thay db push bằng migration đã rà soát, TLS và SECURE_COOKIE=true, giới hạn origin, giới hạn đăng nhập theo IP thực ở proxy, backup và thử restore PostgreSQL, tài khoản MinIO riêng chỉ có quyền cần thiết. Đặt chính sách lưu log và xóa phiên hết hạn. Bảo vệ các cổng quản trị. Không triển khai công khai trực tiếp cấu hình mẫu.
+Docker Compose dành cho máy phát triển. Trước khi mở Internet cần kiểm thử migration trên bản sao, TLS và SECURE_COOKIE=true, giới hạn origin, giới hạn đăng nhập theo IP thực ở proxy, backup và thử restore PostgreSQL, tài khoản MinIO riêng chỉ có quyền cần thiết. Đặt chính sách lưu log và xóa phiên hết hạn. Bảo vệ các cổng quản trị. Không triển khai công khai trực tiếp cấu hình mẫu.
