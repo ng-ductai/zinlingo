@@ -1,4 +1,4 @@
-# Lingo Web 5
+# Lingo Web 5.1
 
 Website tự học tiếng Anh với hai ứng dụng React, NestJS API, PostgreSQL và worker xuất dữ liệu. Kho mẫu có 40 từ thuộc 4 chủ đề. V5 kế thừa V4 (e30ed43). SQLite cũ không tự chuyển sang PostgreSQL.
 
@@ -65,3 +65,7 @@ GitHub Actions chạy kiểm thử đơn vị, dựng Docker, kiểm tra HTTP, q
 - [Design system](docs/design-system.md)
 - Docker Compose là cấu hình chạy thử cục bộ. Chưa có reset mật khẩu, dịch máy, chấm phát âm AI, thanh toán thật hoặc tích hợp gửi cảnh báo ra bên ngoài.
 - Để tạo repo GitHub mới từ bản đã giải nén, khi GitHub CLI đã đăng nhập đúng ng-ductai, chạy `gh repo create ng-ductai/lingo-web --public` nếu repo chưa tồn tại, rồi `git push -u origin HEAD:main`. Không dùng force push. Nếu đã có repo chứa mã khác, đẩy nhánh riêng và mở pull request.
+
+## Quản lý sản phẩm
+
+[PRD](docs/product/prd.md) · [Roadmap](docs/product/roadmap.md) · [Thiết kế](docs/architecture/system-design.md) · [Giá](docs/business/pricing.md) · [Nhập Jira](docs/jira/README.md)

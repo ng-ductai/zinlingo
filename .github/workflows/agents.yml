@@ -16,6 +16,7 @@ jobs:
         with:
           node-version: 24
       - run: python3 scripts/ai/check.py
+      - run: python3 scripts/check-backlog.py
       - run: python3 scripts/ai/agent.py review "$(git merge-base HEAD "$BASE")"
         env:
           BASE: ${{ github.event.pull_request.base.sha || 'HEAD^' }}
