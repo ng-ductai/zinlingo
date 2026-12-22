@@ -10,7 +10,8 @@
     "test": "node --test tests/unit/*.test.mjs",
     "check": "pnpm generate && pnpm -r run check",
     "test:billing": "node tests/integration/billing.mjs",
-    "boundaries": "node scripts/boundaries.mjs"
+    "boundaries": "node scripts/boundaries.mjs",
+    "ai": "python3 scripts/ai/agent.py"
   },
   "dependencies": {
     "@prisma/client": "6.19.0",
@@ -40,5 +41,5 @@
       "unrs-resolver"
     ]
   },
-  "version": "4.0.0"
+  "version": "5.0.0"
 }

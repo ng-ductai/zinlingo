@@ -12,3 +12,11 @@ dist/
 storybook-static/
 next-env.d.ts
 playwright-report/
+
+.ai-local/
+.serena/
+graphify-out/
+.mcp.json
+.cursor/mcp.json
+.vscode/mcp.json
+__pycache__/

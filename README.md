@@ -1,6 +1,10 @@
-# Lingo Web 4
+# Lingo Web 5
 
-Website tự học tiếng Anh với hai ứng dụng React, NestJS API, PostgreSQL và worker xuất dữ liệu. Kho mẫu có 40 từ thuộc 4 chủ đề. Nhánh feature/lingo-v4 kế thừa V3 (f5867af). SQLite cũ không tự chuyển sang PostgreSQL.
+Website tự học tiếng Anh với hai ứng dụng React, NestJS API, PostgreSQL và worker xuất dữ liệu. Kho mẫu có 40 từ thuộc 4 chủ đề. V5 kế thừa V4 (e30ed43). SQLite cũ không tự chuyển sang PostgreSQL.
+
+## V5 · Công cụ phát triển
+
+[Xem hướng dẫn agent, MCP, Jira và benchmark](docs/agents.md). V5 giữ nguyên runtime và DB V4.
 
 ## V4 · Kiến trúc và vận hành
 

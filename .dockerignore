@@ -5,3 +5,10 @@
 **/.next
 **/.turbo
 data
+
+.ai-local/
+.serena/
+graphify-out/
+.mcp.json
+.cursor/mcp.json
+.vscode/mcp.json
