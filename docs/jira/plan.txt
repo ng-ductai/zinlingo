@@ -1,0 +1,201 @@
+# version | module | epic | persona | role | API | DB | prerequisites | relative priority
+6.1|release|Đối chiếu các phiên bản|Chủ sản phẩm|qa|GET /ready|Không đổi|-|High
+Đối chiếu V1 và V2|So sánh đăng nhập và thẻ ôn của e99ec8c với 5494047|Ghi rõ nguồn SQLite nào chưa chuyển, không giả định đã nhập|Tạo hồ sơ trùng tên trên hai DB
+Rà soát V3 và V4|Kiểm tra chart f5867af và quyền học e30ed43|Hai profile render được, chế độ off từ chối đơn|Duyệt đơn bằng tài khoản học viên
+Tái tạo môi trường V5|Dựng lại đồ thị từ e7568cb trong worktree riêng|Tra được BillingService, không có .env trong index|Xóa cache rồi lập lại chỉ mục
+Xác nhận V5.1 và V6|So backlog 232ce6e với luồng học ead54c8|Giữ đủ 79 ID cũ trong bảng đối chiếu và 18 bài mẫu|Mở lại một lượt học dở V6
+6.1|library|Kho học liệu dùng chung|Biên tập viên|database|GET /academy|Content, Edition, LessonRun|release|High
+Nâng DB V6|Chạy migration trên bản sao có lượt học dở|18 bản đầu hoạt động, mỗi lượt trỏ đúng mã @1|Chèn mã bài không tồn tại trước khi nâng
+Giữ đáp án theo phiên bản|Tra editionId của lượt trước khi chấm|Đổi đáp án bản mới vẫn chấm lượt cũ theo bản gốc|Gửi bản cũ khi bắt đầu lượt mới
+Bảo vệ bản công khai|Ràng buộc duy nhất theo mã bài đang active|Hai lần xuất bản đồng thời chỉ một lần thành công|Gửi hai request cùng version
+Kiểm tra gỡ nội dung|Ngừng liệt kê bản đã gỡ và giữ ảnh chụp lượt cũ|Bài biến mất trên cả hai danh mục, lịch sử còn đọc được|Tiếp tục lượt trước khi gỡ
+6.1|studio|CMS Lingo Studio|Biên tập viên|admin|POST /admin/studio|Content, ContentEvent|library|High
+Tạo nháp song ngữ|Gắn mã cố định, cấp độ, hai bộ đáp án và nguồn|Lưu được bản có một đáp án đúng mỗi nhóm|Hai lựa chọn giống nhau
+Soạn lời thoại|Thêm vai, mốc ms và hai ngôn ngữ cho từng dòng|Mốc đầu bằng 0, các dòng sau tăng dần|Gửi hai câu cùng mốc
+Duyệt kịch bản|Gửi duyệt, trả lại hoặc công bố bằng quyền admin|Từ chối đăng thẳng bản nháp, lưu người thao tác|Học viên gọi API phát hành
+Khôi phục bản trước|Nạp dữ liệu phiên bản cũ thành bản sửa|Sau khi duyệt tạo edition mới, bản cũ bất biến|Sửa trên tab đã lỗi thời
+6.1|media|Lingo Media và học theo tập|Học viên|frontend|GET /media|Edition|studio|High
+Hiển thị kịch bản|Đọc dữ liệu công bố có cờ Media|Danh sách chỉ có bản đang hoạt động và không lộ quyền nguồn|Tắt cờ Media rồi xuất bản lại
+Đọc phụ đề hai ngôn ngữ|Bật tắt tiếng Việt theo từng phiên|Ẩn dịch vẫn giữ văn bản tiếng Anh và mốc giờ|Kiểm tra tập một câu trên màn nhỏ
+Đi từ tập vào bài|Chuyển mã tập đến Giáo trình và kiểm tra phiên|Chọn đúng bài hoặc tiếp tục lượt dở khi có tài khoản|Khách đăng nhập trước khi học
+Xuất TXT và VTT|So sánh tên vai, mốc giờ và nội dung hai định dạng|Tệp UTF-8 đúng thứ tự, dòng cuối có điểm kết thúc|Kịch bản có dấu tiếng Việt và ký hiệu góc
+6.1|delivery|Jira và quy trình phát hành|Kỹ sư|devops|CI / Git|Không đổi|release|High
+Kiểm tra cây Jira|Kiểm tra ID và quan hệ Epic, Story, Subtask|Không có ID trùng hoặc cha xuất hiện sau con|Đảo ngược hai dòng liên quan
+Thử nhập Jira|Dùng một lô thử trên project trống|Các liên kết cha con khớp CSV sau nhập|Kiểm tra tên Subtask khác chính tả
+Xuất bản GitHub|Xác nhận chủ repo và nhánh trước thao tác push|SHA từ remote trùng bản được duyệt, không ghi đè lịch sử|Remote có commit độc lập
+Chuẩn bị CI|Chạy bộ test nâng cấp và kiểm tra quyền CMS|Lỗi migration hoặc sai quyền làm CI thất bại|Tạm dùng fixture trả HTTP 200 cho khách
+7.0|identity|Tài khoản học viên|Học viên|backend|POST /identity/recovery|User, Session, Recovery|library|High
+Xác thực email|Gửi liên kết một lần có hạn sử dụng|Email chỉ được đánh dấu sau xác nhận|Mở liên kết hết hạn
+Đặt lại mật khẩu|Phản hồi chung cho yêu cầu khôi phục|Mật khẩu cũ và các phiên cũ hết hiệu lực|Gửi cùng mã khôi phục lần hai
+Liên kết Google|Xác nhận danh tính trước khi ghép tài khoản|Giữ nguyên lịch sử của tài khoản đã liên kết|Email đã gắn với chủ khác
+Đồng bộ học thử|Xem trước dữ liệu khách và hỏi trước khi nhập|Nhập hai lần không nhân đôi thẻ hoặc lượt học|Ngắt mạng khi lưu
+7.0|hub|Trung tâm tám kỹ năng|Học viên|frontend|GET /hub|Course, Enrollment|library|High
+Chọn kỹ năng|Hiển thị tám thẻ theo trạng thái phát hành|Thẻ chưa mở có nhãn và không dẫn tới trang lỗi|Tài khoản chưa có lịch sử
+Tiếp tục gần nhất|Chọn lượt còn dở mới nhất theo thời điểm máy chủ|Quay lại đúng bài và bước chưa làm|Đổi thiết bị sau bước một
+Lọc khóa theo mục tiêu|Kết hợp CEFR với học giao tiếp, công việc hoặc thi|Đổi bộ lọc không ghi đè hồ sơ|Không có khóa phù hợp
+Gợi ý mục tiêu ngày|Hiện số phút còn lại và hoạt động ngắn|Đạt mục tiêu không hiển thị phút âm|Thay đổi mục tiêu giữa ngày
+7.0|curriculum|Quản lý khóa và bài|Biên tập viên|admin|PUT /admin/courses/{id}|Course, Unit, UnitItem|studio|High
+Tạo khóa đa ngôn ngữ|Tách ngôn ngữ học với ngôn ngữ UI|Hai khóa khác locale có đường dẫn riêng|Trùng slug trong một locale
+Sắp xếp chương|Lưu thứ tự trong một giao dịch|Tải lại giữ thứ tự bài đã chọn|Hai người sắp xếp cùng lúc
+Điều kiện mở bài|Khai báo bài tiên quyết|Bài chỉ mở khi đã đạt điều kiện hoặc được miễn|Tạo chu trình A phụ thuộc B và B phụ thuộc A
+Bảo toàn tiến độ|Cố định mẫu số theo phiên bản khóa đã đăng ký|Thêm bài mới không làm giảm tiến độ khóa cũ|Khóa trống không chia cho 0
+7.0|assets|Thư viện tài nguyên|Biên tập viên|backend|POST /admin/assets|Asset, AssetUse|studio|High
+Tải tệp riêng tư|Kiểm tra định dạng, dung lượng và checksum|Chỉ bản đã kiểm tra được gắn vào bài|Đổi đuôi tệp không hợp lệ
+Quản lý quyền nội dung|Ghi người cấp phép, kênh và ngày hết hạn|Từ chối công bố trên kênh ngoài giấy phép|Quyền hết hạn đúng ngày đăng
+Liên kết tài nguyên|Liệt kê bài và video đang tham chiếu tệp|Không xóa cứng khi còn nơi sử dụng|Tệp được hai bài cùng dùng
+Cấp URL tạm|Đối chiếu quyền xem trước khi ký|URL hết hạn không mở được, có thể xin URL mới|Học viên chưa mua khóa
+7.0|authoring|Nhập và kiểm duyệt hàng loạt|Biên tập viên|admin|POST /admin/imports|ImportRun, ImportRow|curriculum|Medium
+Xem trước CSV|Đọc UTF-8 và ánh xạ tiêu đề cột|Hiện số dòng hợp lệ và trùng mã|Dấu phẩy trong câu hội thoại
+Kiểm tra XLSX|Bỏ qua công thức, chặn ô sai định dạng|Báo số dòng, cột và lý do cụ thể|Workbook có nhiều sheet
+Duyệt theo lô|Chỉ đưa dòng người dùng chọn vào nháp|Nhập lại cùng lô không trùng nội dung|Mất kết nối sau khi ghi
+Xuất báo cáo lỗi|Cho tải dòng lỗi kèm hướng dẫn sửa|CSV an toàn khi mở bảng tính và giữ dấu|Nội dung bắt đầu bằng dấu bằng
+7.1|trainer|Sentence Trainer|Học viên|frontend|POST /practice/sentences|Sentence, Token, Attempt|curriculum|High
+Nhập từng từ|Dùng Space để sang ô và Backspace quay lại ô trống|Gõ liên tục không mất ký tự hay giật focus|Nhập bằng bộ gõ đang composition
+Điều chỉnh độ khó|Bốn mức từ gợi chữ đầu đến nhập tự do|Chế độ thử thách ẩn độ dài và giới hạn gợi ý|Đổi độ khó khi đã nhập nửa câu
+Phân tích màu và IPA|Hiện nhãn từ loại, IPA và nghĩa theo token|Đọc được loại từ ngay cả khi tắt màu|Token chưa có phiên âm
+Luyện dịch nhiều đáp án|Đối chiếu tập câu hợp lệ theo phiên bản|Đáp án tương đương được duyệt đều tính đúng|Câu đúng khác trật tự mẫu
+7.1|focus|Không gian học tập trung|Học viên|frontend|PUT /preferences/focus|StudyPreference|trainer|Medium
+Bật toàn màn hình|Giữ nội dung và vị trí gõ khi đổi chế độ|Thoát bằng bàn phím và tiếp tục bình thường|Trình duyệt từ chối fullscreen
+Phím tắt|Cho đổi phím phát lại, nộp, gợi ý và làm lại|Không bắt phím điều hướng khi đang sửa chữ|Hai phím tắt trùng nhau
+Đồng hồ phiên|Tạm dừng khi mất hoạt động|Thời gian nghỉ không tính vào kết quả|Chuyển tab trên điện thoại
+Danh sách câu|Đánh dấu chưa làm, sai, đúng và đang chọn|Quay lại câu cũ không cộng số câu đã làm|Bỏ qua câu giữa bài
+7.1|grading|Chấm lỗi theo từ|Học viên|backend|POST /grading/attempts|AnswerVariant, TokenError|trainer|High
+Căn chỉnh từ|Tách lỗi thiếu, thừa và thay thế bằng khoảng cách từ|Thiếu một từ không làm đỏ toàn bộ phần sau|Hai từ giống nhau liên tiếp
+Chuẩn hóa đầu vào|Cấu hình chữ hoa, dấu câu và dạng viết tắt|Hai đáp án chỉ khác dấu hợp lệ nhận cùng điểm|Câu toàn dấu câu
+Tính điểm lần đầu|Ghi tỷ lệ chính xác trước khi xem gợi ý|Làm lại không ghi đè số liệu gốc|Nộp lại trùng request
+Tổng kết phiên|Tách câu đúng ngay, dùng trợ giúp và sai|Tổng số câu khớp lịch sử và lọc được lỗi|Thoát trước câu đầu
+7.2|audio|Trình phát bài nghe|Học viên|frontend|GET /lessons/{id}/tracks|Track, Cue|assets|High
+Nghe toàn bài|Điều khiển tốc độ từ 0.5 đến 2 lần|Đổi tốc độ không đặt lại vị trí|Tệp tải chậm
+Lặp đoạn A–B|Giới hạn phát trong hai mốc được chọn|Tới B quay về A, bỏ lặp phát tiếp|Mốc cuối nhỏ hơn đầu
+Đồng bộ phụ đề|Đổi cue đang sáng khi phát hoặc tua|Tua tới giữa câu vẫn chọn đúng cue|Khoảng lặng không có cue
+Nhớ vị trí|Lưu mốc nghe theo tài khoản và phiên bản|Mở thiết bị khác quay lại đúng đoạn|Bản thay thế có thời lượng ngắn hơn
+7.2|dictation|Nghe chép nâng cao|Học viên|frontend|POST /dictations|DictationSession|audio,grading|High
+Nghe từng câu|Tách câu từ track và đánh dấu câu khó|Lặp câu không đổi câu đang viết|Bấm nghe liên tiếp
+Chế độ thi nghe|Giới hạn số lần phát theo cấu hình|Ẩn phụ đề đến khi kết thúc|Tải lại sau khi hết lượt nghe
+Phản hồi tức thì|Hiển thị từ thiếu và từ thừa bên cạnh bản chép|Giữ nguyên bản nhập khi xem giải thích|Lỗi ở từ cuối
+Chỉ luyện câu sai|Tạo hàng đợi từ lượt làm đã chọn|Không chứa câu đúng hoặc câu trùng|Lượt đạt 100 phần trăm
+7.2|podcast|Chuỗi podcast và video dọc|Nhà sản xuất|admin|PUT /admin/series/{id}|Series, Episode, Clip|media,assets|High
+Tạo mùa và tập|Định danh thứ tự theo mùa và tập|Không có hai tập cùng số trong một mùa|Chuyển tập sang mùa khác
+Chọn đoạn ngắn|Chọn đoạn theo cue và xem trước khung 9 trên 16|Clip giữ liên kết tới tập và bài tương ứng|Mốc cắt vượt thời lượng
+Chỉnh phụ đề|Điều chỉnh thời điểm kết thúc và xuống dòng|Xuất SRT và VTT không chồng cue|Hai câu có cùng giờ bắt đầu
+Gắn lời mời luyện tập|Sinh liên kết theo tập và kênh|Đường dẫn mở đúng bài với nguồn đo lường|Bài liên kết đã bị gỡ
+7.3|vocab|Từ điển cá nhân|Học viên|frontend|POST /notebook/words|Lexeme, Sense, SavedContext|trainer|High
+Tra từ trong câu|Gắn nghĩa theo ngữ cảnh thay vì chỉ từ gốc|Hiển thị đúng nghĩa và câu gốc|Từ đa nghĩa như bank
+Lưu bộ từ|Gắn tag và chủ đề cá nhân|Lưu cùng nghĩa hai lần không tạo trùng|Hai nghĩa khác nhau cùng từ
+Nghe US và UK|Chọn giọng theo thiết lập cá nhân|Giọng thiếu có nhãn dự phòng|Thiết bị không có giọng Anh
+Thêm vào thẻ ôn|Đồng bộ nghĩa và ví dụ sang FSRS|Thêm lại không đặt lại lịch ôn cũ|Thẻ đã quá hạn
+7.3|cards|Ôn thẻ theo ngữ cảnh|Học viên|backend|POST /cards/review|Card, ReviewLog|vocab|High
+Chọn dạng gợi nhớ|Đảo chiều Anh Việt theo loại thẻ|Mặt trước không chứa đáp án bị ẩn|Câu ví dụ chứa chính từ cần nhớ
+Sắp lịch FSRS|Tính lịch từ đánh giá và thời gian máy chủ|Một sự kiện chỉ cập nhật lịch một lần|Gửi đánh giá trùng
+Quản lý thẻ khó|Đánh dấu thẻ sai nhiều lần|Tách được nhóm cần xem lại nghĩa|Thẻ vừa tạm ngừng
+Thống kê ghi nhớ|Tách số thẻ đến hạn và số đã ôn|Số đếm thống nhất với danh sách|Qua nửa đêm giờ Việt Nam
+7.4|writing|Luyện viết|Học viên|frontend|POST /writing/attempts|WritingPrompt, DraftAnswer|grading|High
+Sắp xếp câu|Chọn từ theo thứ tự bằng chuột hoặc bàn phím|Mỗi token chỉ được dùng đúng số lần|Câu có hai từ the
+Điền khuyết|Hỗ trợ nhiều khoảng trống trong một câu|Báo kết quả từng ô và cả câu|Bỏ trống ô giữa
+Viết lại câu|Hiển thị từ khóa phải dùng và nghĩa cần giữ|Kiểm tra được các biến thể đã biên tập|Thiếu từ khóa bắt buộc
+Viết tự do|Lưu bản nháp riêng cho từng đề|Mở lại đúng văn bản và số từ|Hai tab sửa cùng đề
+7.4|grammar|Ngữ pháp trong ngữ cảnh|Học viên|frontend|GET /grammar/{id}|GrammarRule, Span|writing|Medium
+Tách thành phần câu|Hiện chủ ngữ, động từ, bổ ngữ và trạng ngữ|Mỗi nhãn trỏ đúng cụm từ|Câu bị động có nhiều cụm danh từ
+Giải thích thì|Gắn quy tắc và ví dụ đã duyệt|Hiện đúng lý do chia động từ|Cấu trúc có hai mệnh đề
+Sửa lỗi có hướng dẫn|Chọn lỗi rồi thử sửa trước khi hiện đáp án|Lần sửa được lưu tách với lần đầu|Sửa đúng từ nhưng sai vị trí
+Bài tập liên quan|Tạo danh sách bài theo cùng quy tắc|Không đề xuất bài chưa được công bố|Quy tắc chưa có bài liên kết
+7.5|voice|Shadowing và ghi âm|Học viên|frontend|POST /recordings|Recording, Consent|audio|High
+Hỏi quyền micro|Chỉ khởi động thu sau thao tác đồng ý|Từ chối vẫn nghe được câu mẫu|Thiết bị thiếu micro
+Luyện nhại theo vai|Gắn vai người nói và chèn khoảng nghỉ|Đúng lượt vai đã chọn thì dừng để luyện|Đổi vai giữa bài
+So sánh bản thu|Chuyển qua lại bản mẫu và bản cá nhân|Hai bản không phát chồng nhau|Rời trang khi đang thu
+Xóa bản ghi|Dọn tệp và liên kết lưu trữ theo chính sách|Không tải lại được sau xóa|Yêu cầu xóa khi đang xử lý
+7.5|reading|Đọc hiểu và ngân hàng đề|Học viên|backend|POST /exams/{id}/submit|Passage, Question, ExamRun|grading|High
+Tạo đoạn đọc|Lưu nguồn, trình độ và chú giải|Mở chú giải không làm mất vị trí đọc|Bài dài trên thiết bị nhỏ
+Ngân hàng câu hỏi|Trộn theo tỷ lệ kỹ năng và độ khó|Đề không trùng câu và đủ số lượng|Kho thiếu câu phù hợp
+Chấm bài thi|Khóa phiên bản đề và chấm trên máy chủ|Không chấp nhận điểm client gửi|Hai lần nộp đồng thời
+Giải thích kết quả|Tô đoạn văn bản chứa bằng chứng|Chỉ hiện đáp án sau khi nộp|Người khác truy cập kết quả
+7.6|errors|Sổ lỗi cá nhân|Học viên|backend|GET /mistakes|Mistake, MistakeSource|grading|High
+Thu lỗi từ nhiều kỹ năng|Ghi dấu lỗi nghe, viết và dùng từ theo lượt|Truy ngược được nguồn và câu sai|Gửi cùng một sự kiện hai lần
+Nhóm lỗi|Gom theo từ gốc và loại lỗi|Hiển thị tần suất và lần gần nhất|Hai loại lỗi cùng từ
+Làm lại có chọn lọc|Tạo phiên luyện từ bộ lọc lỗi|Chỉ có lỗi của đúng tài khoản|Lỗi tham chiếu bài bị ẩn
+Xác nhận đã sửa|Giảm ưu tiên sau ba lần đúng độc lập|Vẫn tra được lịch sử cũ|Đúng sau khi xem gợi ý
+7.6|daily|Ôn tập hôm nay|Học viên|backend|GET /review/today|DailyPlan, DailyItem|errors,cards|High
+Tạo lịch theo thời lượng|Phân bổ thẻ, câu sai và bài mới|Không vượt ngân sách phút đã chọn|Chỉ có năm phút
+Chọn ưu tiên|Dùng ngày đến hạn, lần sai và mức khó|Mục đã hoàn thành không lặp trong cùng lịch|Hàng đợi quá hạn rất dài
+Điều chỉnh giữa ngày|Tạo lại phần chưa làm khi đổi mục tiêu|Phần đã làm được giữ nguyên|Giảm mục tiêu xuống dưới thời gian đã học
+Báo cáo cuối phiên|Hiện kết quả và đề xuất phiên tiếp theo|Tổng thời lượng không tính thời gian nghỉ|Đóng tab trước khi lưu
+7.7|rank|Bảng xếp hạng tự nguyện|Học viên|backend|GET /leaderboards|ActiveSession, Ranking|daily|Medium
+Xác minh thời gian hoạt động|Gom khoảng học hợp lệ từ phiên máy chủ|Hai thiết bị học đồng thời không nhân đôi phút|Tab nền không hoạt động
+Bảng thời gian và chuỗi|Xếp top 50 theo 30 ngày và toàn thời gian|Có thứ tự ổn định khi bằng điểm|Hai người có cùng thời lượng
+Ẩn danh|Chỉ tham gia sau khi bật và dùng biệt danh|Tắt tham gia loại tên khỏi kết quả công khai|Gọi trực tiếp dữ liệu đã cache
+Thống kê cá nhân|Đặt vị trí riêng bên cạnh top công khai|Ngoài top vẫn thấy hạng bản thân|Học viên chưa tham gia
+7.7|rewards|Động lực học|Học viên|backend|GET /rewards|XpEntry, Badge|rank|Medium
+Thưởng XP|Chốt sự kiện theo người, bài và ngày|Làm lại không nhận XP vô hạn|Hai phiên cùng hoàn thành
+Chuỗi ngày học|Chốt ngày theo múi giờ đã chọn|Không mất chuỗi khi đồng bộ muộn hợp lệ|Ngày cuối tháng
+Huy hiệu kỹ năng|Cấp huy hiệu khi đạt mốc thành thạo|Mỗi mốc chỉ cấp một lần|Sửa điều kiện sau khi cấp
+Nhiệm vụ tuần|Theo dõi các mục tiêu ngắn theo hồ sơ|Sang tuần lưu lịch sử và đặt lại tiến độ|Người mới tham gia giữa tuần
+7.8|knowledge|Trung tâm kiến thức|Biên tập viên|admin|POST /admin/articles|Article, ArticleVersion|studio|Medium
+Soạn bài và danh mục|Biên tập tiêu đề, tóm tắt, tag và nội dung an toàn|Xem trước giống trang công khai|Nội dung dán có mã nhúng lạ
+Gắn bài thực hành|Liên kết đoạn lý thuyết với một bài Learn|Lời mời mở đúng chủ đề|Bài đích bị gỡ
+Đa ngôn ngữ bài viết|Thiết lập bản dịch và ngôn ngữ gốc|Thiếu bản dịch hiển thị nhãn ngôn ngữ thật|Hai slug trùng nhau
+Đánh dấu đọc sau|Lưu và gỡ dấu cá nhân|Đồng bộ được trên thiết bị khác|Bài bị ẩn sau khi lưu
+7.8|seo|Khám phá nội dung|Người đọc|frontend|GET /sitemap.xml|ArticleVersion, Redirect|knowledge|Medium
+Lập chỉ mục|Sinh sitemap từ bài công khai|Không liệt kê bài nháp hoặc tài nguyên riêng|Gỡ bài sau khi tạo sitemap
+Trang chia sẻ|Hiển thị tiêu đề, ảnh và mô tả theo locale|Preview đúng đường dẫn chuẩn|Thiếu ảnh minh họa
+Tìm kiếm toàn trang|Lọc khóa, tập và bài viết theo ngôn ngữ|Tìm không dấu được tiêu đề tiếng Việt|Không có kết quả
+Chuyển hướng slug|Lưu ánh xạ khi đổi tên bài|URL cũ chỉ chuyển hướng một lần|Hai lần đổi tên liên tiếp
+7.9|insights|Phân tích học tập|Học viên|frontend|GET /insights|DailyMetric, SkillMetric|daily|Medium
+Lịch nhiệt hoạt động|Tổng hợp số phút theo ngày địa phương|Xem được ngày trống và ngày đạt mục tiêu|Năm nhuận
+Biểu đồ năng lực|Tách kết quả từng kỹ năng có đủ mẫu|Chưa có dữ liệu không bị tính là điểm 0|Chỉ học một kỹ năng
+So sánh theo tuần|So cùng số ngày và cùng loại bài|Phân biệt chưa học và chưa đồng bộ|Tuần trước không có lượt
+Báo cáo tập podcast|Theo dõi từ mở tập đến hoàn thành bài|Chỉ số theo nguồn không lộ tên người học|Cùng người mở nhiều lần
+7.9|alerts|Nhắc học và thông báo|Học viên|worker|PUT /notifications|Preference, Delivery|daily|Medium
+Lịch nhắc|Chọn giờ, ngày và kênh tự nguyện|Tôn trọng giờ yên lặng|Đổi múi giờ
+Hộp thông báo|Đánh dấu đã đọc từng mục hoặc cả nhóm|Số chưa đọc khớp dữ liệu máy chủ|Mở hai thiết bị
+Gửi lại an toàn|Dùng mã lần gửi và số lần thử tối đa|Không gửi hai thư khi worker chạy lại|Nhà cung cấp tạm lỗi
+Hủy đăng ký|Thu hồi lựa chọn trước khi gửi|Job đang chờ kiểm tra lại trạng thái|Hủy ngay trước giờ gửi
+7.9|render|Sản xuất video đa định dạng|Nhà sản xuất|worker|POST /studio/renders|RenderJob, RenderOutput|podcast|Medium
+Bản ngang 16 trên 9|Dựng thử từ kịch bản và media có quyền|Khung 1920×1080 khớp thời lượng nguồn|Thiếu một đoạn hình
+Bản dọc 9 trên 16|Áp vùng an toàn và ngắt dòng phụ đề|Khung 1080×1920 không cắt chữ|Lời thoại song ngữ dài
+Quản lý hàng đợi|Khóa theo edition, mẫu và kích thước|Gọi lặp trả cùng job khi đang chạy|Worker bị ngắt giữa chừng
+Kiểm duyệt bản dựng|So sánh bản xem trước với cue và nguồn|Phiên bản chưa duyệt không được gửi đi|Sửa kịch bản sau render
+7.9|channels|Lịch phát hành đa kênh|Nhà sản xuất|worker|POST /studio/publications|Publication, ChannelGrant|render|Medium
+Kết nối kênh|Chọn đúng tài khoản đích và quyền tối thiểu|Chỉ hiển thị tên kênh đã kết nối|Quyền bị thu hồi
+Lịch xuất bản|Lưu múi giờ và lịch theo từng kênh|Xem trước giờ địa phương trước khi xác nhận|Chọn ngày quá khứ
+Duyệt đăng|Yêu cầu xác nhận riêng cho YouTube, Reels và TikTok|Chỉ đăng bản đã duyệt, ghi ID bên ngoài|Timeout sau khi nền tảng đã nhận
+Đối soát liên kết|Đọc trạng thái xuất bản và liên kết về Learn|Kênh lỗi có thể thử riêng, không đăng trùng kênh khác|Video bị ẩn ở kênh đích
+8|tutor|Gia sư AI|Học viên|backend|POST /tutor/feedback|Inference, Budget|writing,voice|Medium
+Phản hồi bài viết|Trả câu gốc, gợi ý và giải thích theo trình độ|Không ghi đè bài do học viên nhập|Phản hồi sai định dạng
+Luyện phát âm|Dùng bộ đánh giá chuyên dụng khi có đồng ý|Thiếu độ tin cậy thì yêu cầu thu lại|Bản thu im lặng
+Đóng vai hội thoại|Giữ mục tiêu trong số lượt giới hạn|Kết thúc có từ mới và câu cần luyện|Đổi chủ đề giữa cuộc hội thoại
+Kiểm soát ngân sách|Đặt trước hạn mức theo tài khoản trước gọi|Vượt trần không gọi model, lỗi hoàn hạn mức|Hai yêu cầu dùng lượt cuối
+8|creative|Trợ lý biên tập AI|Biên tập viên|admin|POST /studio/suggestions|Suggestion, Approval|render,tutor|Medium
+Lập đề cương|Đề xuất chủ đề từ mục tiêu CEFR và thời lượng|Gắn nhãn nội dung máy tạo|Trùng đề tài đã có
+Viết nháp hội thoại|Tạo lượt thoại và bản dịch theo vai|Kết quả luôn ở nháp, có thể chỉnh từng dòng|Đầu ra thiếu vai
+Gợi ý từ loại và IPA|Gắn nguồn và mức tin cậy theo ngữ cảnh|Người duyệt xác nhận trước khi dùng|Từ đồng hình khác âm
+Kiểm soát chi phí sản xuất|Tách ngân sách studio khỏi AI học viên|Hiện báo cáo theo tập và lần thử|Tái tạo cùng đoạn nhiều lần
+9|payments|Cổng thanh toán thật|Quản trị viên|billing|POST /payments|Purchase, PaymentEvent|identity|High
+Khởi tạo giao dịch|Lấy giá từ máy chủ, tách khóa thử và thật|Không nhận giá do trình duyệt sửa|Gửi trùng mã tạo đơn
+Nhận webhook|Kiểm tra chữ ký, mã đơn, tiền tệ và số tiền|Sự kiện hợp lệ chỉ cấp quyền đúng một lần|Sự kiện đến không theo thứ tự
+Đối soát tiền|So sánh giao dịch với báo cáo nhà cung cấp|Đánh dấu khoản thiếu, không tự ghi đè số tiền|Sai lệch một đơn vị tiền
+Hoàn tiền|Yêu cầu quyền duyệt và ghi lý do|Cập nhật quyền đúng kỳ và lưu mã đối soát|Thử hoàn cùng giao dịch hai lần
+9|plans|Vòng đời gói học|Học viên|billing|POST /subscriptions|Subscription, Entitlement|payments|High
+Dùng thử|Cấp kỳ thử theo điều kiện tài khoản|Hiện rõ ngày kết thúc và chi phí tiếp theo|Đăng ký thử lần hai
+Gia hạn tự nguyện|Chỉ kích hoạt khi đã có đồng ý|Gửi thông báo trước kỳ hạn và lưu bằng chứng|Thanh toán thất bại
+Hủy và đổi gói|Hiện ngày hiệu lực và quyền còn lại|Không thu thêm sau khi hủy gia hạn|Hạ gói giữa kỳ
+Mã giảm giá|Kiểm tra thời hạn, phạm vi và số lượt|Không dùng vượt trần khi nhiều đơn đồng thời|Mã hết hạn lúc thanh toán
+10|community|Học theo nhóm|Học viên|backend|POST /groups|Group, Membership|rewards|Medium
+Tạo nhóm riêng|Quản lý lời mời có thời hạn|Chỉ thành viên thấy danh sách|Mời bằng mã hết hạn
+Thử thách chung|Chọn mốc và kỹ năng theo tuần|Chỉ tính hoạt động trong kỳ|Thành viên tham gia trễ
+Giới thiệu bạn bè|Chỉ thưởng sau mốc hợp lệ|Chặn tự giới thiệu và ghi nguồn thưởng|Một người dùng hai mã
+Báo cáo vi phạm|Gửi báo cáo và giới hạn hiển thị|Chỉ người kiểm duyệt thấy danh tính người báo|Người bị báo cáo xem trực tiếp
+11|operations|Độ tin cậy hệ thống|Kỹ sư|devops|GET /ready|BackupManifest|library|High
+Phục hồi PostgreSQL|Thử khôi phục bản sao vào môi trường tách biệt|Đối chiếu số lượt và checksum phiên bản|Thiếu một bản sao lưu
+Kiểm thử tải|Đo p95 đọc danh mục và ghi tiến độ bằng dữ liệu thử|Lập báo cáo theo tải và tỷ lệ lỗi|Tăng đột ngột số phiên
+Cảnh báo hàng đợi|Theo dõi độ tuổi job và lỗi liên tiếp|Cảnh báo có chỉ dẫn xử lý, không chứa PII|Worker dừng hoạt động
+Rollback Kubernetes|Thử rollback chart cùng bản DB tương thích|Đọc được bài và tiến độ sau khôi phục|Deployment mới không ready
+11|privacy|Quyền riêng tư và truy cập|Quản trị viên|backend|DELETE /account|Consent, AuditLog|identity|High
+Xóa dữ liệu cá nhân|Xác minh lại chủ tài khoản trước khi xóa|Thu hồi phiên và xử lý tệp cá nhân|Tài khoản còn đơn đang đối soát
+Xuất dữ liệu cá nhân|Tạo bản sao có thời hạn theo chủ sở hữu|Không chứa bản ghi của người khác|Liên kết đã hết hạn
+Phân quyền biên tập|Tách người viết, duyệt và phát hành|Từ chối tự duyệt nếu bật quy tắc hai người|Gọi trực tiếp API bằng vai trò sai
+Kiểm tra nhật ký|Lọc dữ liệu nhận dạng và thông tin xác thực|Không có token trong log thử nghiệm|Lỗi xác thực chứa chuỗi giả lập nhạy cảm
+12|mobile|Ứng dụng di động và PWA|Học viên|frontend|GET /offline/bundles|Device, OfflineManifest|library,privacy|Medium
+Cài PWA|Cấu hình manifest và trang dự phòng|Mở được bài đã chọn khi offline|Khởi động lại trình duyệt
+Tải gói học|Kiểm tra checksum và dung lượng khả dụng|Bản lỗi không ghi đè gói trước|Mất mạng khi đang tải
+Đồng bộ lượt học|Gắn ID ổn định và edition khi gửi lại|Không nhân đôi tiến độ trên hai máy|Bản bài đã được sửa trên server
+Kiểm tra khả năng tiếp cận|Thử 390px, trình đọc màn hình và bàn phím|Hoàn thành một bài không cần chuột|Cỡ chữ tăng gấp đôi

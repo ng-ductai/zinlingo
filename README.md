@@ -1,10 +1,14 @@
-# Lingo Web 6
+# Lingo 6.1
+
+[Hướng dẫn V6.1](docs/v6.1/README.md) · [Chạy CMS](docs/v6.1/operations.md) · [Jira 360 mục](docs/jira/README.md)
+
+Learn, Media và Studio dùng chung phiên bản bài trong PostgreSQL. Mở Admin → Lingo Studio để tạo tập đầu tiên. Với DB V6, đọc hướng dẫn nâng cấp trước khi chạy.
 
 Website tự học tiếng Anh với hai ứng dụng React, NestJS API, PostgreSQL và worker xuất dữ liệu. Kho mẫu có 40 từ thuộc 4 chủ đề. V5 kế thừa V4 (e30ed43). SQLite cũ không tự chuyển sang PostgreSQL.
 
 ## V6 · Giáo trình
 
-[Hướng dẫn học và nâng cấp](docs/runbooks/academy.md) · [Backlog Jira](docs/jira/backlog.csv) · [Báo cáo kiểm thử](docs/project/release-v6.md)
+[Hướng dẫn học và nâng cấp](docs/runbooks/academy.md) · [Backlog Jira](docs/jira/backlog.csv) · [Báo cáo kiểm thử](docs/jira/legacy/release-v6.md)
 
 Sáu cấp A1–C2, 18 bài mẫu, 54 phần luyện tập. Đăng nhập để lưu tiến độ từng câu và học lại.
 

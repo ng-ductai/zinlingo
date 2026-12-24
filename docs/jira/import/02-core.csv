@@ -1,0 +1,621 @@
+﻿Work item ID,Parent,Work type,Summary,Description,Priority,Labels,Story point estimate
+61010,,Epic,Kho học liệu dùng chung,"Mục tiêu cho biên tập viên
+- 18 bản đầu hoạt động, mỗi lượt trỏ đúng mã @1
+- Đổi đáp án bản mới vẫn chấm lượt cũ theo bản gốc
+- Hai lần xuất bản đồng thời chỉ một lần thành công
+- Bài biến mất trên cả hai danh mục, lịch sử còn đọc được
+
+Tham chiếu B61010 · Lingo V6.1 · S02 · architect
+Phụ thuộc nghiệp vụ B61001
+Vùng mã docs/adr
+Giao diện liên quan GET /academy
+Dữ liệu Content, Edition, LessonRun
+Nhánh dự kiến feature/issue-61010-library
+Điểm ước tính tính ở cấp Story hoặc Task
+
+Hoàn tất khi có bằng chứng kiểm thử gắn với revision, đã rà soát quyền và cập nhật tài liệu ảnh hưởng.",High,lingo-v6-1,
+61011,61010,Task,Nâng DB V6,"Với vai trò biên tập viên, tôi cần nâng db v6 để hoàn thành mục tiêu “Kho học liệu dùng chung”.
+
+Yêu cầu kỹ thuật
+Chạy migration trên bản sao có lượt học dở.
+
+Tiêu chí nghiệm thu
+18 bản đầu hoạt động, mỗi lượt trỏ đúng mã @1.
+
+Ca cần kiểm tra thêm
+Chèn mã bài không tồn tại trước khi nâng.
+
+Tham chiếu B61011 · Lingo V6.1 · S02 · database
+Phụ thuộc nghiệp vụ B61001
+Vùng mã packages/database/prisma
+Giao diện liên quan GET /academy
+Dữ liệu Content, Edition, LessonRun
+Nhánh dự kiến feature/issue-61011-library
+Điểm ước tính 5
+
+Hoàn tất khi có bằng chứng kiểm thử gắn với revision, đã rà soát quyền và cập nhật tài liệu ảnh hưởng.",High,lingo-v6-1,5
+61012,61011,Subtask,Kiểm thử · Nâng DB V6,"Thiết lập dữ liệu thử cho “Nâng DB V6”.
+1. Chạy migration trên bản sao có lượt học dở.
+2. Xác minh kết quả sau khi tải lại. 18 bản đầu hoạt động, mỗi lượt trỏ đúng mã @1.
+3. Chèn mã bài không tồn tại trước khi nâng. Đối chiếu quy tắc của B61011, ghi nhận sai lệch và kiểm tra dữ liệu của tài khoản khác không đổi.
+4. Đính kèm kết quả đã ẩn thông tin cá nhân.
+
+Tham chiếu B61012 · Lingo V6.1 · S02 · qa
+Phụ thuộc nghiệp vụ B61011
+Vùng mã tests/integration
+Giao diện liên quan GET /academy
+Dữ liệu Content, Edition, LessonRun
+Nhánh dự kiến feature/issue-61012-library
+Điểm ước tính tính ở cấp Story hoặc Task
+
+Hoàn tất khi có bằng chứng kiểm thử gắn với revision, đã rà soát quyền và cập nhật tài liệu ảnh hưởng.",High,lingo-v6-1,
+61013,61010,Task,Giữ đáp án theo phiên bản,"Với vai trò biên tập viên, tôi cần giữ đáp án theo phiên bản để hoàn thành mục tiêu “Kho học liệu dùng chung”.
+
+Yêu cầu kỹ thuật
+Tra editionId của lượt trước khi chấm.
+
+Tiêu chí nghiệm thu
+Đổi đáp án bản mới vẫn chấm lượt cũ theo bản gốc.
+
+Ca cần kiểm tra thêm
+Gửi bản cũ khi bắt đầu lượt mới.
+
+Tham chiếu B61013 · Lingo V6.1 · S02 · database
+Phụ thuộc nghiệp vụ B61001
+Vùng mã packages/database/prisma
+Giao diện liên quan GET /academy
+Dữ liệu Content, Edition, LessonRun
+Nhánh dự kiến feature/issue-61013-library
+Điểm ước tính 5
+
+Hoàn tất khi có bằng chứng kiểm thử gắn với revision, đã rà soát quyền và cập nhật tài liệu ảnh hưởng.",High,lingo-v6-1,5
+61014,61013,Subtask,Kiểm thử · Giữ đáp án theo phiên bản,"Thiết lập dữ liệu thử cho “Giữ đáp án theo phiên bản”.
+1. Tra editionId của lượt trước khi chấm.
+2. Xác minh kết quả sau khi tải lại. Đổi đáp án bản mới vẫn chấm lượt cũ theo bản gốc.
+3. Gửi bản cũ khi bắt đầu lượt mới. Đối chiếu quy tắc của B61013, ghi nhận sai lệch và kiểm tra dữ liệu của tài khoản khác không đổi.
+4. Đính kèm kết quả đã ẩn thông tin cá nhân.
+
+Tham chiếu B61014 · Lingo V6.1 · S02 · qa
+Phụ thuộc nghiệp vụ B61013
+Vùng mã tests/integration
+Giao diện liên quan GET /academy
+Dữ liệu Content, Edition, LessonRun
+Nhánh dự kiến feature/issue-61014-library
+Điểm ước tính tính ở cấp Story hoặc Task
+
+Hoàn tất khi có bằng chứng kiểm thử gắn với revision, đã rà soát quyền và cập nhật tài liệu ảnh hưởng.",High,lingo-v6-1,
+61015,61010,Task,Bảo vệ bản công khai,"Với vai trò biên tập viên, tôi cần bảo vệ bản công khai để hoàn thành mục tiêu “Kho học liệu dùng chung”.
+
+Yêu cầu kỹ thuật
+Ràng buộc duy nhất theo mã bài đang active.
+
+Tiêu chí nghiệm thu
+Hai lần xuất bản đồng thời chỉ một lần thành công.
+
+Ca cần kiểm tra thêm
+Gửi hai request cùng version.
+
+Tham chiếu B61015 · Lingo V6.1 · S02 · database
+Phụ thuộc nghiệp vụ B61001
+Vùng mã packages/database/prisma
+Giao diện liên quan GET /academy
+Dữ liệu Content, Edition, LessonRun
+Nhánh dự kiến feature/issue-61015-library
+Điểm ước tính 8
+
+Hoàn tất khi có bằng chứng kiểm thử gắn với revision, đã rà soát quyền và cập nhật tài liệu ảnh hưởng.",High,lingo-v6-1,8
+61016,61015,Subtask,Kiểm thử · Bảo vệ bản công khai,"Thiết lập dữ liệu thử cho “Bảo vệ bản công khai”.
+1. Ràng buộc duy nhất theo mã bài đang active.
+2. Xác minh kết quả sau khi tải lại. Hai lần xuất bản đồng thời chỉ một lần thành công.
+3. Gửi hai request cùng version. Đối chiếu quy tắc của B61015, ghi nhận sai lệch và kiểm tra dữ liệu của tài khoản khác không đổi.
+4. Đính kèm kết quả đã ẩn thông tin cá nhân.
+
+Tham chiếu B61016 · Lingo V6.1 · S02 · qa
+Phụ thuộc nghiệp vụ B61015
+Vùng mã tests/integration
+Giao diện liên quan GET /academy
+Dữ liệu Content, Edition, LessonRun
+Nhánh dự kiến feature/issue-61016-library
+Điểm ước tính tính ở cấp Story hoặc Task
+
+Hoàn tất khi có bằng chứng kiểm thử gắn với revision, đã rà soát quyền và cập nhật tài liệu ảnh hưởng.",High,lingo-v6-1,
+61017,61010,Task,Kiểm tra gỡ nội dung,"Với vai trò biên tập viên, tôi cần kiểm tra gỡ nội dung để hoàn thành mục tiêu “Kho học liệu dùng chung”.
+
+Yêu cầu kỹ thuật
+Ngừng liệt kê bản đã gỡ và giữ ảnh chụp lượt cũ.
+
+Tiêu chí nghiệm thu
+Bài biến mất trên cả hai danh mục, lịch sử còn đọc được.
+
+Ca cần kiểm tra thêm
+Tiếp tục lượt trước khi gỡ.
+
+Tham chiếu B61017 · Lingo V6.1 · S02 · database
+Phụ thuộc nghiệp vụ B61001
+Vùng mã packages/database/prisma
+Giao diện liên quan GET /academy
+Dữ liệu Content, Edition, LessonRun
+Nhánh dự kiến feature/issue-61017-library
+Điểm ước tính 3
+
+Hoàn tất khi có bằng chứng kiểm thử gắn với revision, đã rà soát quyền và cập nhật tài liệu ảnh hưởng.",High,lingo-v6-1,3
+61018,61017,Subtask,Kiểm thử · Kiểm tra gỡ nội dung,"Thiết lập dữ liệu thử cho “Kiểm tra gỡ nội dung”.
+1. Ngừng liệt kê bản đã gỡ và giữ ảnh chụp lượt cũ.
+2. Xác minh kết quả sau khi tải lại. Bài biến mất trên cả hai danh mục, lịch sử còn đọc được.
+3. Tiếp tục lượt trước khi gỡ. Đối chiếu quy tắc của B61017, ghi nhận sai lệch và kiểm tra dữ liệu của tài khoản khác không đổi.
+4. Đính kèm kết quả đã ẩn thông tin cá nhân.
+
+Tham chiếu B61018 · Lingo V6.1 · S02 · qa
+Phụ thuộc nghiệp vụ B61017
+Vùng mã tests/integration
+Giao diện liên quan GET /academy
+Dữ liệu Content, Edition, LessonRun
+Nhánh dự kiến feature/issue-61018-library
+Điểm ước tính tính ở cấp Story hoặc Task
+
+Hoàn tất khi có bằng chứng kiểm thử gắn với revision, đã rà soát quyền và cập nhật tài liệu ảnh hưởng.",High,lingo-v6-1,
+61019,,Epic,CMS Lingo Studio,"Mục tiêu cho biên tập viên
+- Lưu được bản có một đáp án đúng mỗi nhóm
+- Mốc đầu bằng 0, các dòng sau tăng dần
+- Từ chối đăng thẳng bản nháp, lưu người thao tác
+- Sau khi duyệt tạo edition mới, bản cũ bất biến
+
+Tham chiếu B61019 · Lingo V6.1 · S03 · architect
+Phụ thuộc nghiệp vụ B61010
+Vùng mã docs/adr
+Giao diện liên quan POST /admin/studio
+Dữ liệu Content, ContentEvent
+Nhánh dự kiến feature/issue-61019-studio
+Điểm ước tính tính ở cấp Story hoặc Task
+
+Hoàn tất khi có bằng chứng kiểm thử gắn với revision, đã rà soát quyền và cập nhật tài liệu ảnh hưởng.",High,lingo-v6-1,
+61020,61019,Story,Tạo nháp song ngữ,"Với vai trò biên tập viên, tôi cần tạo nháp song ngữ để hoàn thành mục tiêu “CMS Lingo Studio”.
+
+Yêu cầu kỹ thuật
+Gắn mã cố định, cấp độ, hai bộ đáp án và nguồn.
+
+Tiêu chí nghiệm thu
+Lưu được bản có một đáp án đúng mỗi nhóm.
+
+Ca cần kiểm tra thêm
+Hai lựa chọn giống nhau.
+
+Tham chiếu B61020 · Lingo V6.1 · S03 · admin
+Phụ thuộc nghiệp vụ B61010
+Vùng mã apps/admin/src/features
+Giao diện liên quan POST /admin/studio
+Dữ liệu Content, ContentEvent
+Nhánh dự kiến feature/issue-61020-studio
+Điểm ước tính 3
+
+Hoàn tất khi có bằng chứng kiểm thử gắn với revision, đã rà soát quyền và cập nhật tài liệu ảnh hưởng.",High,lingo-v6-1,3
+61021,61020,Subtask,Kiểm thử · Tạo nháp song ngữ,"Thiết lập dữ liệu thử cho “Tạo nháp song ngữ”.
+1. Gắn mã cố định, cấp độ, hai bộ đáp án và nguồn.
+2. Xác minh kết quả sau khi tải lại. Lưu được bản có một đáp án đúng mỗi nhóm.
+3. Hai lựa chọn giống nhau. Đối chiếu quy tắc của B61020, ghi nhận sai lệch và kiểm tra dữ liệu của tài khoản khác không đổi.
+4. Đính kèm kết quả đã ẩn thông tin cá nhân.
+
+Tham chiếu B61021 · Lingo V6.1 · S03 · qa
+Phụ thuộc nghiệp vụ B61020
+Vùng mã tests/integration
+Giao diện liên quan POST /admin/studio
+Dữ liệu Content, ContentEvent
+Nhánh dự kiến feature/issue-61021-studio
+Điểm ước tính tính ở cấp Story hoặc Task
+
+Hoàn tất khi có bằng chứng kiểm thử gắn với revision, đã rà soát quyền và cập nhật tài liệu ảnh hưởng.",High,lingo-v6-1,
+61022,61019,Story,Soạn lời thoại,"Với vai trò biên tập viên, tôi cần soạn lời thoại để hoàn thành mục tiêu “CMS Lingo Studio”.
+
+Yêu cầu kỹ thuật
+Thêm vai, mốc ms và hai ngôn ngữ cho từng dòng.
+
+Tiêu chí nghiệm thu
+Mốc đầu bằng 0, các dòng sau tăng dần.
+
+Ca cần kiểm tra thêm
+Gửi hai câu cùng mốc.
+
+Tham chiếu B61022 · Lingo V6.1 · S03 · admin
+Phụ thuộc nghiệp vụ B61010
+Vùng mã apps/admin/src/features
+Giao diện liên quan POST /admin/studio
+Dữ liệu Content, ContentEvent
+Nhánh dự kiến feature/issue-61022-studio
+Điểm ước tính 5
+
+Hoàn tất khi có bằng chứng kiểm thử gắn với revision, đã rà soát quyền và cập nhật tài liệu ảnh hưởng.",High,lingo-v6-1,5
+61023,61022,Subtask,Kiểm thử · Soạn lời thoại,"Thiết lập dữ liệu thử cho “Soạn lời thoại”.
+1. Thêm vai, mốc ms và hai ngôn ngữ cho từng dòng.
+2. Xác minh kết quả sau khi tải lại. Mốc đầu bằng 0, các dòng sau tăng dần.
+3. Gửi hai câu cùng mốc. Đối chiếu quy tắc của B61022, ghi nhận sai lệch và kiểm tra dữ liệu của tài khoản khác không đổi.
+4. Đính kèm kết quả đã ẩn thông tin cá nhân.
+
+Tham chiếu B61023 · Lingo V6.1 · S03 · qa
+Phụ thuộc nghiệp vụ B61022
+Vùng mã tests/integration
+Giao diện liên quan POST /admin/studio
+Dữ liệu Content, ContentEvent
+Nhánh dự kiến feature/issue-61023-studio
+Điểm ước tính tính ở cấp Story hoặc Task
+
+Hoàn tất khi có bằng chứng kiểm thử gắn với revision, đã rà soát quyền và cập nhật tài liệu ảnh hưởng.",High,lingo-v6-1,
+61024,61019,Story,Duyệt kịch bản,"Với vai trò biên tập viên, tôi cần duyệt kịch bản để hoàn thành mục tiêu “CMS Lingo Studio”.
+
+Yêu cầu kỹ thuật
+Gửi duyệt, trả lại hoặc công bố bằng quyền admin.
+
+Tiêu chí nghiệm thu
+Từ chối đăng thẳng bản nháp, lưu người thao tác.
+
+Ca cần kiểm tra thêm
+Học viên gọi API phát hành.
+
+Tham chiếu B61024 · Lingo V6.1 · S03 · admin
+Phụ thuộc nghiệp vụ B61010
+Vùng mã apps/admin/src/features
+Giao diện liên quan POST /admin/studio
+Dữ liệu Content, ContentEvent
+Nhánh dự kiến feature/issue-61024-studio
+Điểm ước tính 3
+
+Hoàn tất khi có bằng chứng kiểm thử gắn với revision, đã rà soát quyền và cập nhật tài liệu ảnh hưởng.",High,lingo-v6-1,3
+61025,61024,Subtask,Kiểm thử · Duyệt kịch bản,"Thiết lập dữ liệu thử cho “Duyệt kịch bản”.
+1. Gửi duyệt, trả lại hoặc công bố bằng quyền admin.
+2. Xác minh kết quả sau khi tải lại. Từ chối đăng thẳng bản nháp, lưu người thao tác.
+3. Học viên gọi API phát hành. Đối chiếu quy tắc của B61024, ghi nhận sai lệch và kiểm tra dữ liệu của tài khoản khác không đổi.
+4. Đính kèm kết quả đã ẩn thông tin cá nhân.
+
+Tham chiếu B61025 · Lingo V6.1 · S03 · qa
+Phụ thuộc nghiệp vụ B61024
+Vùng mã tests/integration
+Giao diện liên quan POST /admin/studio
+Dữ liệu Content, ContentEvent
+Nhánh dự kiến feature/issue-61025-studio
+Điểm ước tính tính ở cấp Story hoặc Task
+
+Hoàn tất khi có bằng chứng kiểm thử gắn với revision, đã rà soát quyền và cập nhật tài liệu ảnh hưởng.",High,lingo-v6-1,
+61026,61019,Story,Khôi phục bản trước,"Với vai trò biên tập viên, tôi cần khôi phục bản trước để hoàn thành mục tiêu “CMS Lingo Studio”.
+
+Yêu cầu kỹ thuật
+Nạp dữ liệu phiên bản cũ thành bản sửa.
+
+Tiêu chí nghiệm thu
+Sau khi duyệt tạo edition mới, bản cũ bất biến.
+
+Ca cần kiểm tra thêm
+Sửa trên tab đã lỗi thời.
+
+Tham chiếu B61026 · Lingo V6.1 · S03 · admin
+Phụ thuộc nghiệp vụ B61010
+Vùng mã apps/admin/src/features
+Giao diện liên quan POST /admin/studio
+Dữ liệu Content, ContentEvent
+Nhánh dự kiến feature/issue-61026-studio
+Điểm ước tính 5
+
+Hoàn tất khi có bằng chứng kiểm thử gắn với revision, đã rà soát quyền và cập nhật tài liệu ảnh hưởng.",High,lingo-v6-1,5
+61027,61026,Subtask,Kiểm thử · Khôi phục bản trước,"Thiết lập dữ liệu thử cho “Khôi phục bản trước”.
+1. Nạp dữ liệu phiên bản cũ thành bản sửa.
+2. Xác minh kết quả sau khi tải lại. Sau khi duyệt tạo edition mới, bản cũ bất biến.
+3. Sửa trên tab đã lỗi thời. Đối chiếu quy tắc của B61026, ghi nhận sai lệch và kiểm tra dữ liệu của tài khoản khác không đổi.
+4. Đính kèm kết quả đã ẩn thông tin cá nhân.
+
+Tham chiếu B61027 · Lingo V6.1 · S03 · qa
+Phụ thuộc nghiệp vụ B61026
+Vùng mã tests/integration
+Giao diện liên quan POST /admin/studio
+Dữ liệu Content, ContentEvent
+Nhánh dự kiến feature/issue-61027-studio
+Điểm ước tính tính ở cấp Story hoặc Task
+
+Hoàn tất khi có bằng chứng kiểm thử gắn với revision, đã rà soát quyền và cập nhật tài liệu ảnh hưởng.",High,lingo-v6-1,
+61028,,Epic,Lingo Media và học theo tập,"Mục tiêu cho học viên
+- Danh sách chỉ có bản đang hoạt động và không lộ quyền nguồn
+- Ẩn dịch vẫn giữ văn bản tiếng Anh và mốc giờ
+- Chọn đúng bài hoặc tiếp tục lượt dở khi có tài khoản
+- Tệp UTF-8 đúng thứ tự, dòng cuối có điểm kết thúc
+
+Tham chiếu B61028 · Lingo V6.1 · S04 · architect
+Phụ thuộc nghiệp vụ B61019
+Vùng mã docs/adr
+Giao diện liên quan GET /media
+Dữ liệu Edition
+Nhánh dự kiến feature/issue-61028-media
+Điểm ước tính tính ở cấp Story hoặc Task
+
+Hoàn tất khi có bằng chứng kiểm thử gắn với revision, đã rà soát quyền và cập nhật tài liệu ảnh hưởng.",High,lingo-v6-1,
+61029,61028,Story,Hiển thị kịch bản,"Với vai trò học viên, tôi cần hiển thị kịch bản để hoàn thành mục tiêu “Lingo Media và học theo tập”.
+
+Yêu cầu kỹ thuật
+Đọc dữ liệu công bố có cờ Media.
+
+Tiêu chí nghiệm thu
+Danh sách chỉ có bản đang hoạt động và không lộ quyền nguồn.
+
+Ca cần kiểm tra thêm
+Tắt cờ Media rồi xuất bản lại.
+
+Tham chiếu B61029 · Lingo V6.1 · S04 · frontend
+Phụ thuộc nghiệp vụ B61019
+Vùng mã apps/web/src/features
+Giao diện liên quan GET /media
+Dữ liệu Edition
+Nhánh dự kiến feature/issue-61029-media
+Điểm ước tính 3
+
+Hoàn tất khi có bằng chứng kiểm thử gắn với revision, đã rà soát quyền và cập nhật tài liệu ảnh hưởng.",High,lingo-v6-1,3
+61030,61029,Subtask,Kiểm thử · Hiển thị kịch bản,"Thiết lập dữ liệu thử cho “Hiển thị kịch bản”.
+1. Đọc dữ liệu công bố có cờ Media.
+2. Xác minh kết quả sau khi tải lại. Danh sách chỉ có bản đang hoạt động và không lộ quyền nguồn.
+3. Tắt cờ Media rồi xuất bản lại. Đối chiếu quy tắc của B61029, ghi nhận sai lệch và kiểm tra dữ liệu của tài khoản khác không đổi.
+4. Đính kèm kết quả đã ẩn thông tin cá nhân.
+
+Tham chiếu B61030 · Lingo V6.1 · S04 · qa
+Phụ thuộc nghiệp vụ B61029
+Vùng mã tests/integration
+Giao diện liên quan GET /media
+Dữ liệu Edition
+Nhánh dự kiến feature/issue-61030-media
+Điểm ước tính tính ở cấp Story hoặc Task
+
+Hoàn tất khi có bằng chứng kiểm thử gắn với revision, đã rà soát quyền và cập nhật tài liệu ảnh hưởng.",High,lingo-v6-1,
+61031,61028,Story,Đọc phụ đề hai ngôn ngữ,"Với vai trò học viên, tôi cần đọc phụ đề hai ngôn ngữ để hoàn thành mục tiêu “Lingo Media và học theo tập”.
+
+Yêu cầu kỹ thuật
+Bật tắt tiếng Việt theo từng phiên.
+
+Tiêu chí nghiệm thu
+Ẩn dịch vẫn giữ văn bản tiếng Anh và mốc giờ.
+
+Ca cần kiểm tra thêm
+Kiểm tra tập một câu trên màn nhỏ.
+
+Tham chiếu B61031 · Lingo V6.1 · S04 · frontend
+Phụ thuộc nghiệp vụ B61019
+Vùng mã apps/web/src/features
+Giao diện liên quan GET /media
+Dữ liệu Edition
+Nhánh dự kiến feature/issue-61031-media
+Điểm ước tính 5
+
+Hoàn tất khi có bằng chứng kiểm thử gắn với revision, đã rà soát quyền và cập nhật tài liệu ảnh hưởng.",High,lingo-v6-1,5
+61032,61031,Subtask,Kiểm thử · Đọc phụ đề hai ngôn ngữ,"Thiết lập dữ liệu thử cho “Đọc phụ đề hai ngôn ngữ”.
+1. Bật tắt tiếng Việt theo từng phiên.
+2. Xác minh kết quả sau khi tải lại. Ẩn dịch vẫn giữ văn bản tiếng Anh và mốc giờ.
+3. Kiểm tra tập một câu trên màn nhỏ. Đối chiếu quy tắc của B61031, ghi nhận sai lệch và kiểm tra dữ liệu của tài khoản khác không đổi.
+4. Đính kèm kết quả đã ẩn thông tin cá nhân.
+
+Tham chiếu B61032 · Lingo V6.1 · S04 · qa
+Phụ thuộc nghiệp vụ B61031
+Vùng mã tests/integration
+Giao diện liên quan GET /media
+Dữ liệu Edition
+Nhánh dự kiến feature/issue-61032-media
+Điểm ước tính tính ở cấp Story hoặc Task
+
+Hoàn tất khi có bằng chứng kiểm thử gắn với revision, đã rà soát quyền và cập nhật tài liệu ảnh hưởng.",High,lingo-v6-1,
+61033,61028,Story,Đi từ tập vào bài,"Với vai trò học viên, tôi cần đi từ tập vào bài để hoàn thành mục tiêu “Lingo Media và học theo tập”.
+
+Yêu cầu kỹ thuật
+Chuyển mã tập đến Giáo trình và kiểm tra phiên.
+
+Tiêu chí nghiệm thu
+Chọn đúng bài hoặc tiếp tục lượt dở khi có tài khoản.
+
+Ca cần kiểm tra thêm
+Khách đăng nhập trước khi học.
+
+Tham chiếu B61033 · Lingo V6.1 · S04 · frontend
+Phụ thuộc nghiệp vụ B61019
+Vùng mã apps/web/src/features
+Giao diện liên quan GET /media
+Dữ liệu Edition
+Nhánh dự kiến feature/issue-61033-media
+Điểm ước tính 3
+
+Hoàn tất khi có bằng chứng kiểm thử gắn với revision, đã rà soát quyền và cập nhật tài liệu ảnh hưởng.",High,lingo-v6-1,3
+61034,61033,Subtask,Kiểm thử · Đi từ tập vào bài,"Thiết lập dữ liệu thử cho “Đi từ tập vào bài”.
+1. Chuyển mã tập đến Giáo trình và kiểm tra phiên.
+2. Xác minh kết quả sau khi tải lại. Chọn đúng bài hoặc tiếp tục lượt dở khi có tài khoản.
+3. Khách đăng nhập trước khi học. Đối chiếu quy tắc của B61033, ghi nhận sai lệch và kiểm tra dữ liệu của tài khoản khác không đổi.
+4. Đính kèm kết quả đã ẩn thông tin cá nhân.
+
+Tham chiếu B61034 · Lingo V6.1 · S04 · qa
+Phụ thuộc nghiệp vụ B61033
+Vùng mã tests/integration
+Giao diện liên quan GET /media
+Dữ liệu Edition
+Nhánh dự kiến feature/issue-61034-media
+Điểm ước tính tính ở cấp Story hoặc Task
+
+Hoàn tất khi có bằng chứng kiểm thử gắn với revision, đã rà soát quyền và cập nhật tài liệu ảnh hưởng.",High,lingo-v6-1,
+61035,61028,Story,Xuất TXT và VTT,"Với vai trò học viên, tôi cần xuất txt và vtt để hoàn thành mục tiêu “Lingo Media và học theo tập”.
+
+Yêu cầu kỹ thuật
+So sánh tên vai, mốc giờ và nội dung hai định dạng.
+
+Tiêu chí nghiệm thu
+Tệp UTF-8 đúng thứ tự, dòng cuối có điểm kết thúc.
+
+Ca cần kiểm tra thêm
+Kịch bản có dấu tiếng Việt và ký hiệu góc.
+
+Tham chiếu B61035 · Lingo V6.1 · S04 · frontend
+Phụ thuộc nghiệp vụ B61019
+Vùng mã apps/web/src/features
+Giao diện liên quan GET /media
+Dữ liệu Edition
+Nhánh dự kiến feature/issue-61035-media
+Điểm ước tính 5
+
+Hoàn tất khi có bằng chứng kiểm thử gắn với revision, đã rà soát quyền và cập nhật tài liệu ảnh hưởng.",High,lingo-v6-1,5
+61036,61035,Subtask,Kiểm thử · Xuất TXT và VTT,"Thiết lập dữ liệu thử cho “Xuất TXT và VTT”.
+1. So sánh tên vai, mốc giờ và nội dung hai định dạng.
+2. Xác minh kết quả sau khi tải lại. Tệp UTF-8 đúng thứ tự, dòng cuối có điểm kết thúc.
+3. Kịch bản có dấu tiếng Việt và ký hiệu góc. Đối chiếu quy tắc của B61035, ghi nhận sai lệch và kiểm tra dữ liệu của tài khoản khác không đổi.
+4. Đính kèm kết quả đã ẩn thông tin cá nhân.
+
+Tham chiếu B61036 · Lingo V6.1 · S04 · qa
+Phụ thuộc nghiệp vụ B61035
+Vùng mã tests/integration
+Giao diện liên quan GET /media
+Dữ liệu Edition
+Nhánh dự kiến feature/issue-61036-media
+Điểm ước tính tính ở cấp Story hoặc Task
+
+Hoàn tất khi có bằng chứng kiểm thử gắn với revision, đã rà soát quyền và cập nhật tài liệu ảnh hưởng.",High,lingo-v6-1,
+61037,,Epic,Jira và quy trình phát hành,"Mục tiêu cho kỹ sư
+- Không có ID trùng hoặc cha xuất hiện sau con
+- Các liên kết cha con khớp CSV sau nhập
+- SHA từ remote trùng bản được duyệt, không ghi đè lịch sử
+- Lỗi migration hoặc sai quyền làm CI thất bại
+
+Tham chiếu B61037 · Lingo V6.1 · S05 · architect
+Phụ thuộc nghiệp vụ B61001
+Vùng mã docs/adr
+Giao diện liên quan CI / Git
+Dữ liệu Không đổi
+Nhánh dự kiến feature/issue-61037-delivery
+Điểm ước tính tính ở cấp Story hoặc Task
+
+Hoàn tất khi có bằng chứng kiểm thử gắn với revision, đã rà soát quyền và cập nhật tài liệu ảnh hưởng.",High,lingo-v6-1,
+61038,61037,Task,Kiểm tra cây Jira,"Với vai trò kỹ sư, tôi cần kiểm tra cây jira để hoàn thành mục tiêu “Jira và quy trình phát hành”.
+
+Yêu cầu kỹ thuật
+Kiểm tra ID và quan hệ Epic, Story, Subtask.
+
+Tiêu chí nghiệm thu
+Không có ID trùng hoặc cha xuất hiện sau con.
+
+Ca cần kiểm tra thêm
+Đảo ngược hai dòng liên quan.
+
+Tham chiếu B61038 · Lingo V6.1 · S05 · devops
+Phụ thuộc nghiệp vụ B61001
+Vùng mã infrastructure
+Giao diện liên quan CI / Git
+Dữ liệu Không đổi
+Nhánh dự kiến feature/issue-61038-delivery
+Điểm ước tính 3
+
+Hoàn tất khi có bằng chứng kiểm thử gắn với revision, đã rà soát quyền và cập nhật tài liệu ảnh hưởng.",High,lingo-v6-1,3
+61039,61038,Subtask,Kiểm thử · Kiểm tra cây Jira,"Thiết lập dữ liệu thử cho “Kiểm tra cây Jira”.
+1. Kiểm tra ID và quan hệ Epic, Story, Subtask.
+2. Xác minh kết quả sau khi tải lại. Không có ID trùng hoặc cha xuất hiện sau con.
+3. Đảo ngược hai dòng liên quan. Đối chiếu quy tắc của B61038, ghi nhận sai lệch và kiểm tra dữ liệu của tài khoản khác không đổi.
+4. Đính kèm kết quả đã ẩn thông tin cá nhân.
+
+Tham chiếu B61039 · Lingo V6.1 · S05 · qa
+Phụ thuộc nghiệp vụ B61038
+Vùng mã tests/integration
+Giao diện liên quan CI / Git
+Dữ liệu Không đổi
+Nhánh dự kiến feature/issue-61039-delivery
+Điểm ước tính tính ở cấp Story hoặc Task
+
+Hoàn tất khi có bằng chứng kiểm thử gắn với revision, đã rà soát quyền và cập nhật tài liệu ảnh hưởng.",High,lingo-v6-1,
+61040,61037,Task,Thử nhập Jira,"Với vai trò kỹ sư, tôi cần thử nhập jira để hoàn thành mục tiêu “Jira và quy trình phát hành”.
+
+Yêu cầu kỹ thuật
+Dùng một lô thử trên project trống.
+
+Tiêu chí nghiệm thu
+Các liên kết cha con khớp CSV sau nhập.
+
+Ca cần kiểm tra thêm
+Kiểm tra tên Subtask khác chính tả.
+
+Tham chiếu B61040 · Lingo V6.1 · S05 · devops
+Phụ thuộc nghiệp vụ B61001
+Vùng mã infrastructure
+Giao diện liên quan CI / Git
+Dữ liệu Không đổi
+Nhánh dự kiến feature/issue-61040-delivery
+Điểm ước tính 3
+
+Hoàn tất khi có bằng chứng kiểm thử gắn với revision, đã rà soát quyền và cập nhật tài liệu ảnh hưởng.",High,lingo-v6-1,3
+61041,61040,Subtask,Kiểm thử · Thử nhập Jira,"Thiết lập dữ liệu thử cho “Thử nhập Jira”.
+1. Dùng một lô thử trên project trống.
+2. Xác minh kết quả sau khi tải lại. Các liên kết cha con khớp CSV sau nhập.
+3. Kiểm tra tên Subtask khác chính tả. Đối chiếu quy tắc của B61040, ghi nhận sai lệch và kiểm tra dữ liệu của tài khoản khác không đổi.
+4. Đính kèm kết quả đã ẩn thông tin cá nhân.
+
+Tham chiếu B61041 · Lingo V6.1 · S05 · qa
+Phụ thuộc nghiệp vụ B61040
+Vùng mã tests/integration
+Giao diện liên quan CI / Git
+Dữ liệu Không đổi
+Nhánh dự kiến feature/issue-61041-delivery
+Điểm ước tính tính ở cấp Story hoặc Task
+
+Hoàn tất khi có bằng chứng kiểm thử gắn với revision, đã rà soát quyền và cập nhật tài liệu ảnh hưởng.",High,lingo-v6-1,
+61042,61037,Task,Xuất bản GitHub,"Với vai trò kỹ sư, tôi cần xuất bản github để hoàn thành mục tiêu “Jira và quy trình phát hành”.
+
+Yêu cầu kỹ thuật
+Xác nhận chủ repo và nhánh trước thao tác push.
+
+Tiêu chí nghiệm thu
+SHA từ remote trùng bản được duyệt, không ghi đè lịch sử.
+
+Ca cần kiểm tra thêm
+Remote có commit độc lập.
+
+Tham chiếu B61042 · Lingo V6.1 · S05 · devops
+Phụ thuộc nghiệp vụ B61001
+Vùng mã infrastructure
+Giao diện liên quan CI / Git
+Dữ liệu Không đổi
+Nhánh dự kiến feature/issue-61042-delivery
+Điểm ước tính 5
+
+Hoàn tất khi có bằng chứng kiểm thử gắn với revision, đã rà soát quyền và cập nhật tài liệu ảnh hưởng.",High,lingo-v6-1,5
+61043,61042,Subtask,Kiểm thử · Xuất bản GitHub,"Thiết lập dữ liệu thử cho “Xuất bản GitHub”.
+1. Xác nhận chủ repo và nhánh trước thao tác push.
+2. Xác minh kết quả sau khi tải lại. SHA từ remote trùng bản được duyệt, không ghi đè lịch sử.
+3. Remote có commit độc lập. Đối chiếu quy tắc của B61042, ghi nhận sai lệch và kiểm tra dữ liệu của tài khoản khác không đổi.
+4. Đính kèm kết quả đã ẩn thông tin cá nhân.
+
+Tham chiếu B61043 · Lingo V6.1 · S05 · qa
+Phụ thuộc nghiệp vụ B61042
+Vùng mã tests/integration
+Giao diện liên quan CI / Git
+Dữ liệu Không đổi
+Nhánh dự kiến feature/issue-61043-delivery
+Điểm ước tính tính ở cấp Story hoặc Task
+
+Hoàn tất khi có bằng chứng kiểm thử gắn với revision, đã rà soát quyền và cập nhật tài liệu ảnh hưởng.",High,lingo-v6-1,
+61044,61037,Task,Chuẩn bị CI,"Với vai trò kỹ sư, tôi cần chuẩn bị ci để hoàn thành mục tiêu “Jira và quy trình phát hành”.
+
+Yêu cầu kỹ thuật
+Chạy bộ test nâng cấp và kiểm tra quyền CMS.
+
+Tiêu chí nghiệm thu
+Lỗi migration hoặc sai quyền làm CI thất bại.
+
+Ca cần kiểm tra thêm
+Tạm dùng fixture trả HTTP 200 cho khách.
+
+Tham chiếu B61044 · Lingo V6.1 · S05 · devops
+Phụ thuộc nghiệp vụ B61001
+Vùng mã infrastructure
+Giao diện liên quan CI / Git
+Dữ liệu Không đổi
+Nhánh dự kiến feature/issue-61044-delivery
+Điểm ước tính 2
+
+Hoàn tất khi có bằng chứng kiểm thử gắn với revision, đã rà soát quyền và cập nhật tài liệu ảnh hưởng.",High,lingo-v6-1,2
+61045,61044,Subtask,Kiểm thử · Chuẩn bị CI,"Thiết lập dữ liệu thử cho “Chuẩn bị CI”.
+1. Chạy bộ test nâng cấp và kiểm tra quyền CMS.
+2. Xác minh kết quả sau khi tải lại. Lỗi migration hoặc sai quyền làm CI thất bại.
+3. Tạm dùng fixture trả HTTP 200 cho khách. Đối chiếu quy tắc của B61044, ghi nhận sai lệch và kiểm tra dữ liệu của tài khoản khác không đổi.
+4. Đính kèm kết quả đã ẩn thông tin cá nhân.
+
+Tham chiếu B61045 · Lingo V6.1 · S05 · qa
+Phụ thuộc nghiệp vụ B61044
+Vùng mã tests/integration
+Giao diện liên quan CI / Git
+Dữ liệu Không đổi
+Nhánh dự kiến feature/issue-61045-delivery
+Điểm ước tính tính ở cấp Story hoặc Task
+
+Hoàn tất khi có bằng chứng kiểm thử gắn với revision, đã rà soát quyền và cập nhật tài liệu ảnh hưởng.",High,lingo-v6-1,

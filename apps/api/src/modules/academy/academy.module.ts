@@ -2,13 +2,13 @@ import { Module, Controller, Body, Get, Post, Put, Req, UseGuards } from '@nestj
 import { AuthGuard } from '@nestjs/passport';
 import { StorageModule } from '../../infrastructure/storage.module';
 import type { Actor } from '../identity/auth';
-import { lessons, test } from './catalog';
+import { test } from './catalog';
 import { AcademyService } from './academy.service';
 @Controller('api/v1/academy')
 class AcademyController {
   constructor(private service: AcademyService) {}
-  @Get() catalog() {
-    return { lessons, test };
+  @Get() async catalog() {
+    return { lessons: await this.service.list(), test };
   }
   @Get('me') @UseGuards(AuthGuard('jwt')) book(@Req() r: Actor) {
     return this.service.book(r.user.id);

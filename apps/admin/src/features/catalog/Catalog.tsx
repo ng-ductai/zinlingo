@@ -1,3 +1,4 @@
+import { Studio } from '../studio/Studio';
 import { Billing } from '../billing/Billing';
 import React, { useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
@@ -108,6 +109,12 @@ export function Admin() {
             <p>
               {data.users} tài khoản · {data.total} lượt luyện · {data.words.length} từ
             </p>
+            <details>
+              <summary style={{ cursor: 'pointer', padding: 16, fontWeight: 700 }}>
+                Lingo Studio · Học liệu và Media
+              </summary>
+              <Studio />
+            </details>
             <Billing />
             {job && (
               <aside>

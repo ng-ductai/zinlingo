@@ -1,0 +1,61 @@
+.studio-layout {
+  display: grid;
+  grid-template-columns: minmax(185px, 25%) 1fr;
+  gap: 24px;
+}
+.studio-layout aside {
+  max-height: 760px;
+  overflow: auto;
+  background: var(--bg);
+  padding: 10px;
+  border-radius: 16px;
+}
+.studio-layout aside button {
+  width: 100%;
+  text-align: left;
+  margin-bottom: 5px;
+}
+.studio fieldset {
+  padding: 0;
+  margin: 0;
+  border: none;
+  min-width: 0;
+}
+.studio-cols,
+.studio-seg {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.studio label {
+  display: block;
+  font-size: 14px;
+  margin: 8px 0;
+}
+.studio label.studio-option {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.studio input[type='radio'] {
+  width: auto;
+}
+.studio-seg {
+  background: var(--bg);
+  padding: 12px;
+  border-radius: 16px;
+  margin: 10px 0;
+}
+.studio .row {
+  margin: 14px 0;
+}
+@media (max-width: 750px) {
+  .studio-layout,
+  .studio-cols,
+  .studio-seg {
+    grid-template-columns: 1fr;
+  }
+  .studio-layout aside {
+    max-height: 180px;
+  }
+}

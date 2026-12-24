@@ -3,16 +3,36 @@ import { dayKey } from '../../../../../packages/utils/study';
 import { z } from 'zod';
 import { Repository } from '../../infrastructure/repository';
 import { levels, Mark } from '../../../../../packages/contracts/academy';
-import { lessons, expected, clean, place, test } from './catalog';
+import { asLesson } from '../studio/studio.service';
+import type { Draft } from '../../../../../packages/contracts/studio';
+import { clean, place, test } from './catalog';
 @Injectable()
 export class AcademyService {
   constructor(private db: Repository) {}
+  async list() {
+    const rows = await this.db.edition.findMany({
+      where: { active: true },
+      include: { content: { select: { level: true } } },
+      orderBy: { key: 'asc' },
+    });
+    return rows.map((e) => asLesson(e, e.content.level));
+  }
   async book(userId: string) {
     const [profile, runs] = await this.db.$transaction([
       this.db.learnerProfile.findUnique({ where: { userId } }),
-      this.db.lessonRun.findMany({ where: { userId }, orderBy: { updatedAt: 'desc' } }),
+      this.db.lessonRun.findMany({
+        where: { userId },
+        include: { edition: { include: { content: { select: { level: true } } } } },
+        orderBy: { updatedAt: 'desc' },
+      }),
     ]);
-    return { profile, runs };
+    return {
+      profile,
+      runs: runs.map(({ edition, ...r }) => ({
+        ...r,
+        snapshot: asLesson(edition, edition.content.level),
+      })),
+    };
   }
   profile(userId: string, data: unknown) {
     const fields = z
@@ -36,9 +56,10 @@ export class AcademyService {
     return place(input);
   }
   answer(userId: string, data: unknown) {
-    const { lesson, id, index, answer, seconds } = z
+    const { lesson, id, index, answer, seconds, edition } = z
       .object({
-        lesson: z.string().max(10),
+        lesson: z.string().max(48),
+        edition: z.string().max(80).optional(),
         id: z.string().uuid(),
         seconds: z.number().int().min(0).max(300).default(0),
         index: z.number().int().min(0).max(2),
@@ -46,13 +67,6 @@ export class AcademyService {
       })
       .strict()
       .parse(data);
-    const i = lessons.findIndex((l) => l.id === lesson);
-    if (
-      i < 0 ||
-      !clean(answer) ||
-      (index < 2 && ![lessons[i].options, lessons[i].words][index].includes(answer))
-    )
-      throw new BadRequestException();
     return this.db.$transaction(async (tx) => {
       await tx.$queryRaw`SELECT "id" FROM "User" WHERE "id"=${userId} FOR UPDATE`;
       const old = await tx.lessonRun.findUnique({ where: { id } });
@@ -61,7 +75,14 @@ export class AcademyService {
       const answers = (old?.answers ?? []) as Mark[];
       if (answers[index]?.answer === answer) return old;
       if (answers.length !== index) throw new ConflictException();
-      const target = expected(i)[index];
+      const source = await tx.edition.findFirst({
+        where: old ? { id: old.editionId } : { key: lesson, active: true },
+      });
+      if (!source || (edition && source.id !== edition)) throw new ConflictException();
+      const d = source.data as Draft;
+      if (!clean(answer) || (index < 2 && ![d.options, d.words][index].includes(answer)))
+        throw new BadRequestException();
+      const target = [d.meaning, d.right, d.segments[0].en][index];
       answers.push({
         answer,
         expected: target,
@@ -80,7 +101,9 @@ export class AcademyService {
       });
       return old
         ? tx.lessonRun.update({ where: { id }, data: change })
-        : tx.lessonRun.create({ data: { id, userId, lesson, ...change } });
+        : tx.lessonRun.create({
+            data: { id, userId, lesson, editionId: source.id, ...change },
+          });
     });
   }
 }

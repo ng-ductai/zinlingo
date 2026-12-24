@@ -1,4 +1,6 @@
-# Lingo 4 · Quyết định kiến trúc
+# Lingo 6.1 · Quyết định kiến trúc
+
+[Kiến trúc CMS](architecture/system-design.md) · [API V6.1](architecture/api-design.md)
 
 ## Luồng dữ liệu
 
@@ -13,7 +15,7 @@ Trình duyệt gọi /api trên cùng origin. Nginx tách yêu cầu giao diện
 | packages/database | Prisma schema, seed và dữ liệu mẫu |
 | packages/ui, i18n, config, contracts, api-client, design-tokens, utils, validation | Thành phần và hợp đồng chia sẻ, nhập trực tiếp từ TypeScript |
 
-Backend tách StorageModule, IdentityModule, LearningModule , ContentAdminModule và BillingModule trong một ứng dụng NestJS với controller, service và Repository mở rộng PrismaClient, truyền phụ thuộc qua constructor. FsrsScheduler cô lập thư viện lịch ôn. HTTP và MinIO đóng vai trò adapter. Không có dịch vụ mạng riêng cho từng nghiệp vụ. Chỉ worker chạy tách tiến trình. Billing mô phỏng giao dịch và quản lý quyền học. Xem [runbook](runbooks/billing.md).
+Backend tách StorageModule, IdentityModule, LearningModule, AcademyModule, StudioModule, ContentAdminModule và BillingModule trong một ứng dụng NestJS với controller, service và Repository mở rộng PrismaClient, truyền phụ thuộc qua constructor. FsrsScheduler cô lập thư viện lịch ôn. HTTP và MinIO đóng vai trò adapter. Không có dịch vụ mạng riêng cho từng nghiệp vụ. Chỉ worker chạy tách tiến trình. Billing mô phỏng giao dịch và quản lý quyền học. Xem [runbook](runbooks/billing.md).
 
 ## Dữ liệu
 

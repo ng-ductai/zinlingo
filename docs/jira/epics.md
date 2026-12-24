@@ -1,15 +1,44 @@
-# Danh mục Epic
+# Phạm vi và thứ tự phụ thuộc
 
-ID dưới đây là ID tạm của CSV.
-
-- 1. Quản lý phát hành · V5.1 · Kỹ sư
-- 8. Tài khoản và hồ sơ · V6 · Học viên
-- 15. Định hướng học tập · V6 · Người học mới
-- 22. Giáo trình · V6 · Biên tập viên
-- 29. Tiến độ và học lại · V6 · Học viên
-- 38. Luyện kỹ năng · V7 · Học viên
-- 45. Gia sư AI · V8 · Học viên
-- 52. Thanh toán thật · V9 · Quản trị viên
-- 59. Duy trì thói quen · V10 · Học viên
-- 66. Vận hành · V11 · Kỹ sư
-- 73. Học di động · V12 · Học viên
+| ID | Epic | Đợt | Cần trước |
+|---|---|---|---|
+| B61001 | Đối chiếu các phiên bản | V6.1 | — |
+| B61010 | Kho học liệu dùng chung | V6.1 | B61001 |
+| B61019 | CMS Lingo Studio | V6.1 | B61010 |
+| B61028 | Lingo Media và học theo tập | V6.1 | B61019 |
+| B61037 | Jira và quy trình phát hành | V6.1 | B61001 |
+| B61046 | Tài khoản học viên | V7.0 | B61010 |
+| B61055 | Trung tâm tám kỹ năng | V7.0 | B61010 |
+| B61064 | Quản lý khóa và bài | V7.0 | B61019 |
+| B61073 | Thư viện tài nguyên | V7.0 | B61019 |
+| B61082 | Nhập và kiểm duyệt hàng loạt | V7.0 | B61064 |
+| B61091 | Sentence Trainer | V7.1 | B61064 |
+| B61100 | Không gian học tập trung | V7.1 | B61091 |
+| B61109 | Chấm lỗi theo từ | V7.1 | B61091 |
+| B61118 | Trình phát bài nghe | V7.2 | B61073 |
+| B61127 | Nghe chép nâng cao | V7.2 | B61118, B61109 |
+| B61136 | Chuỗi podcast và video dọc | V7.2 | B61028, B61073 |
+| B61145 | Từ điển cá nhân | V7.3 | B61091 |
+| B61154 | Ôn thẻ theo ngữ cảnh | V7.3 | B61145 |
+| B61163 | Luyện viết | V7.4 | B61109 |
+| B61172 | Ngữ pháp trong ngữ cảnh | V7.4 | B61163 |
+| B61181 | Shadowing và ghi âm | V7.5 | B61118 |
+| B61190 | Đọc hiểu và ngân hàng đề | V7.5 | B61109 |
+| B61199 | Sổ lỗi cá nhân | V7.6 | B61109 |
+| B61208 | Ôn tập hôm nay | V7.6 | B61199, B61154 |
+| B61217 | Bảng xếp hạng tự nguyện | V7.7 | B61208 |
+| B61226 | Động lực học | V7.7 | B61217 |
+| B61235 | Trung tâm kiến thức | V7.8 | B61019 |
+| B61244 | Khám phá nội dung | V7.8 | B61235 |
+| B61253 | Phân tích học tập | V7.9 | B61208 |
+| B61262 | Nhắc học và thông báo | V7.9 | B61208 |
+| B61271 | Sản xuất video đa định dạng | V7.9 | B61136 |
+| B61280 | Lịch phát hành đa kênh | V7.9 | B61271 |
+| B61289 | Gia sư AI | V8 | B61163, B61181 |
+| B61298 | Trợ lý biên tập AI | V8 | B61271, B61289 |
+| B61307 | Cổng thanh toán thật | V9 | B61046 |
+| B61316 | Vòng đời gói học | V9 | B61307 |
+| B61325 | Học theo nhóm | V10 | B61226 |
+| B61334 | Độ tin cậy hệ thống | V11 | B61010 |
+| B61343 | Quyền riêng tư và truy cập | V11 | B61046 |
+| B61352 | Ứng dụng di động và PWA | V12 | B61010, B61343 |

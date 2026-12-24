@@ -41,7 +41,7 @@ export function useAcademy(user: string) {
   function start(lesson: Lesson) {
     const old = pending(lesson);
     set({
-      lesson,
+      lesson: old?.snapshot || lesson,
       started: Date.now(),
       id: old?.id || crypto.randomUUID(),
       index: old?.steps || 0,
@@ -83,6 +83,7 @@ export function useAcademy(user: string) {
           Math.max(1, Math.round((Date.now() - current.started) / 1000))
         ),
         lesson: lesson.id,
+        edition: lesson.edition,
         id,
         index,
         answer,

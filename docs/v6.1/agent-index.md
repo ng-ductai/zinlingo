@@ -1,0 +1,42 @@
+# Chọn một phạm vi trước khi đọc mã
+
+- [Đối chiếu các phiên bản](../agents/modules/release.md) · qa
+- [Kho học liệu dùng chung](../agents/modules/library.md) · database
+- [CMS Lingo Studio](../agents/modules/studio.md) · admin
+- [Lingo Media và học theo tập](../agents/modules/media.md) · frontend
+- [Jira và quy trình phát hành](../agents/modules/delivery.md) · devops
+- [Tài khoản học viên](../agents/modules/identity.md) · backend
+- [Trung tâm tám kỹ năng](../agents/modules/hub.md) · frontend
+- [Quản lý khóa và bài](../agents/modules/curriculum.md) · admin
+- [Thư viện tài nguyên](../agents/modules/assets.md) · backend
+- [Nhập và kiểm duyệt hàng loạt](../agents/modules/authoring.md) · admin
+- [Sentence Trainer](../agents/modules/trainer.md) · frontend
+- [Không gian học tập trung](../agents/modules/focus.md) · frontend
+- [Chấm lỗi theo từ](../agents/modules/grading.md) · backend
+- [Trình phát bài nghe](../agents/modules/audio.md) · frontend
+- [Nghe chép nâng cao](../agents/modules/dictation.md) · frontend
+- [Chuỗi podcast và video dọc](../agents/modules/podcast.md) · admin
+- [Từ điển cá nhân](../agents/modules/vocab.md) · frontend
+- [Ôn thẻ theo ngữ cảnh](../agents/modules/cards.md) · backend
+- [Luyện viết](../agents/modules/writing.md) · frontend
+- [Ngữ pháp trong ngữ cảnh](../agents/modules/grammar.md) · frontend
+- [Shadowing và ghi âm](../agents/modules/voice.md) · frontend
+- [Đọc hiểu và ngân hàng đề](../agents/modules/reading.md) · backend
+- [Sổ lỗi cá nhân](../agents/modules/errors.md) · backend
+- [Ôn tập hôm nay](../agents/modules/daily.md) · backend
+- [Bảng xếp hạng tự nguyện](../agents/modules/rank.md) · backend
+- [Động lực học](../agents/modules/rewards.md) · backend
+- [Trung tâm kiến thức](../agents/modules/knowledge.md) · admin
+- [Khám phá nội dung](../agents/modules/seo.md) · frontend
+- [Phân tích học tập](../agents/modules/insights.md) · frontend
+- [Nhắc học và thông báo](../agents/modules/alerts.md) · worker
+- [Sản xuất video đa định dạng](../agents/modules/render.md) · worker
+- [Lịch phát hành đa kênh](../agents/modules/channels.md) · worker
+- [Gia sư AI](../agents/modules/tutor.md) · backend
+- [Trợ lý biên tập AI](../agents/modules/creative.md) · admin
+- [Cổng thanh toán thật](../agents/modules/payments.md) · billing
+- [Vòng đời gói học](../agents/modules/plans.md) · billing
+- [Học theo nhóm](../agents/modules/community.md) · backend
+- [Độ tin cậy hệ thống](../agents/modules/operations.md) · devops
+- [Quyền riêng tư và truy cập](../agents/modules/privacy.md) · backend
+- [Ứng dụng di động và PWA](../agents/modules/mobile.md) · frontend

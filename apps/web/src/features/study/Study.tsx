@@ -1,4 +1,5 @@
 'use client';
+import { Media } from '../media/Media';
 import { Academy } from '../academy/Academy';
 import React from 'react';
 import { Plans } from '../plans/Plans';
@@ -12,10 +13,11 @@ import {
 } from '../../../../../packages/utils/study';
 import type { Word, Profile, Mode } from '../../../../../packages/contracts';
 import { useStudySession } from './useStudySession';
-const tabs = ['today', 'review', 'course', 'dictionary', 'plans'];
+const tabs = ['today', 'review', 'course', 'dictionary', 'plans', 'media'];
 const modes: Mode[] = ['review', 'dictation', 'speak', 'quiz'];
 const icons = ['▤', '♫', '◉', 'ϟ'];
 export function Study() {
+  const [focus, selectLesson] = React.useState('');
   const {
     t,
     client,
@@ -134,6 +136,7 @@ export function Study() {
                 key={key}
                 className={tab === n ? 'active' : ''}
                 onClick={() => {
+                  selectLesson('');
                   setTab(n);
                   setTopic(-1);
                   search('');
@@ -198,7 +201,18 @@ export function Study() {
             🔥 {streak} {t('streak')}
           </strong>
         </div>
-        {tab === 4 ? (
+        {tab === 5 ? (
+          <Media
+            lang={prefs.language}
+            speak={speak}
+            learn={(k) => {
+              selectLesson(k);
+              setTab(2);
+              setTopic(-1);
+              if (!me.data) open('login');
+            }}
+          />
+        ) : tab === 4 ? (
           <Plans user={me.data?.username || ''} login={() => open('login')} />
         ) : tab === 0 ? (
           <>
@@ -281,6 +295,8 @@ export function Study() {
           </>
         ) : tab === 2 && topic < 0 ? (
           <Academy
+            focus={focus}
+            clear={() => selectLesson('')}
             key={me.data?.username || 'guest'}
             user={me.data?.username || ''}
             lang={prefs.language}

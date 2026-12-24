@@ -1,0 +1,182 @@
+﻿Work item ID,Parent,Work type,Summary,Description,Priority,Labels
+1,,Epic,Quản lý phát hành,V5.1 · Kỹ sư · Hoàn tất khi các tiêu chí con được xác minh.,High,lingo-v5-1
+2,1,Task,Kiểm tra backlog,"Với vai trò kỹ sư, tôi cần kiểm tra backlog.
+
+Tiêu chí nghiệm thu
+ID duy nhất, cha đứng trước con, đủ bốn loại công việc.",High,lingo-v5-1
+3,2,Sub-task,Xác minh · Kiểm tra backlog,"ID duy nhất, cha đứng trước con, đủ bốn loại công việc. Ghi phiên bản, dữ liệu thử, kết quả mong đợi và thực tế. Đính kèm bằng chứng đã loại dữ liệu riêng tư.",High,lingo-v5-1
+4,1,Task,Đóng gói phát hành,"Với vai trò kỹ sư, tôi cần đóng gói phát hành.
+
+Tiêu chí nghiệm thu
+Git sạch, ZIP giải nén và git fsck đạt.",High,lingo-v5-1
+5,4,Sub-task,Xác minh · Đóng gói phát hành,"Git sạch, ZIP giải nén và git fsck đạt. Ghi phiên bản, dữ liệu thử, kết quả mong đợi và thực tế. Đính kèm bằng chứng đã loại dữ liệu riêng tư.",High,lingo-v5-1
+6,1,Task,Xác nhận CI,"Với vai trò kỹ sư, tôi cần xác nhận ci.
+
+Tiêu chí nghiệm thu
+Build, test và Helm đạt trên nhánh đích trước khi phát hành.",High,lingo-v5-1
+7,6,Sub-task,Xác minh · Xác nhận CI,"Build, test và Helm đạt trên nhánh đích trước khi phát hành. Ghi phiên bản, dữ liệu thử, kết quả mong đợi và thực tế. Đính kèm bằng chứng đã loại dữ liệu riêng tư.",High,lingo-v5-1
+8,,Epic,Tài khoản và hồ sơ,V6 · Học viên · Hoàn tất khi các tiêu chí con được xác minh.,High,lingo-v6
+9,8,Story,Chỉnh hồ sơ,"Với vai trò học viên, tôi cần chỉnh hồ sơ.
+
+Tiêu chí nghiệm thu
+Tên hiển thị, mục tiêu và số phút được giữ sau đăng nhập lại.",High,lingo-v6
+10,9,Sub-task,Xác minh · Chỉnh hồ sơ,"Tên hiển thị, mục tiêu và số phút được giữ sau đăng nhập lại. Ghi phiên bản, dữ liệu thử, kết quả mong đợi và thực tế. Đính kèm bằng chứng đã loại dữ liệu riêng tư.",High,lingo-v6
+11,8,Story,Đổi mật khẩu,"Với vai trò học viên, tôi cần đổi mật khẩu.
+
+Tiêu chí nghiệm thu
+Từ chối mật khẩu cũ sai, thu hồi phiên khác khi đổi thành công.",High,lingo-v6
+12,11,Sub-task,Xác minh · Đổi mật khẩu,"Từ chối mật khẩu cũ sai, thu hồi phiên khác khi đổi thành công. Ghi phiên bản, dữ liệu thử, kết quả mong đợi và thực tế. Đính kèm bằng chứng đã loại dữ liệu riêng tư.",High,lingo-v6
+13,8,Story,Khôi phục qua email,"Với vai trò học viên, tôi cần khôi phục qua email.
+
+Tiêu chí nghiệm thu
+Liên kết dùng một lần, hết hạn và không tiết lộ tài khoản.",High,lingo-v6
+14,13,Sub-task,Xác minh · Khôi phục qua email,"Liên kết dùng một lần, hết hạn và không tiết lộ tài khoản. Ghi phiên bản, dữ liệu thử, kết quả mong đợi và thực tế. Đính kèm bằng chứng đã loại dữ liệu riêng tư.",High,lingo-v6
+15,,Epic,Định hướng học tập,V6 · Người học mới · Hoàn tất khi các tiêu chí con được xác minh.,High,lingo-v6
+16,15,Story,Chọn trình độ,"Với vai trò người học mới, tôi cần chọn trình độ.
+
+Tiêu chí nghiệm thu
+Có đủ A1 đến C2 và chỉnh lại được.",High,lingo-v6
+17,16,Sub-task,Xác minh · Chọn trình độ,"Có đủ A1 đến C2 và chỉnh lại được. Ghi phiên bản, dữ liệu thử, kết quả mong đợi và thực tế. Đính kèm bằng chứng đã loại dữ liệu riêng tư.",High,lingo-v6
+18,15,Story,Thử sức đầu vào,"Với vai trò người học mới, tôi cần thử sức đầu vào.
+
+Tiêu chí nghiệm thu
+Chấm trên máy chủ và cho phép chọn lại mức gợi ý.",High,lingo-v6
+19,18,Sub-task,Xác minh · Thử sức đầu vào,"Chấm trên máy chủ và cho phép chọn lại mức gợi ý. Ghi phiên bản, dữ liệu thử, kết quả mong đợi và thực tế. Đính kèm bằng chứng đã loại dữ liệu riêng tư.",High,lingo-v6
+20,15,Story,Gợi ý lộ trình,"Với vai trò người học mới, tôi cần gợi ý lộ trình.
+
+Tiêu chí nghiệm thu
+Hiển thị khóa theo trình độ đã lưu và cho phép học tự do.",High,lingo-v6
+21,20,Sub-task,Xác minh · Gợi ý lộ trình,"Hiển thị khóa theo trình độ đã lưu và cho phép học tự do. Ghi phiên bản, dữ liệu thử, kết quả mong đợi và thực tế. Đính kèm bằng chứng đã loại dữ liệu riêng tư.",High,lingo-v6
+22,,Epic,Giáo trình,V6 · Biên tập viên · Hoàn tất khi các tiêu chí con được xác minh.,High,lingo-v6
+23,22,Story,Tổ chức khóa học,"Với vai trò biên tập viên, tôi cần tổ chức khóa học.
+
+Tiêu chí nghiệm thu
+Mỗi mức có các bài định danh ổn định và nội dung song ngữ.",High,lingo-v6
+24,23,Sub-task,Xác minh · Tổ chức khóa học,"Mỗi mức có các bài định danh ổn định và nội dung song ngữ. Ghi phiên bản, dữ liệu thử, kết quả mong đợi và thực tế. Đính kèm bằng chứng đã loại dữ liệu riêng tư.",High,lingo-v6
+25,22,Story,Luyện nghe và dùng từ,"Với vai trò biên tập viên, tôi cần luyện nghe và dùng từ.
+
+Tiêu chí nghiệm thu
+Có phản hồi cho từng câu, phát lại và phương án khi thiếu giọng đọc.",High,lingo-v6
+26,25,Sub-task,Xác minh · Luyện nghe và dùng từ,"Có phản hồi cho từng câu, phát lại và phương án khi thiếu giọng đọc. Ghi phiên bản, dữ liệu thử, kết quả mong đợi và thực tế. Đính kèm bằng chứng đã loại dữ liệu riêng tư.",High,lingo-v6
+27,22,Story,Quản lý nội dung,"Với vai trò biên tập viên, tôi cần quản lý nội dung.
+
+Tiêu chí nghiệm thu
+Xuất bản phiên bản mới vẫn đọc được lịch sử cũ.",High,lingo-v6
+28,27,Sub-task,Xác minh · Quản lý nội dung,"Xuất bản phiên bản mới vẫn đọc được lịch sử cũ. Ghi phiên bản, dữ liệu thử, kết quả mong đợi và thực tế. Đính kèm bằng chứng đã loại dữ liệu riêng tư.",High,lingo-v6
+29,,Epic,Tiến độ và học lại,V6 · Học viên · Hoàn tất khi các tiêu chí con được xác minh.,High,lingo-v6
+30,29,Story,Tiếp tục bài dở,"Với vai trò học viên, tôi cần tiếp tục bài dở.
+
+Tiêu chí nghiệm thu
+Tải lại trang sau một câu vẫn tiếp tục từ câu chưa làm.",High,lingo-v6
+31,30,Sub-task,Xác minh · Tiếp tục bài dở,"Tải lại trang sau một câu vẫn tiếp tục từ câu chưa làm. Ghi phiên bản, dữ liệu thử, kết quả mong đợi và thực tế. Đính kèm bằng chứng đã loại dữ liệu riêng tư.",High,lingo-v6
+32,29,Story,Xem lịch sử,"Với vai trò học viên, tôi cần xem lịch sử.
+
+Tiêu chí nghiệm thu
+Chỉ hiện lượt của chủ tài khoản, có ngày, điểm và nội dung.",High,lingo-v6
+33,32,Sub-task,Xác minh · Xem lịch sử,"Chỉ hiện lượt của chủ tài khoản, có ngày, điểm và nội dung. Ghi phiên bản, dữ liệu thử, kết quả mong đợi và thực tế. Đính kèm bằng chứng đã loại dữ liệu riêng tư.",High,lingo-v6
+34,29,Story,Học lại,"Với vai trò học viên, tôi cần học lại.
+
+Tiêu chí nghiệm thu
+Lần mới giữ nguyên điểm cao nhất và không tăng số bài đã xong.",High,lingo-v6
+35,34,Sub-task,Xác minh · Học lại,"Lần mới giữ nguyên điểm cao nhất và không tăng số bài đã xong. Ghi phiên bản, dữ liệu thử, kết quả mong đợi và thực tế. Đính kèm bằng chứng đã loại dữ liệu riêng tư.",High,lingo-v6
+36,29,Story,Tổng hợp khóa,"Với vai trò học viên, tôi cần tổng hợp khóa.
+
+Tiêu chí nghiệm thu
+Hai lần làm cùng bài chỉ tính một lần trong phần trăm.",High,lingo-v6
+37,36,Sub-task,Xác minh · Tổng hợp khóa,"Hai lần làm cùng bài chỉ tính một lần trong phần trăm. Ghi phiên bản, dữ liệu thử, kết quả mong đợi và thực tế. Đính kèm bằng chứng đã loại dữ liệu riêng tư.",High,lingo-v6
+38,,Epic,Luyện kỹ năng,V7 · Học viên · Hoàn tất khi các tiêu chí con được xác minh.,Medium,lingo-v7
+39,38,Story,Sổ từ cá nhân,"Với vai trò học viên, tôi cần sổ từ cá nhân.
+
+Tiêu chí nghiệm thu
+Nhập CSV hợp lệ và báo dòng lỗi.",Medium,lingo-v7
+40,39,Sub-task,Xác minh · Sổ từ cá nhân,"Nhập CSV hợp lệ và báo dòng lỗi. Ghi phiên bản, dữ liệu thử, kết quả mong đợi và thực tế. Đính kèm bằng chứng đã loại dữ liệu riêng tư.",Medium,lingo-v7
+41,38,Story,Luyện đọc và ngữ pháp,"Với vai trò học viên, tôi cần luyện đọc và ngữ pháp.
+
+Tiêu chí nghiệm thu
+Có giải thích và lọc câu sai.",Medium,lingo-v7
+42,41,Sub-task,Xác minh · Luyện đọc và ngữ pháp,"Có giải thích và lọc câu sai. Ghi phiên bản, dữ liệu thử, kết quả mong đợi và thực tế. Đính kèm bằng chứng đã loại dữ liệu riêng tư.",Medium,lingo-v7
+43,38,Story,Bài thi,"Với vai trò học viên, tôi cần bài thi.
+
+Tiêu chí nghiệm thu
+Máy chủ chấm và không nhận điểm do client gửi.",Medium,lingo-v7
+44,43,Sub-task,Xác minh · Bài thi,"Máy chủ chấm và không nhận điểm do client gửi. Ghi phiên bản, dữ liệu thử, kết quả mong đợi và thực tế. Đính kèm bằng chứng đã loại dữ liệu riêng tư.",Medium,lingo-v7
+45,,Epic,Gia sư AI,V8 · Học viên · Hoàn tất khi các tiêu chí con được xác minh.,Medium,lingo-v8
+46,45,Story,Sửa bài viết,"Với vai trò học viên, tôi cần sửa bài viết.
+
+Tiêu chí nghiệm thu
+Hiện câu gốc, sửa và giải thích.",Medium,lingo-v8
+47,46,Sub-task,Xác minh · Sửa bài viết,"Hiện câu gốc, sửa và giải thích. Ghi phiên bản, dữ liệu thử, kết quả mong đợi và thực tế. Đính kèm bằng chứng đã loại dữ liệu riêng tư.",Medium,lingo-v8
+48,45,Story,Luyện nói,"Với vai trò học viên, tôi cần luyện nói.
+
+Tiêu chí nghiệm thu
+Chỉ thu âm sau khi đồng ý, cho phép xóa.",Medium,lingo-v8
+49,48,Sub-task,Xác minh · Luyện nói,"Chỉ thu âm sau khi đồng ý, cho phép xóa. Ghi phiên bản, dữ liệu thử, kết quả mong đợi và thực tế. Đính kèm bằng chứng đã loại dữ liệu riêng tư.",Medium,lingo-v8
+50,45,Story,Kiểm soát chi phí,"Với vai trò học viên, tôi cần kiểm soát chi phí.
+
+Tiêu chí nghiệm thu
+Hết hạn mức không gọi nhà cung cấp.",Medium,lingo-v8
+51,50,Sub-task,Xác minh · Kiểm soát chi phí,"Hết hạn mức không gọi nhà cung cấp. Ghi phiên bản, dữ liệu thử, kết quả mong đợi và thực tế. Đính kèm bằng chứng đã loại dữ liệu riêng tư.",Medium,lingo-v8
+52,,Epic,Thanh toán thật,V9 · Quản trị viên · Hoàn tất khi các tiêu chí con được xác minh.,Medium,lingo-v9
+53,52,Story,Tạo thanh toán,"Với vai trò quản trị viên, tôi cần tạo thanh toán.
+
+Tiêu chí nghiệm thu
+Giá được đối chiếu trên máy chủ và tách môi trường thử.",Medium,lingo-v9
+54,53,Sub-task,Xác minh · Tạo thanh toán,"Giá được đối chiếu trên máy chủ và tách môi trường thử. Ghi phiên bản, dữ liệu thử, kết quả mong đợi và thực tế. Đính kèm bằng chứng đã loại dữ liệu riêng tư.",Medium,lingo-v9
+55,52,Story,Xử lý webhook,"Với vai trò quản trị viên, tôi cần xử lý webhook.
+
+Tiêu chí nghiệm thu
+Từ chối chữ ký sai, gửi trùng chỉ cấp quyền một lần.",Medium,lingo-v9
+56,55,Sub-task,Xác minh · Xử lý webhook,"Từ chối chữ ký sai, gửi trùng chỉ cấp quyền một lần. Ghi phiên bản, dữ liệu thử, kết quả mong đợi và thực tế. Đính kèm bằng chứng đã loại dữ liệu riêng tư.",Medium,lingo-v9
+57,52,Story,Đối soát hoàn tiền,"Với vai trò quản trị viên, tôi cần đối soát hoàn tiền.
+
+Tiêu chí nghiệm thu
+Lưu dấu giao dịch và thu hồi đúng quyền.",Medium,lingo-v9
+58,57,Sub-task,Xác minh · Đối soát hoàn tiền,"Lưu dấu giao dịch và thu hồi đúng quyền. Ghi phiên bản, dữ liệu thử, kết quả mong đợi và thực tế. Đính kèm bằng chứng đã loại dữ liệu riêng tư.",Medium,lingo-v9
+59,,Epic,Duy trì thói quen,V10 · Học viên · Hoàn tất khi các tiêu chí con được xác minh.,Medium,lingo-v10
+60,59,Story,Nhắc học,"Với vai trò học viên, tôi cần nhắc học.
+
+Tiêu chí nghiệm thu
+Đúng múi giờ và dừng ngay khi hủy đăng ký.",Medium,lingo-v10
+61,60,Sub-task,Xác minh · Nhắc học,"Đúng múi giờ và dừng ngay khi hủy đăng ký. Ghi phiên bản, dữ liệu thử, kết quả mong đợi và thực tế. Đính kèm bằng chứng đã loại dữ liệu riêng tư.",Medium,lingo-v10
+62,59,Story,Huy hiệu,"Với vai trò học viên, tôi cần huy hiệu.
+
+Tiêu chí nghiệm thu
+Sự kiện trùng không cộng XP hai lần.",Medium,lingo-v10
+63,62,Sub-task,Xác minh · Huy hiệu,"Sự kiện trùng không cộng XP hai lần. Ghi phiên bản, dữ liệu thử, kết quả mong đợi và thực tế. Đính kèm bằng chứng đã loại dữ liệu riêng tư.",Medium,lingo-v10
+64,59,Story,Giới thiệu,"Với vai trò học viên, tôi cần giới thiệu.
+
+Tiêu chí nghiệm thu
+Chặn tự giới thiệu và lưu nguồn thưởng.",Medium,lingo-v10
+65,64,Sub-task,Xác minh · Giới thiệu,"Chặn tự giới thiệu và lưu nguồn thưởng. Ghi phiên bản, dữ liệu thử, kết quả mong đợi và thực tế. Đính kèm bằng chứng đã loại dữ liệu riêng tư.",Medium,lingo-v10
+66,,Epic,Vận hành,V11 · Kỹ sư · Hoàn tất khi các tiêu chí con được xác minh.,Medium,lingo-v11
+67,66,Task,Khôi phục dữ liệu,"Với vai trò kỹ sư, tôi cần khôi phục dữ liệu.
+
+Tiêu chí nghiệm thu
+Thử phục hồi bản sao và so sánh số lượt học.",Medium,lingo-v11
+68,67,Sub-task,Xác minh · Khôi phục dữ liệu,"Thử phục hồi bản sao và so sánh số lượt học. Ghi phiên bản, dữ liệu thử, kết quả mong đợi và thực tế. Đính kèm bằng chứng đã loại dữ liệu riêng tư.",Medium,lingo-v11
+69,66,Task,Tải đồng thời,"Với vai trò kỹ sư, tôi cần tải đồng thời.
+
+Tiêu chí nghiệm thu
+Đo p95 và tỉ lệ lỗi theo từng API.",Medium,lingo-v11
+70,69,Sub-task,Xác minh · Tải đồng thời,"Đo p95 và tỉ lệ lỗi theo từng API. Ghi phiên bản, dữ liệu thử, kết quả mong đợi và thực tế. Đính kèm bằng chứng đã loại dữ liệu riêng tư.",Medium,lingo-v11
+71,66,Task,Quyền riêng tư,"Với vai trò kỹ sư, tôi cần quyền riêng tư.
+
+Tiêu chí nghiệm thu
+Kiểm thử xóa tài khoản và chính sách lưu dữ liệu.",Medium,lingo-v11
+72,71,Sub-task,Xác minh · Quyền riêng tư,"Kiểm thử xóa tài khoản và chính sách lưu dữ liệu. Ghi phiên bản, dữ liệu thử, kết quả mong đợi và thực tế. Đính kèm bằng chứng đã loại dữ liệu riêng tư.",Medium,lingo-v11
+73,,Epic,Học di động,V12 · Học viên · Hoàn tất khi các tiêu chí con được xác minh.,Medium,lingo-v12
+74,73,Story,PWA,"Với vai trò học viên, tôi cần pwa.
+
+Tiêu chí nghiệm thu
+Cài được và mở bài đã tải khi mất mạng.",Medium,lingo-v12
+75,74,Sub-task,Xác minh · PWA,"Cài được và mở bài đã tải khi mất mạng. Ghi phiên bản, dữ liệu thử, kết quả mong đợi và thực tế. Đính kèm bằng chứng đã loại dữ liệu riêng tư.",Medium,lingo-v12
+76,73,Story,Đồng bộ,"Với vai trò học viên, tôi cần đồng bộ.
+
+Tiêu chí nghiệm thu
+Gửi lại không tạo lượt học trùng.",Medium,lingo-v12
+77,76,Sub-task,Xác minh · Đồng bộ,"Gửi lại không tạo lượt học trùng. Ghi phiên bản, dữ liệu thử, kết quả mong đợi và thực tế. Đính kèm bằng chứng đã loại dữ liệu riêng tư.",Medium,lingo-v12
+78,73,Story,Tiếp cận,"Với vai trò học viên, tôi cần tiếp cận.
+
+Tiêu chí nghiệm thu
+Hoàn thành bài bằng bàn phím và màn hình 390px.",Medium,lingo-v12
+79,78,Sub-task,Xác minh · Tiếp cận,"Hoàn thành bài bằng bàn phím và màn hình 390px. Ghi phiên bản, dữ liệu thử, kết quả mong đợi và thực tế. Đính kèm bằng chứng đã loại dữ liệu riêng tư.",Medium,lingo-v12

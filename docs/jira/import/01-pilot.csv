@@ -1,0 +1,156 @@
+﻿Work item ID,Parent,Work type,Summary,Description,Priority,Labels,Story point estimate
+61001,,Epic,Đối chiếu các phiên bản,"Mục tiêu cho chủ sản phẩm
+- Ghi rõ nguồn SQLite nào chưa chuyển, không giả định đã nhập
+- Hai profile render được, chế độ off từ chối đơn
+- Tra được BillingService, không có .env trong index
+- Giữ đủ 79 ID cũ trong bảng đối chiếu và 18 bài mẫu
+
+Tham chiếu B61001 · Lingo V6.1 · S01 · architect
+Phụ thuộc nghiệp vụ Không có
+Vùng mã docs/adr
+Giao diện liên quan GET /ready
+Dữ liệu Không đổi
+Nhánh dự kiến feature/issue-61001-release
+Điểm ước tính tính ở cấp Story hoặc Task
+
+Hoàn tất khi có bằng chứng kiểm thử gắn với revision, đã rà soát quyền và cập nhật tài liệu ảnh hưởng.",High,lingo-v6-1,
+61002,61001,Task,Đối chiếu V1 và V2,"Với vai trò chủ sản phẩm, tôi cần đối chiếu v1 và v2 để hoàn thành mục tiêu “Đối chiếu các phiên bản”.
+
+Yêu cầu kỹ thuật
+So sánh đăng nhập và thẻ ôn của e99ec8c với 5494047.
+
+Tiêu chí nghiệm thu
+Ghi rõ nguồn SQLite nào chưa chuyển, không giả định đã nhập.
+
+Ca cần kiểm tra thêm
+Tạo hồ sơ trùng tên trên hai DB.
+
+Tham chiếu B61002 · Lingo V6.1 · S01 · qa
+Phụ thuộc nghiệp vụ Không có
+Vùng mã tests/integration
+Giao diện liên quan GET /ready
+Dữ liệu Không đổi
+Nhánh dự kiến feature/issue-61002-release
+Điểm ước tính 3
+
+Hoàn tất khi có bằng chứng kiểm thử gắn với revision, đã rà soát quyền và cập nhật tài liệu ảnh hưởng.",High,lingo-v6-1,3
+61003,61002,Subtask,Kiểm thử · Đối chiếu V1 và V2,"Thiết lập dữ liệu thử cho “Đối chiếu V1 và V2”.
+1. So sánh đăng nhập và thẻ ôn của e99ec8c với 5494047.
+2. Xác minh kết quả sau khi tải lại. Ghi rõ nguồn SQLite nào chưa chuyển, không giả định đã nhập.
+3. Tạo hồ sơ trùng tên trên hai DB. Đối chiếu quy tắc của B61002, ghi nhận sai lệch và kiểm tra dữ liệu của tài khoản khác không đổi.
+4. Đính kèm kết quả đã ẩn thông tin cá nhân.
+
+Tham chiếu B61003 · Lingo V6.1 · S01 · qa
+Phụ thuộc nghiệp vụ B61002
+Vùng mã tests/integration
+Giao diện liên quan GET /ready
+Dữ liệu Không đổi
+Nhánh dự kiến feature/issue-61003-release
+Điểm ước tính tính ở cấp Story hoặc Task
+
+Hoàn tất khi có bằng chứng kiểm thử gắn với revision, đã rà soát quyền và cập nhật tài liệu ảnh hưởng.",High,lingo-v6-1,
+61004,61001,Task,Rà soát V3 và V4,"Với vai trò chủ sản phẩm, tôi cần rà soát v3 và v4 để hoàn thành mục tiêu “Đối chiếu các phiên bản”.
+
+Yêu cầu kỹ thuật
+Kiểm tra chart f5867af và quyền học e30ed43.
+
+Tiêu chí nghiệm thu
+Hai profile render được, chế độ off từ chối đơn.
+
+Ca cần kiểm tra thêm
+Duyệt đơn bằng tài khoản học viên.
+
+Tham chiếu B61004 · Lingo V6.1 · S01 · qa
+Phụ thuộc nghiệp vụ Không có
+Vùng mã tests/integration
+Giao diện liên quan GET /ready
+Dữ liệu Không đổi
+Nhánh dự kiến feature/issue-61004-release
+Điểm ước tính 3
+
+Hoàn tất khi có bằng chứng kiểm thử gắn với revision, đã rà soát quyền và cập nhật tài liệu ảnh hưởng.",High,lingo-v6-1,3
+61005,61004,Subtask,Kiểm thử · Rà soát V3 và V4,"Thiết lập dữ liệu thử cho “Rà soát V3 và V4”.
+1. Kiểm tra chart f5867af và quyền học e30ed43.
+2. Xác minh kết quả sau khi tải lại. Hai profile render được, chế độ off từ chối đơn.
+3. Duyệt đơn bằng tài khoản học viên. Đối chiếu quy tắc của B61004, ghi nhận sai lệch và kiểm tra dữ liệu của tài khoản khác không đổi.
+4. Đính kèm kết quả đã ẩn thông tin cá nhân.
+
+Tham chiếu B61005 · Lingo V6.1 · S01 · qa
+Phụ thuộc nghiệp vụ B61004
+Vùng mã tests/integration
+Giao diện liên quan GET /ready
+Dữ liệu Không đổi
+Nhánh dự kiến feature/issue-61005-release
+Điểm ước tính tính ở cấp Story hoặc Task
+
+Hoàn tất khi có bằng chứng kiểm thử gắn với revision, đã rà soát quyền và cập nhật tài liệu ảnh hưởng.",High,lingo-v6-1,
+61006,61001,Task,Tái tạo môi trường V5,"Với vai trò chủ sản phẩm, tôi cần tái tạo môi trường v5 để hoàn thành mục tiêu “Đối chiếu các phiên bản”.
+
+Yêu cầu kỹ thuật
+Dựng lại đồ thị từ e7568cb trong worktree riêng.
+
+Tiêu chí nghiệm thu
+Tra được BillingService, không có .env trong index.
+
+Ca cần kiểm tra thêm
+Xóa cache rồi lập lại chỉ mục.
+
+Tham chiếu B61006 · Lingo V6.1 · S01 · qa
+Phụ thuộc nghiệp vụ Không có
+Vùng mã tests/integration
+Giao diện liên quan GET /ready
+Dữ liệu Không đổi
+Nhánh dự kiến feature/issue-61006-release
+Điểm ước tính 5
+
+Hoàn tất khi có bằng chứng kiểm thử gắn với revision, đã rà soát quyền và cập nhật tài liệu ảnh hưởng.",High,lingo-v6-1,5
+61007,61006,Subtask,Kiểm thử · Tái tạo môi trường V5,"Thiết lập dữ liệu thử cho “Tái tạo môi trường V5”.
+1. Dựng lại đồ thị từ e7568cb trong worktree riêng.
+2. Xác minh kết quả sau khi tải lại. Tra được BillingService, không có .env trong index.
+3. Xóa cache rồi lập lại chỉ mục. Đối chiếu quy tắc của B61006, ghi nhận sai lệch và kiểm tra dữ liệu của tài khoản khác không đổi.
+4. Đính kèm kết quả đã ẩn thông tin cá nhân.
+
+Tham chiếu B61007 · Lingo V6.1 · S01 · qa
+Phụ thuộc nghiệp vụ B61006
+Vùng mã tests/integration
+Giao diện liên quan GET /ready
+Dữ liệu Không đổi
+Nhánh dự kiến feature/issue-61007-release
+Điểm ước tính tính ở cấp Story hoặc Task
+
+Hoàn tất khi có bằng chứng kiểm thử gắn với revision, đã rà soát quyền và cập nhật tài liệu ảnh hưởng.",High,lingo-v6-1,
+61008,61001,Task,Xác nhận V5.1 và V6,"Với vai trò chủ sản phẩm, tôi cần xác nhận v5.1 và v6 để hoàn thành mục tiêu “Đối chiếu các phiên bản”.
+
+Yêu cầu kỹ thuật
+So backlog 232ce6e với luồng học ead54c8.
+
+Tiêu chí nghiệm thu
+Giữ đủ 79 ID cũ trong bảng đối chiếu và 18 bài mẫu.
+
+Ca cần kiểm tra thêm
+Mở lại một lượt học dở V6.
+
+Tham chiếu B61008 · Lingo V6.1 · S01 · qa
+Phụ thuộc nghiệp vụ Không có
+Vùng mã tests/integration
+Giao diện liên quan GET /ready
+Dữ liệu Không đổi
+Nhánh dự kiến feature/issue-61008-release
+Điểm ước tính 2
+
+Hoàn tất khi có bằng chứng kiểm thử gắn với revision, đã rà soát quyền và cập nhật tài liệu ảnh hưởng.",High,lingo-v6-1,2
+61009,61008,Subtask,Kiểm thử · Xác nhận V5.1 và V6,"Thiết lập dữ liệu thử cho “Xác nhận V5.1 và V6”.
+1. So backlog 232ce6e với luồng học ead54c8.
+2. Xác minh kết quả sau khi tải lại. Giữ đủ 79 ID cũ trong bảng đối chiếu và 18 bài mẫu.
+3. Mở lại một lượt học dở V6. Đối chiếu quy tắc của B61008, ghi nhận sai lệch và kiểm tra dữ liệu của tài khoản khác không đổi.
+4. Đính kèm kết quả đã ẩn thông tin cá nhân.
+
+Tham chiếu B61009 · Lingo V6.1 · S01 · qa
+Phụ thuộc nghiệp vụ B61008
+Vùng mã tests/integration
+Giao diện liên quan GET /ready
+Dữ liệu Không đổi
+Nhánh dự kiến feature/issue-61009-release
+Điểm ước tính tính ở cấp Story hoặc Task
+
+Hoàn tất khi có bằng chứng kiểm thử gắn với revision, đã rà soát quyền và cập nhật tài liệu ảnh hưởng.",High,lingo-v6-1,

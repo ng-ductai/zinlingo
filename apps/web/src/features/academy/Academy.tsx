@@ -6,15 +6,24 @@ import { api } from '../../../../../packages/api-client';
 import { Button as B } from '../../../../../packages/ui';
 const colors = ['#087654', '#04787b', '#27639b', '#634892', '#93572b', '#a13955'];
 type Props = {
+  focus?: string;
+  clear?: () => void;
   user: string;
   lang: 'vi' | 'en';
   login: () => void;
   speak: (s: string) => void;
 };
-export function Academy({ user, lang, login, speak }: Props) {
+export function Academy({ user, lang, login, speak, focus, clear }: Props) {
   const a = useAcademy(user),
     t = academy[lang],
     { current: c, profile: p } = a;
+  React.useEffect(() => {
+    if (focus && user && a.book.data && a.catalog.data && !a.catalog.isFetching) {
+      const l = a.catalog.data.lessons.find((x) => x.id === focus);
+      if (l) a.start(l);
+      clear?.();
+    }
+  }, [focus, user, a.book.data, a.catalog.data, a.catalog.isFetching]);
   const [test, quiz] = useState<string[] | null>(null),
     [result, suggest] = useState(''),
     [pick, choose] = useState('');
@@ -79,7 +88,7 @@ export function Academy({ user, lang, login, speak }: Props) {
               onClick={() =>
                 a.set({
                   practice: r,
-                  lesson: lessons.find((l) => l.id === r.lesson)!,
+                  lesson: r.snapshot || lessons.find((l) => l.id === r.lesson)!,
                   id: crypto.randomUUID(),
                   started: Date.now(),
                   index: i,
@@ -334,6 +343,7 @@ export function Academy({ user, lang, login, speak }: Props) {
   );
   const unfinished = a.runs.find((r) => r.steps < 3);
   const rec =
+    unfinished?.snapshot ||
     lessons.find((l) => l.id === unfinished?.lesson) ||
     lessons.find((l) => l.level === p?.level && a.progress(l) < 3);
   return (
@@ -362,7 +372,7 @@ export function Academy({ user, lang, login, speak }: Props) {
           <h2>{t.history}</h2>
           {!a.runs.length && <p>{t.empty}</p>}
           {a.runs.map((r) => {
-            const l = lessons.find((x) => x.id === r.lesson)!;
+            const l = r.snapshot || lessons.find((x) => x.id === r.lesson)!;
             return (
               <div className="ac-log" key={r.id}>
                 <div className="row spread">
@@ -376,7 +386,12 @@ export function Academy({ user, lang, login, speak }: Props) {
                     )}{' '}
                     · {r.steps === 3 ? t.done : t.resume}
                   </small>
-                  <B onClick={() => open(l)}>{a.pending(l) ? t.resume : t.again}</B>
+                  <B
+                    disabled={!a.pending(l) && !lessons.some((x) => x.id === l.id)}
+                    onClick={() => open(lessons.find((x) => x.id === l.id) || l)}
+                  >
+                    {a.pending(l) ? t.resume : t.again}
+                  </B>
                 </div>
                 <details>
                   <summary>{t.answer}</summary>
@@ -441,9 +456,12 @@ export function Academy({ user, lang, login, speak }: Props) {
           <div className="ac-levels">
             {levels.map((level, i) => {
               const list = lessons.filter((l) => l.level === level),
-                pct = Math.round(
-                  (100 * list.reduce((s, l) => s + a.progress(l), 0)) / (3 * list.length)
-                );
+                pct = !list.length
+                  ? 0
+                  : Math.round(
+                      (100 * list.reduce((s, l) => s + a.progress(l), 0)) /
+                        (3 * list.length)
+                    );
               return (
                 <B
                   key={level}

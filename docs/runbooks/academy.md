@@ -1,4 +1,6 @@
-# Lingo Web V6
+# Lingo Web V6 · Tài liệu lịch sử
+
+Với V6.1 xem [Studio và nâng cấp](../v6.1/operations.md).
 
 ## Khởi động
 

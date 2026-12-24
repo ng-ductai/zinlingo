@@ -1,0 +1,1241 @@
+﻿Work item ID,Parent,Work type,Summary,Description,Priority,Labels,Story point estimate
+61289,,Epic,Gia sư AI,"Mục tiêu cho học viên
+- Không ghi đè bài do học viên nhập
+- Thiếu độ tin cậy thì yêu cầu thu lại
+- Kết thúc có từ mới và câu cần luyện
+- Vượt trần không gọi model, lỗi hoàn hạn mức
+
+Tham chiếu B61289 · Lingo V8 · S33 · architect
+Phụ thuộc nghiệp vụ B61163, B61181
+Vùng mã docs/adr
+Giao diện liên quan POST /tutor/feedback
+Dữ liệu Inference, Budget
+Nhánh dự kiến feature/issue-61289-tutor
+Điểm ước tính tính ở cấp Story hoặc Task
+
+Hoàn tất khi có bằng chứng kiểm thử gắn với revision, đã rà soát quyền và cập nhật tài liệu ảnh hưởng.",Medium,lingo-v8,
+61290,61289,Story,Phản hồi bài viết,"Với vai trò học viên, tôi cần phản hồi bài viết để hoàn thành mục tiêu “Gia sư AI”.
+
+Yêu cầu kỹ thuật
+Trả câu gốc, gợi ý và giải thích theo trình độ.
+
+Tiêu chí nghiệm thu
+Không ghi đè bài do học viên nhập.
+
+Ca cần kiểm tra thêm
+Phản hồi sai định dạng.
+
+Tham chiếu B61290 · Lingo V8 · S33 · backend
+Phụ thuộc nghiệp vụ B61163, B61181
+Vùng mã apps/api/src/modules
+Giao diện liên quan POST /tutor/feedback
+Dữ liệu Inference, Budget
+Nhánh dự kiến feature/issue-61290-tutor
+Điểm ước tính 5
+
+Hoàn tất khi có bằng chứng kiểm thử gắn với revision, đã rà soát quyền và cập nhật tài liệu ảnh hưởng.",Medium,lingo-v8,5
+61291,61290,Subtask,Kiểm thử · Phản hồi bài viết,"Thiết lập dữ liệu thử cho “Phản hồi bài viết”.
+1. Trả câu gốc, gợi ý và giải thích theo trình độ.
+2. Xác minh kết quả sau khi tải lại. Không ghi đè bài do học viên nhập.
+3. Phản hồi sai định dạng. Đối chiếu quy tắc của B61290, ghi nhận sai lệch và kiểm tra dữ liệu của tài khoản khác không đổi.
+4. Đính kèm kết quả đã ẩn thông tin cá nhân.
+
+Tham chiếu B61291 · Lingo V8 · S33 · qa
+Phụ thuộc nghiệp vụ B61290
+Vùng mã tests/integration
+Giao diện liên quan POST /tutor/feedback
+Dữ liệu Inference, Budget
+Nhánh dự kiến feature/issue-61291-tutor
+Điểm ước tính tính ở cấp Story hoặc Task
+
+Hoàn tất khi có bằng chứng kiểm thử gắn với revision, đã rà soát quyền và cập nhật tài liệu ảnh hưởng.",Medium,lingo-v8,
+61292,61289,Story,Luyện phát âm,"Với vai trò học viên, tôi cần luyện phát âm để hoàn thành mục tiêu “Gia sư AI”.
+
+Yêu cầu kỹ thuật
+Dùng bộ đánh giá chuyên dụng khi có đồng ý.
+
+Tiêu chí nghiệm thu
+Thiếu độ tin cậy thì yêu cầu thu lại.
+
+Ca cần kiểm tra thêm
+Bản thu im lặng.
+
+Tham chiếu B61292 · Lingo V8 · S33 · backend
+Phụ thuộc nghiệp vụ B61163, B61181
+Vùng mã apps/api/src/modules
+Giao diện liên quan POST /tutor/feedback
+Dữ liệu Inference, Budget
+Nhánh dự kiến feature/issue-61292-tutor
+Điểm ước tính 5
+
+Hoàn tất khi có bằng chứng kiểm thử gắn với revision, đã rà soát quyền và cập nhật tài liệu ảnh hưởng.",Medium,lingo-v8,5
+61293,61292,Subtask,Kiểm thử · Luyện phát âm,"Thiết lập dữ liệu thử cho “Luyện phát âm”.
+1. Dùng bộ đánh giá chuyên dụng khi có đồng ý.
+2. Xác minh kết quả sau khi tải lại. Thiếu độ tin cậy thì yêu cầu thu lại.
+3. Bản thu im lặng. Đối chiếu quy tắc của B61292, ghi nhận sai lệch và kiểm tra dữ liệu của tài khoản khác không đổi.
+4. Đính kèm kết quả đã ẩn thông tin cá nhân.
+
+Tham chiếu B61293 · Lingo V8 · S33 · qa
+Phụ thuộc nghiệp vụ B61292
+Vùng mã tests/integration
+Giao diện liên quan POST /tutor/feedback
+Dữ liệu Inference, Budget
+Nhánh dự kiến feature/issue-61293-tutor
+Điểm ước tính tính ở cấp Story hoặc Task
+
+Hoàn tất khi có bằng chứng kiểm thử gắn với revision, đã rà soát quyền và cập nhật tài liệu ảnh hưởng.",Medium,lingo-v8,
+61294,61289,Story,Đóng vai hội thoại,"Với vai trò học viên, tôi cần đóng vai hội thoại để hoàn thành mục tiêu “Gia sư AI”.
+
+Yêu cầu kỹ thuật
+Giữ mục tiêu trong số lượt giới hạn.
+
+Tiêu chí nghiệm thu
+Kết thúc có từ mới và câu cần luyện.
+
+Ca cần kiểm tra thêm
+Đổi chủ đề giữa cuộc hội thoại.
+
+Tham chiếu B61294 · Lingo V8 · S33 · backend
+Phụ thuộc nghiệp vụ B61163, B61181
+Vùng mã apps/api/src/modules
+Giao diện liên quan POST /tutor/feedback
+Dữ liệu Inference, Budget
+Nhánh dự kiến feature/issue-61294-tutor
+Điểm ước tính 8
+
+Hoàn tất khi có bằng chứng kiểm thử gắn với revision, đã rà soát quyền và cập nhật tài liệu ảnh hưởng.",Medium,lingo-v8,8
+61295,61294,Subtask,Kiểm thử · Đóng vai hội thoại,"Thiết lập dữ liệu thử cho “Đóng vai hội thoại”.
+1. Giữ mục tiêu trong số lượt giới hạn.
+2. Xác minh kết quả sau khi tải lại. Kết thúc có từ mới và câu cần luyện.
+3. Đổi chủ đề giữa cuộc hội thoại. Đối chiếu quy tắc của B61294, ghi nhận sai lệch và kiểm tra dữ liệu của tài khoản khác không đổi.
+4. Đính kèm kết quả đã ẩn thông tin cá nhân.
+
+Tham chiếu B61295 · Lingo V8 · S33 · qa
+Phụ thuộc nghiệp vụ B61294
+Vùng mã tests/integration
+Giao diện liên quan POST /tutor/feedback
+Dữ liệu Inference, Budget
+Nhánh dự kiến feature/issue-61295-tutor
+Điểm ước tính tính ở cấp Story hoặc Task
+
+Hoàn tất khi có bằng chứng kiểm thử gắn với revision, đã rà soát quyền và cập nhật tài liệu ảnh hưởng.",Medium,lingo-v8,
+61296,61289,Story,Kiểm soát ngân sách,"Với vai trò học viên, tôi cần kiểm soát ngân sách để hoàn thành mục tiêu “Gia sư AI”.
+
+Yêu cầu kỹ thuật
+Đặt trước hạn mức theo tài khoản trước gọi.
+
+Tiêu chí nghiệm thu
+Vượt trần không gọi model, lỗi hoàn hạn mức.
+
+Ca cần kiểm tra thêm
+Hai yêu cầu dùng lượt cuối.
+
+Tham chiếu B61296 · Lingo V8 · S33 · backend
+Phụ thuộc nghiệp vụ B61163, B61181
+Vùng mã apps/api/src/modules
+Giao diện liên quan POST /tutor/feedback
+Dữ liệu Inference, Budget
+Nhánh dự kiến feature/issue-61296-tutor
+Điểm ước tính 3
+
+Hoàn tất khi có bằng chứng kiểm thử gắn với revision, đã rà soát quyền và cập nhật tài liệu ảnh hưởng.",Medium,lingo-v8,3
+61297,61296,Subtask,Kiểm thử · Kiểm soát ngân sách,"Thiết lập dữ liệu thử cho “Kiểm soát ngân sách”.
+1. Đặt trước hạn mức theo tài khoản trước gọi.
+2. Xác minh kết quả sau khi tải lại. Vượt trần không gọi model, lỗi hoàn hạn mức.
+3. Hai yêu cầu dùng lượt cuối. Đối chiếu quy tắc của B61296, ghi nhận sai lệch và kiểm tra dữ liệu của tài khoản khác không đổi.
+4. Đính kèm kết quả đã ẩn thông tin cá nhân.
+
+Tham chiếu B61297 · Lingo V8 · S33 · qa
+Phụ thuộc nghiệp vụ B61296
+Vùng mã tests/integration
+Giao diện liên quan POST /tutor/feedback
+Dữ liệu Inference, Budget
+Nhánh dự kiến feature/issue-61297-tutor
+Điểm ước tính tính ở cấp Story hoặc Task
+
+Hoàn tất khi có bằng chứng kiểm thử gắn với revision, đã rà soát quyền và cập nhật tài liệu ảnh hưởng.",Medium,lingo-v8,
+61298,,Epic,Trợ lý biên tập AI,"Mục tiêu cho biên tập viên
+- Gắn nhãn nội dung máy tạo
+- Kết quả luôn ở nháp, có thể chỉnh từng dòng
+- Người duyệt xác nhận trước khi dùng
+- Hiện báo cáo theo tập và lần thử
+
+Tham chiếu B61298 · Lingo V8 · S34 · architect
+Phụ thuộc nghiệp vụ B61271, B61289
+Vùng mã docs/adr
+Giao diện liên quan POST /studio/suggestions
+Dữ liệu Suggestion, Approval
+Nhánh dự kiến feature/issue-61298-creative
+Điểm ước tính tính ở cấp Story hoặc Task
+
+Hoàn tất khi có bằng chứng kiểm thử gắn với revision, đã rà soát quyền và cập nhật tài liệu ảnh hưởng.",Medium,lingo-v8,
+61299,61298,Story,Lập đề cương,"Với vai trò biên tập viên, tôi cần lập đề cương để hoàn thành mục tiêu “Trợ lý biên tập AI”.
+
+Yêu cầu kỹ thuật
+Đề xuất chủ đề từ mục tiêu CEFR và thời lượng.
+
+Tiêu chí nghiệm thu
+Gắn nhãn nội dung máy tạo.
+
+Ca cần kiểm tra thêm
+Trùng đề tài đã có.
+
+Tham chiếu B61299 · Lingo V8 · S34 · admin
+Phụ thuộc nghiệp vụ B61271, B61289
+Vùng mã apps/admin/src/features
+Giao diện liên quan POST /studio/suggestions
+Dữ liệu Suggestion, Approval
+Nhánh dự kiến feature/issue-61299-creative
+Điểm ước tính 3
+
+Hoàn tất khi có bằng chứng kiểm thử gắn với revision, đã rà soát quyền và cập nhật tài liệu ảnh hưởng.",Medium,lingo-v8,3
+61300,61299,Subtask,Kiểm thử · Lập đề cương,"Thiết lập dữ liệu thử cho “Lập đề cương”.
+1. Đề xuất chủ đề từ mục tiêu CEFR và thời lượng.
+2. Xác minh kết quả sau khi tải lại. Gắn nhãn nội dung máy tạo.
+3. Trùng đề tài đã có. Đối chiếu quy tắc của B61299, ghi nhận sai lệch và kiểm tra dữ liệu của tài khoản khác không đổi.
+4. Đính kèm kết quả đã ẩn thông tin cá nhân.
+
+Tham chiếu B61300 · Lingo V8 · S34 · qa
+Phụ thuộc nghiệp vụ B61299
+Vùng mã tests/integration
+Giao diện liên quan POST /studio/suggestions
+Dữ liệu Suggestion, Approval
+Nhánh dự kiến feature/issue-61300-creative
+Điểm ước tính tính ở cấp Story hoặc Task
+
+Hoàn tất khi có bằng chứng kiểm thử gắn với revision, đã rà soát quyền và cập nhật tài liệu ảnh hưởng.",Medium,lingo-v8,
+61301,61298,Story,Viết nháp hội thoại,"Với vai trò biên tập viên, tôi cần viết nháp hội thoại để hoàn thành mục tiêu “Trợ lý biên tập AI”.
+
+Yêu cầu kỹ thuật
+Tạo lượt thoại và bản dịch theo vai.
+
+Tiêu chí nghiệm thu
+Kết quả luôn ở nháp, có thể chỉnh từng dòng.
+
+Ca cần kiểm tra thêm
+Đầu ra thiếu vai.
+
+Tham chiếu B61301 · Lingo V8 · S34 · admin
+Phụ thuộc nghiệp vụ B61271, B61289
+Vùng mã apps/admin/src/features
+Giao diện liên quan POST /studio/suggestions
+Dữ liệu Suggestion, Approval
+Nhánh dự kiến feature/issue-61301-creative
+Điểm ước tính 5
+
+Hoàn tất khi có bằng chứng kiểm thử gắn với revision, đã rà soát quyền và cập nhật tài liệu ảnh hưởng.",Medium,lingo-v8,5
+61302,61301,Subtask,Kiểm thử · Viết nháp hội thoại,"Thiết lập dữ liệu thử cho “Viết nháp hội thoại”.
+1. Tạo lượt thoại và bản dịch theo vai.
+2. Xác minh kết quả sau khi tải lại. Kết quả luôn ở nháp, có thể chỉnh từng dòng.
+3. Đầu ra thiếu vai. Đối chiếu quy tắc của B61301, ghi nhận sai lệch và kiểm tra dữ liệu của tài khoản khác không đổi.
+4. Đính kèm kết quả đã ẩn thông tin cá nhân.
+
+Tham chiếu B61302 · Lingo V8 · S34 · qa
+Phụ thuộc nghiệp vụ B61301
+Vùng mã tests/integration
+Giao diện liên quan POST /studio/suggestions
+Dữ liệu Suggestion, Approval
+Nhánh dự kiến feature/issue-61302-creative
+Điểm ước tính tính ở cấp Story hoặc Task
+
+Hoàn tất khi có bằng chứng kiểm thử gắn với revision, đã rà soát quyền và cập nhật tài liệu ảnh hưởng.",Medium,lingo-v8,
+61303,61298,Story,Gợi ý từ loại và IPA,"Với vai trò biên tập viên, tôi cần gợi ý từ loại và ipa để hoàn thành mục tiêu “Trợ lý biên tập AI”.
+
+Yêu cầu kỹ thuật
+Gắn nguồn và mức tin cậy theo ngữ cảnh.
+
+Tiêu chí nghiệm thu
+Người duyệt xác nhận trước khi dùng.
+
+Ca cần kiểm tra thêm
+Từ đồng hình khác âm.
+
+Tham chiếu B61303 · Lingo V8 · S34 · admin
+Phụ thuộc nghiệp vụ B61271, B61289
+Vùng mã apps/admin/src/features
+Giao diện liên quan POST /studio/suggestions
+Dữ liệu Suggestion, Approval
+Nhánh dự kiến feature/issue-61303-creative
+Điểm ước tính 3
+
+Hoàn tất khi có bằng chứng kiểm thử gắn với revision, đã rà soát quyền và cập nhật tài liệu ảnh hưởng.",Medium,lingo-v8,3
+61304,61303,Subtask,Kiểm thử · Gợi ý từ loại và IPA,"Thiết lập dữ liệu thử cho “Gợi ý từ loại và IPA”.
+1. Gắn nguồn và mức tin cậy theo ngữ cảnh.
+2. Xác minh kết quả sau khi tải lại. Người duyệt xác nhận trước khi dùng.
+3. Từ đồng hình khác âm. Đối chiếu quy tắc của B61303, ghi nhận sai lệch và kiểm tra dữ liệu của tài khoản khác không đổi.
+4. Đính kèm kết quả đã ẩn thông tin cá nhân.
+
+Tham chiếu B61304 · Lingo V8 · S34 · qa
+Phụ thuộc nghiệp vụ B61303
+Vùng mã tests/integration
+Giao diện liên quan POST /studio/suggestions
+Dữ liệu Suggestion, Approval
+Nhánh dự kiến feature/issue-61304-creative
+Điểm ước tính tính ở cấp Story hoặc Task
+
+Hoàn tất khi có bằng chứng kiểm thử gắn với revision, đã rà soát quyền và cập nhật tài liệu ảnh hưởng.",Medium,lingo-v8,
+61305,61298,Story,Kiểm soát chi phí sản xuất,"Với vai trò biên tập viên, tôi cần kiểm soát chi phí sản xuất để hoàn thành mục tiêu “Trợ lý biên tập AI”.
+
+Yêu cầu kỹ thuật
+Tách ngân sách studio khỏi AI học viên.
+
+Tiêu chí nghiệm thu
+Hiện báo cáo theo tập và lần thử.
+
+Ca cần kiểm tra thêm
+Tái tạo cùng đoạn nhiều lần.
+
+Tham chiếu B61305 · Lingo V8 · S34 · admin
+Phụ thuộc nghiệp vụ B61271, B61289
+Vùng mã apps/admin/src/features
+Giao diện liên quan POST /studio/suggestions
+Dữ liệu Suggestion, Approval
+Nhánh dự kiến feature/issue-61305-creative
+Điểm ước tính 5
+
+Hoàn tất khi có bằng chứng kiểm thử gắn với revision, đã rà soát quyền và cập nhật tài liệu ảnh hưởng.",Medium,lingo-v8,5
+61306,61305,Subtask,Kiểm thử · Kiểm soát chi phí sản xuất,"Thiết lập dữ liệu thử cho “Kiểm soát chi phí sản xuất”.
+1. Tách ngân sách studio khỏi AI học viên.
+2. Xác minh kết quả sau khi tải lại. Hiện báo cáo theo tập và lần thử.
+3. Tái tạo cùng đoạn nhiều lần. Đối chiếu quy tắc của B61305, ghi nhận sai lệch và kiểm tra dữ liệu của tài khoản khác không đổi.
+4. Đính kèm kết quả đã ẩn thông tin cá nhân.
+
+Tham chiếu B61306 · Lingo V8 · S34 · qa
+Phụ thuộc nghiệp vụ B61305
+Vùng mã tests/integration
+Giao diện liên quan POST /studio/suggestions
+Dữ liệu Suggestion, Approval
+Nhánh dự kiến feature/issue-61306-creative
+Điểm ước tính tính ở cấp Story hoặc Task
+
+Hoàn tất khi có bằng chứng kiểm thử gắn với revision, đã rà soát quyền và cập nhật tài liệu ảnh hưởng.",Medium,lingo-v8,
+61307,,Epic,Cổng thanh toán thật,"Mục tiêu cho quản trị viên
+- Không nhận giá do trình duyệt sửa
+- Sự kiện hợp lệ chỉ cấp quyền đúng một lần
+- Đánh dấu khoản thiếu, không tự ghi đè số tiền
+- Cập nhật quyền đúng kỳ và lưu mã đối soát
+
+Tham chiếu B61307 · Lingo V9 · S35 · architect
+Phụ thuộc nghiệp vụ B61046
+Vùng mã docs/adr
+Giao diện liên quan POST /payments
+Dữ liệu Purchase, PaymentEvent
+Nhánh dự kiến feature/issue-61307-payments
+Điểm ước tính tính ở cấp Story hoặc Task
+
+Hoàn tất khi có bằng chứng kiểm thử gắn với revision, đã rà soát quyền và cập nhật tài liệu ảnh hưởng.",High,lingo-v9,
+61308,61307,Story,Khởi tạo giao dịch,"Với vai trò quản trị viên, tôi cần khởi tạo giao dịch để hoàn thành mục tiêu “Cổng thanh toán thật”.
+
+Yêu cầu kỹ thuật
+Lấy giá từ máy chủ, tách khóa thử và thật.
+
+Tiêu chí nghiệm thu
+Không nhận giá do trình duyệt sửa.
+
+Ca cần kiểm tra thêm
+Gửi trùng mã tạo đơn.
+
+Tham chiếu B61308 · Lingo V9 · S35 · billing
+Phụ thuộc nghiệp vụ B61046
+Vùng mã apps/api/src/modules/billing
+Giao diện liên quan POST /payments
+Dữ liệu Purchase, PaymentEvent
+Nhánh dự kiến feature/issue-61308-payments
+Điểm ước tính 5
+
+Hoàn tất khi có bằng chứng kiểm thử gắn với revision, đã rà soát quyền và cập nhật tài liệu ảnh hưởng.",High,lingo-v9,5
+61309,61308,Subtask,Kiểm thử · Khởi tạo giao dịch,"Thiết lập dữ liệu thử cho “Khởi tạo giao dịch”.
+1. Lấy giá từ máy chủ, tách khóa thử và thật.
+2. Xác minh kết quả sau khi tải lại. Không nhận giá do trình duyệt sửa.
+3. Gửi trùng mã tạo đơn. Đối chiếu quy tắc của B61308, ghi nhận sai lệch và kiểm tra dữ liệu của tài khoản khác không đổi.
+4. Đính kèm kết quả đã ẩn thông tin cá nhân.
+
+Tham chiếu B61309 · Lingo V9 · S35 · qa
+Phụ thuộc nghiệp vụ B61308
+Vùng mã tests/integration
+Giao diện liên quan POST /payments
+Dữ liệu Purchase, PaymentEvent
+Nhánh dự kiến feature/issue-61309-payments
+Điểm ước tính tính ở cấp Story hoặc Task
+
+Hoàn tất khi có bằng chứng kiểm thử gắn với revision, đã rà soát quyền và cập nhật tài liệu ảnh hưởng.",High,lingo-v9,
+61310,61307,Story,Nhận webhook,"Với vai trò quản trị viên, tôi cần nhận webhook để hoàn thành mục tiêu “Cổng thanh toán thật”.
+
+Yêu cầu kỹ thuật
+Kiểm tra chữ ký, mã đơn, tiền tệ và số tiền.
+
+Tiêu chí nghiệm thu
+Sự kiện hợp lệ chỉ cấp quyền đúng một lần.
+
+Ca cần kiểm tra thêm
+Sự kiện đến không theo thứ tự.
+
+Tham chiếu B61310 · Lingo V9 · S35 · billing
+Phụ thuộc nghiệp vụ B61046
+Vùng mã apps/api/src/modules/billing
+Giao diện liên quan POST /payments
+Dữ liệu Purchase, PaymentEvent
+Nhánh dự kiến feature/issue-61310-payments
+Điểm ước tính 5
+
+Hoàn tất khi có bằng chứng kiểm thử gắn với revision, đã rà soát quyền và cập nhật tài liệu ảnh hưởng.",High,lingo-v9,5
+61311,61310,Subtask,Kiểm thử · Nhận webhook,"Thiết lập dữ liệu thử cho “Nhận webhook”.
+1. Kiểm tra chữ ký, mã đơn, tiền tệ và số tiền.
+2. Xác minh kết quả sau khi tải lại. Sự kiện hợp lệ chỉ cấp quyền đúng một lần.
+3. Sự kiện đến không theo thứ tự. Đối chiếu quy tắc của B61310, ghi nhận sai lệch và kiểm tra dữ liệu của tài khoản khác không đổi.
+4. Đính kèm kết quả đã ẩn thông tin cá nhân.
+
+Tham chiếu B61311 · Lingo V9 · S35 · qa
+Phụ thuộc nghiệp vụ B61310
+Vùng mã tests/integration
+Giao diện liên quan POST /payments
+Dữ liệu Purchase, PaymentEvent
+Nhánh dự kiến feature/issue-61311-payments
+Điểm ước tính tính ở cấp Story hoặc Task
+
+Hoàn tất khi có bằng chứng kiểm thử gắn với revision, đã rà soát quyền và cập nhật tài liệu ảnh hưởng.",High,lingo-v9,
+61312,61307,Story,Đối soát tiền,"Với vai trò quản trị viên, tôi cần đối soát tiền để hoàn thành mục tiêu “Cổng thanh toán thật”.
+
+Yêu cầu kỹ thuật
+So sánh giao dịch với báo cáo nhà cung cấp.
+
+Tiêu chí nghiệm thu
+Đánh dấu khoản thiếu, không tự ghi đè số tiền.
+
+Ca cần kiểm tra thêm
+Sai lệch một đơn vị tiền.
+
+Tham chiếu B61312 · Lingo V9 · S35 · billing
+Phụ thuộc nghiệp vụ B61046
+Vùng mã apps/api/src/modules/billing
+Giao diện liên quan POST /payments
+Dữ liệu Purchase, PaymentEvent
+Nhánh dự kiến feature/issue-61312-payments
+Điểm ước tính 8
+
+Hoàn tất khi có bằng chứng kiểm thử gắn với revision, đã rà soát quyền và cập nhật tài liệu ảnh hưởng.",High,lingo-v9,8
+61313,61312,Subtask,Kiểm thử · Đối soát tiền,"Thiết lập dữ liệu thử cho “Đối soát tiền”.
+1. So sánh giao dịch với báo cáo nhà cung cấp.
+2. Xác minh kết quả sau khi tải lại. Đánh dấu khoản thiếu, không tự ghi đè số tiền.
+3. Sai lệch một đơn vị tiền. Đối chiếu quy tắc của B61312, ghi nhận sai lệch và kiểm tra dữ liệu của tài khoản khác không đổi.
+4. Đính kèm kết quả đã ẩn thông tin cá nhân.
+
+Tham chiếu B61313 · Lingo V9 · S35 · qa
+Phụ thuộc nghiệp vụ B61312
+Vùng mã tests/integration
+Giao diện liên quan POST /payments
+Dữ liệu Purchase, PaymentEvent
+Nhánh dự kiến feature/issue-61313-payments
+Điểm ước tính tính ở cấp Story hoặc Task
+
+Hoàn tất khi có bằng chứng kiểm thử gắn với revision, đã rà soát quyền và cập nhật tài liệu ảnh hưởng.",High,lingo-v9,
+61314,61307,Story,Hoàn tiền,"Với vai trò quản trị viên, tôi cần hoàn tiền để hoàn thành mục tiêu “Cổng thanh toán thật”.
+
+Yêu cầu kỹ thuật
+Yêu cầu quyền duyệt và ghi lý do.
+
+Tiêu chí nghiệm thu
+Cập nhật quyền đúng kỳ và lưu mã đối soát.
+
+Ca cần kiểm tra thêm
+Thử hoàn cùng giao dịch hai lần.
+
+Tham chiếu B61314 · Lingo V9 · S35 · billing
+Phụ thuộc nghiệp vụ B61046
+Vùng mã apps/api/src/modules/billing
+Giao diện liên quan POST /payments
+Dữ liệu Purchase, PaymentEvent
+Nhánh dự kiến feature/issue-61314-payments
+Điểm ước tính 3
+
+Hoàn tất khi có bằng chứng kiểm thử gắn với revision, đã rà soát quyền và cập nhật tài liệu ảnh hưởng.",High,lingo-v9,3
+61315,61314,Subtask,Kiểm thử · Hoàn tiền,"Thiết lập dữ liệu thử cho “Hoàn tiền”.
+1. Yêu cầu quyền duyệt và ghi lý do.
+2. Xác minh kết quả sau khi tải lại. Cập nhật quyền đúng kỳ và lưu mã đối soát.
+3. Thử hoàn cùng giao dịch hai lần. Đối chiếu quy tắc của B61314, ghi nhận sai lệch và kiểm tra dữ liệu của tài khoản khác không đổi.
+4. Đính kèm kết quả đã ẩn thông tin cá nhân.
+
+Tham chiếu B61315 · Lingo V9 · S35 · qa
+Phụ thuộc nghiệp vụ B61314
+Vùng mã tests/integration
+Giao diện liên quan POST /payments
+Dữ liệu Purchase, PaymentEvent
+Nhánh dự kiến feature/issue-61315-payments
+Điểm ước tính tính ở cấp Story hoặc Task
+
+Hoàn tất khi có bằng chứng kiểm thử gắn với revision, đã rà soát quyền và cập nhật tài liệu ảnh hưởng.",High,lingo-v9,
+61316,,Epic,Vòng đời gói học,"Mục tiêu cho học viên
+- Hiện rõ ngày kết thúc và chi phí tiếp theo
+- Gửi thông báo trước kỳ hạn và lưu bằng chứng
+- Không thu thêm sau khi hủy gia hạn
+- Không dùng vượt trần khi nhiều đơn đồng thời
+
+Tham chiếu B61316 · Lingo V9 · S36 · architect
+Phụ thuộc nghiệp vụ B61307
+Vùng mã docs/adr
+Giao diện liên quan POST /subscriptions
+Dữ liệu Subscription, Entitlement
+Nhánh dự kiến feature/issue-61316-plans
+Điểm ước tính tính ở cấp Story hoặc Task
+
+Hoàn tất khi có bằng chứng kiểm thử gắn với revision, đã rà soát quyền và cập nhật tài liệu ảnh hưởng.",High,lingo-v9,
+61317,61316,Story,Dùng thử,"Với vai trò học viên, tôi cần dùng thử để hoàn thành mục tiêu “Vòng đời gói học”.
+
+Yêu cầu kỹ thuật
+Cấp kỳ thử theo điều kiện tài khoản.
+
+Tiêu chí nghiệm thu
+Hiện rõ ngày kết thúc và chi phí tiếp theo.
+
+Ca cần kiểm tra thêm
+Đăng ký thử lần hai.
+
+Tham chiếu B61317 · Lingo V9 · S36 · billing
+Phụ thuộc nghiệp vụ B61307
+Vùng mã apps/api/src/modules/billing
+Giao diện liên quan POST /subscriptions
+Dữ liệu Subscription, Entitlement
+Nhánh dự kiến feature/issue-61317-plans
+Điểm ước tính 5
+
+Hoàn tất khi có bằng chứng kiểm thử gắn với revision, đã rà soát quyền và cập nhật tài liệu ảnh hưởng.",High,lingo-v9,5
+61318,61317,Subtask,Kiểm thử · Dùng thử,"Thiết lập dữ liệu thử cho “Dùng thử”.
+1. Cấp kỳ thử theo điều kiện tài khoản.
+2. Xác minh kết quả sau khi tải lại. Hiện rõ ngày kết thúc và chi phí tiếp theo.
+3. Đăng ký thử lần hai. Đối chiếu quy tắc của B61317, ghi nhận sai lệch và kiểm tra dữ liệu của tài khoản khác không đổi.
+4. Đính kèm kết quả đã ẩn thông tin cá nhân.
+
+Tham chiếu B61318 · Lingo V9 · S36 · qa
+Phụ thuộc nghiệp vụ B61317
+Vùng mã tests/integration
+Giao diện liên quan POST /subscriptions
+Dữ liệu Subscription, Entitlement
+Nhánh dự kiến feature/issue-61318-plans
+Điểm ước tính tính ở cấp Story hoặc Task
+
+Hoàn tất khi có bằng chứng kiểm thử gắn với revision, đã rà soát quyền và cập nhật tài liệu ảnh hưởng.",High,lingo-v9,
+61319,61316,Story,Gia hạn tự nguyện,"Với vai trò học viên, tôi cần gia hạn tự nguyện để hoàn thành mục tiêu “Vòng đời gói học”.
+
+Yêu cầu kỹ thuật
+Chỉ kích hoạt khi đã có đồng ý.
+
+Tiêu chí nghiệm thu
+Gửi thông báo trước kỳ hạn và lưu bằng chứng.
+
+Ca cần kiểm tra thêm
+Thanh toán thất bại.
+
+Tham chiếu B61319 · Lingo V9 · S36 · billing
+Phụ thuộc nghiệp vụ B61307
+Vùng mã apps/api/src/modules/billing
+Giao diện liên quan POST /subscriptions
+Dữ liệu Subscription, Entitlement
+Nhánh dự kiến feature/issue-61319-plans
+Điểm ước tính 5
+
+Hoàn tất khi có bằng chứng kiểm thử gắn với revision, đã rà soát quyền và cập nhật tài liệu ảnh hưởng.",High,lingo-v9,5
+61320,61319,Subtask,Kiểm thử · Gia hạn tự nguyện,"Thiết lập dữ liệu thử cho “Gia hạn tự nguyện”.
+1. Chỉ kích hoạt khi đã có đồng ý.
+2. Xác minh kết quả sau khi tải lại. Gửi thông báo trước kỳ hạn và lưu bằng chứng.
+3. Thanh toán thất bại. Đối chiếu quy tắc của B61319, ghi nhận sai lệch và kiểm tra dữ liệu của tài khoản khác không đổi.
+4. Đính kèm kết quả đã ẩn thông tin cá nhân.
+
+Tham chiếu B61320 · Lingo V9 · S36 · qa
+Phụ thuộc nghiệp vụ B61319
+Vùng mã tests/integration
+Giao diện liên quan POST /subscriptions
+Dữ liệu Subscription, Entitlement
+Nhánh dự kiến feature/issue-61320-plans
+Điểm ước tính tính ở cấp Story hoặc Task
+
+Hoàn tất khi có bằng chứng kiểm thử gắn với revision, đã rà soát quyền và cập nhật tài liệu ảnh hưởng.",High,lingo-v9,
+61321,61316,Story,Hủy và đổi gói,"Với vai trò học viên, tôi cần hủy và đổi gói để hoàn thành mục tiêu “Vòng đời gói học”.
+
+Yêu cầu kỹ thuật
+Hiện ngày hiệu lực và quyền còn lại.
+
+Tiêu chí nghiệm thu
+Không thu thêm sau khi hủy gia hạn.
+
+Ca cần kiểm tra thêm
+Hạ gói giữa kỳ.
+
+Tham chiếu B61321 · Lingo V9 · S36 · billing
+Phụ thuộc nghiệp vụ B61307
+Vùng mã apps/api/src/modules/billing
+Giao diện liên quan POST /subscriptions
+Dữ liệu Subscription, Entitlement
+Nhánh dự kiến feature/issue-61321-plans
+Điểm ước tính 8
+
+Hoàn tất khi có bằng chứng kiểm thử gắn với revision, đã rà soát quyền và cập nhật tài liệu ảnh hưởng.",High,lingo-v9,8
+61322,61321,Subtask,Kiểm thử · Hủy và đổi gói,"Thiết lập dữ liệu thử cho “Hủy và đổi gói”.
+1. Hiện ngày hiệu lực và quyền còn lại.
+2. Xác minh kết quả sau khi tải lại. Không thu thêm sau khi hủy gia hạn.
+3. Hạ gói giữa kỳ. Đối chiếu quy tắc của B61321, ghi nhận sai lệch và kiểm tra dữ liệu của tài khoản khác không đổi.
+4. Đính kèm kết quả đã ẩn thông tin cá nhân.
+
+Tham chiếu B61322 · Lingo V9 · S36 · qa
+Phụ thuộc nghiệp vụ B61321
+Vùng mã tests/integration
+Giao diện liên quan POST /subscriptions
+Dữ liệu Subscription, Entitlement
+Nhánh dự kiến feature/issue-61322-plans
+Điểm ước tính tính ở cấp Story hoặc Task
+
+Hoàn tất khi có bằng chứng kiểm thử gắn với revision, đã rà soát quyền và cập nhật tài liệu ảnh hưởng.",High,lingo-v9,
+61323,61316,Story,Mã giảm giá,"Với vai trò học viên, tôi cần mã giảm giá để hoàn thành mục tiêu “Vòng đời gói học”.
+
+Yêu cầu kỹ thuật
+Kiểm tra thời hạn, phạm vi và số lượt.
+
+Tiêu chí nghiệm thu
+Không dùng vượt trần khi nhiều đơn đồng thời.
+
+Ca cần kiểm tra thêm
+Mã hết hạn lúc thanh toán.
+
+Tham chiếu B61323 · Lingo V9 · S36 · billing
+Phụ thuộc nghiệp vụ B61307
+Vùng mã apps/api/src/modules/billing
+Giao diện liên quan POST /subscriptions
+Dữ liệu Subscription, Entitlement
+Nhánh dự kiến feature/issue-61323-plans
+Điểm ước tính 3
+
+Hoàn tất khi có bằng chứng kiểm thử gắn với revision, đã rà soát quyền và cập nhật tài liệu ảnh hưởng.",High,lingo-v9,3
+61324,61323,Subtask,Kiểm thử · Mã giảm giá,"Thiết lập dữ liệu thử cho “Mã giảm giá”.
+1. Kiểm tra thời hạn, phạm vi và số lượt.
+2. Xác minh kết quả sau khi tải lại. Không dùng vượt trần khi nhiều đơn đồng thời.
+3. Mã hết hạn lúc thanh toán. Đối chiếu quy tắc của B61323, ghi nhận sai lệch và kiểm tra dữ liệu của tài khoản khác không đổi.
+4. Đính kèm kết quả đã ẩn thông tin cá nhân.
+
+Tham chiếu B61324 · Lingo V9 · S36 · qa
+Phụ thuộc nghiệp vụ B61323
+Vùng mã tests/integration
+Giao diện liên quan POST /subscriptions
+Dữ liệu Subscription, Entitlement
+Nhánh dự kiến feature/issue-61324-plans
+Điểm ước tính tính ở cấp Story hoặc Task
+
+Hoàn tất khi có bằng chứng kiểm thử gắn với revision, đã rà soát quyền và cập nhật tài liệu ảnh hưởng.",High,lingo-v9,
+61325,,Epic,Học theo nhóm,"Mục tiêu cho học viên
+- Chỉ thành viên thấy danh sách
+- Chỉ tính hoạt động trong kỳ
+- Chặn tự giới thiệu và ghi nguồn thưởng
+- Chỉ người kiểm duyệt thấy danh tính người báo
+
+Tham chiếu B61325 · Lingo V10 · S37 · architect
+Phụ thuộc nghiệp vụ B61226
+Vùng mã docs/adr
+Giao diện liên quan POST /groups
+Dữ liệu Group, Membership
+Nhánh dự kiến feature/issue-61325-community
+Điểm ước tính tính ở cấp Story hoặc Task
+
+Hoàn tất khi có bằng chứng kiểm thử gắn với revision, đã rà soát quyền và cập nhật tài liệu ảnh hưởng.",Medium,lingo-v10,
+61326,61325,Story,Tạo nhóm riêng,"Với vai trò học viên, tôi cần tạo nhóm riêng để hoàn thành mục tiêu “Học theo nhóm”.
+
+Yêu cầu kỹ thuật
+Quản lý lời mời có thời hạn.
+
+Tiêu chí nghiệm thu
+Chỉ thành viên thấy danh sách.
+
+Ca cần kiểm tra thêm
+Mời bằng mã hết hạn.
+
+Tham chiếu B61326 · Lingo V10 · S37 · backend
+Phụ thuộc nghiệp vụ B61226
+Vùng mã apps/api/src/modules
+Giao diện liên quan POST /groups
+Dữ liệu Group, Membership
+Nhánh dự kiến feature/issue-61326-community
+Điểm ước tính 5
+
+Hoàn tất khi có bằng chứng kiểm thử gắn với revision, đã rà soát quyền và cập nhật tài liệu ảnh hưởng.",Medium,lingo-v10,5
+61327,61326,Subtask,Kiểm thử · Tạo nhóm riêng,"Thiết lập dữ liệu thử cho “Tạo nhóm riêng”.
+1. Quản lý lời mời có thời hạn.
+2. Xác minh kết quả sau khi tải lại. Chỉ thành viên thấy danh sách.
+3. Mời bằng mã hết hạn. Đối chiếu quy tắc của B61326, ghi nhận sai lệch và kiểm tra dữ liệu của tài khoản khác không đổi.
+4. Đính kèm kết quả đã ẩn thông tin cá nhân.
+
+Tham chiếu B61327 · Lingo V10 · S37 · qa
+Phụ thuộc nghiệp vụ B61326
+Vùng mã tests/integration
+Giao diện liên quan POST /groups
+Dữ liệu Group, Membership
+Nhánh dự kiến feature/issue-61327-community
+Điểm ước tính tính ở cấp Story hoặc Task
+
+Hoàn tất khi có bằng chứng kiểm thử gắn với revision, đã rà soát quyền và cập nhật tài liệu ảnh hưởng.",Medium,lingo-v10,
+61328,61325,Story,Thử thách chung,"Với vai trò học viên, tôi cần thử thách chung để hoàn thành mục tiêu “Học theo nhóm”.
+
+Yêu cầu kỹ thuật
+Chọn mốc và kỹ năng theo tuần.
+
+Tiêu chí nghiệm thu
+Chỉ tính hoạt động trong kỳ.
+
+Ca cần kiểm tra thêm
+Thành viên tham gia trễ.
+
+Tham chiếu B61328 · Lingo V10 · S37 · backend
+Phụ thuộc nghiệp vụ B61226
+Vùng mã apps/api/src/modules
+Giao diện liên quan POST /groups
+Dữ liệu Group, Membership
+Nhánh dự kiến feature/issue-61328-community
+Điểm ước tính 5
+
+Hoàn tất khi có bằng chứng kiểm thử gắn với revision, đã rà soát quyền và cập nhật tài liệu ảnh hưởng.",Medium,lingo-v10,5
+61329,61328,Subtask,Kiểm thử · Thử thách chung,"Thiết lập dữ liệu thử cho “Thử thách chung”.
+1. Chọn mốc và kỹ năng theo tuần.
+2. Xác minh kết quả sau khi tải lại. Chỉ tính hoạt động trong kỳ.
+3. Thành viên tham gia trễ. Đối chiếu quy tắc của B61328, ghi nhận sai lệch và kiểm tra dữ liệu của tài khoản khác không đổi.
+4. Đính kèm kết quả đã ẩn thông tin cá nhân.
+
+Tham chiếu B61329 · Lingo V10 · S37 · qa
+Phụ thuộc nghiệp vụ B61328
+Vùng mã tests/integration
+Giao diện liên quan POST /groups
+Dữ liệu Group, Membership
+Nhánh dự kiến feature/issue-61329-community
+Điểm ước tính tính ở cấp Story hoặc Task
+
+Hoàn tất khi có bằng chứng kiểm thử gắn với revision, đã rà soát quyền và cập nhật tài liệu ảnh hưởng.",Medium,lingo-v10,
+61330,61325,Story,Giới thiệu bạn bè,"Với vai trò học viên, tôi cần giới thiệu bạn bè để hoàn thành mục tiêu “Học theo nhóm”.
+
+Yêu cầu kỹ thuật
+Chỉ thưởng sau mốc hợp lệ.
+
+Tiêu chí nghiệm thu
+Chặn tự giới thiệu và ghi nguồn thưởng.
+
+Ca cần kiểm tra thêm
+Một người dùng hai mã.
+
+Tham chiếu B61330 · Lingo V10 · S37 · backend
+Phụ thuộc nghiệp vụ B61226
+Vùng mã apps/api/src/modules
+Giao diện liên quan POST /groups
+Dữ liệu Group, Membership
+Nhánh dự kiến feature/issue-61330-community
+Điểm ước tính 8
+
+Hoàn tất khi có bằng chứng kiểm thử gắn với revision, đã rà soát quyền và cập nhật tài liệu ảnh hưởng.",Medium,lingo-v10,8
+61331,61330,Subtask,Kiểm thử · Giới thiệu bạn bè,"Thiết lập dữ liệu thử cho “Giới thiệu bạn bè”.
+1. Chỉ thưởng sau mốc hợp lệ.
+2. Xác minh kết quả sau khi tải lại. Chặn tự giới thiệu và ghi nguồn thưởng.
+3. Một người dùng hai mã. Đối chiếu quy tắc của B61330, ghi nhận sai lệch và kiểm tra dữ liệu của tài khoản khác không đổi.
+4. Đính kèm kết quả đã ẩn thông tin cá nhân.
+
+Tham chiếu B61331 · Lingo V10 · S37 · qa
+Phụ thuộc nghiệp vụ B61330
+Vùng mã tests/integration
+Giao diện liên quan POST /groups
+Dữ liệu Group, Membership
+Nhánh dự kiến feature/issue-61331-community
+Điểm ước tính tính ở cấp Story hoặc Task
+
+Hoàn tất khi có bằng chứng kiểm thử gắn với revision, đã rà soát quyền và cập nhật tài liệu ảnh hưởng.",Medium,lingo-v10,
+61332,61325,Story,Báo cáo vi phạm,"Với vai trò học viên, tôi cần báo cáo vi phạm để hoàn thành mục tiêu “Học theo nhóm”.
+
+Yêu cầu kỹ thuật
+Gửi báo cáo và giới hạn hiển thị.
+
+Tiêu chí nghiệm thu
+Chỉ người kiểm duyệt thấy danh tính người báo.
+
+Ca cần kiểm tra thêm
+Người bị báo cáo xem trực tiếp.
+
+Tham chiếu B61332 · Lingo V10 · S37 · backend
+Phụ thuộc nghiệp vụ B61226
+Vùng mã apps/api/src/modules
+Giao diện liên quan POST /groups
+Dữ liệu Group, Membership
+Nhánh dự kiến feature/issue-61332-community
+Điểm ước tính 3
+
+Hoàn tất khi có bằng chứng kiểm thử gắn với revision, đã rà soát quyền và cập nhật tài liệu ảnh hưởng.",Medium,lingo-v10,3
+61333,61332,Subtask,Kiểm thử · Báo cáo vi phạm,"Thiết lập dữ liệu thử cho “Báo cáo vi phạm”.
+1. Gửi báo cáo và giới hạn hiển thị.
+2. Xác minh kết quả sau khi tải lại. Chỉ người kiểm duyệt thấy danh tính người báo.
+3. Người bị báo cáo xem trực tiếp. Đối chiếu quy tắc của B61332, ghi nhận sai lệch và kiểm tra dữ liệu của tài khoản khác không đổi.
+4. Đính kèm kết quả đã ẩn thông tin cá nhân.
+
+Tham chiếu B61333 · Lingo V10 · S37 · qa
+Phụ thuộc nghiệp vụ B61332
+Vùng mã tests/integration
+Giao diện liên quan POST /groups
+Dữ liệu Group, Membership
+Nhánh dự kiến feature/issue-61333-community
+Điểm ước tính tính ở cấp Story hoặc Task
+
+Hoàn tất khi có bằng chứng kiểm thử gắn với revision, đã rà soát quyền và cập nhật tài liệu ảnh hưởng.",Medium,lingo-v10,
+61334,,Epic,Độ tin cậy hệ thống,"Mục tiêu cho kỹ sư
+- Đối chiếu số lượt và checksum phiên bản
+- Lập báo cáo theo tải và tỷ lệ lỗi
+- Cảnh báo có chỉ dẫn xử lý, không chứa PII
+- Đọc được bài và tiến độ sau khôi phục
+
+Tham chiếu B61334 · Lingo V11 · S38 · architect
+Phụ thuộc nghiệp vụ B61010
+Vùng mã docs/adr
+Giao diện liên quan GET /ready
+Dữ liệu BackupManifest
+Nhánh dự kiến feature/issue-61334-operations
+Điểm ước tính tính ở cấp Story hoặc Task
+
+Hoàn tất khi có bằng chứng kiểm thử gắn với revision, đã rà soát quyền và cập nhật tài liệu ảnh hưởng.",High,lingo-v11,
+61335,61334,Task,Phục hồi PostgreSQL,"Với vai trò kỹ sư, tôi cần phục hồi postgresql để hoàn thành mục tiêu “Độ tin cậy hệ thống”.
+
+Yêu cầu kỹ thuật
+Thử khôi phục bản sao vào môi trường tách biệt.
+
+Tiêu chí nghiệm thu
+Đối chiếu số lượt và checksum phiên bản.
+
+Ca cần kiểm tra thêm
+Thiếu một bản sao lưu.
+
+Tham chiếu B61335 · Lingo V11 · S38 · devops
+Phụ thuộc nghiệp vụ B61010
+Vùng mã infrastructure
+Giao diện liên quan GET /ready
+Dữ liệu BackupManifest
+Nhánh dự kiến feature/issue-61335-operations
+Điểm ước tính 3
+
+Hoàn tất khi có bằng chứng kiểm thử gắn với revision, đã rà soát quyền và cập nhật tài liệu ảnh hưởng.",High,lingo-v11,3
+61336,61335,Subtask,Kiểm thử · Phục hồi PostgreSQL,"Thiết lập dữ liệu thử cho “Phục hồi PostgreSQL”.
+1. Thử khôi phục bản sao vào môi trường tách biệt.
+2. Xác minh kết quả sau khi tải lại. Đối chiếu số lượt và checksum phiên bản.
+3. Thiếu một bản sao lưu. Đối chiếu quy tắc của B61335, ghi nhận sai lệch và kiểm tra dữ liệu của tài khoản khác không đổi.
+4. Đính kèm kết quả đã ẩn thông tin cá nhân.
+
+Tham chiếu B61336 · Lingo V11 · S38 · qa
+Phụ thuộc nghiệp vụ B61335
+Vùng mã tests/integration
+Giao diện liên quan GET /ready
+Dữ liệu BackupManifest
+Nhánh dự kiến feature/issue-61336-operations
+Điểm ước tính tính ở cấp Story hoặc Task
+
+Hoàn tất khi có bằng chứng kiểm thử gắn với revision, đã rà soát quyền và cập nhật tài liệu ảnh hưởng.",High,lingo-v11,
+61337,61334,Task,Kiểm thử tải,"Với vai trò kỹ sư, tôi cần kiểm thử tải để hoàn thành mục tiêu “Độ tin cậy hệ thống”.
+
+Yêu cầu kỹ thuật
+Đo p95 đọc danh mục và ghi tiến độ bằng dữ liệu thử.
+
+Tiêu chí nghiệm thu
+Lập báo cáo theo tải và tỷ lệ lỗi.
+
+Ca cần kiểm tra thêm
+Tăng đột ngột số phiên.
+
+Tham chiếu B61337 · Lingo V11 · S38 · devops
+Phụ thuộc nghiệp vụ B61010
+Vùng mã infrastructure
+Giao diện liên quan GET /ready
+Dữ liệu BackupManifest
+Nhánh dự kiến feature/issue-61337-operations
+Điểm ước tính 3
+
+Hoàn tất khi có bằng chứng kiểm thử gắn với revision, đã rà soát quyền và cập nhật tài liệu ảnh hưởng.",High,lingo-v11,3
+61338,61337,Subtask,Kiểm thử · Kiểm thử tải,"Thiết lập dữ liệu thử cho “Kiểm thử tải”.
+1. Đo p95 đọc danh mục và ghi tiến độ bằng dữ liệu thử.
+2. Xác minh kết quả sau khi tải lại. Lập báo cáo theo tải và tỷ lệ lỗi.
+3. Tăng đột ngột số phiên. Đối chiếu quy tắc của B61337, ghi nhận sai lệch và kiểm tra dữ liệu của tài khoản khác không đổi.
+4. Đính kèm kết quả đã ẩn thông tin cá nhân.
+
+Tham chiếu B61338 · Lingo V11 · S38 · qa
+Phụ thuộc nghiệp vụ B61337
+Vùng mã tests/integration
+Giao diện liên quan GET /ready
+Dữ liệu BackupManifest
+Nhánh dự kiến feature/issue-61338-operations
+Điểm ước tính tính ở cấp Story hoặc Task
+
+Hoàn tất khi có bằng chứng kiểm thử gắn với revision, đã rà soát quyền và cập nhật tài liệu ảnh hưởng.",High,lingo-v11,
+61339,61334,Task,Cảnh báo hàng đợi,"Với vai trò kỹ sư, tôi cần cảnh báo hàng đợi để hoàn thành mục tiêu “Độ tin cậy hệ thống”.
+
+Yêu cầu kỹ thuật
+Theo dõi độ tuổi job và lỗi liên tiếp.
+
+Tiêu chí nghiệm thu
+Cảnh báo có chỉ dẫn xử lý, không chứa PII.
+
+Ca cần kiểm tra thêm
+Worker dừng hoạt động.
+
+Tham chiếu B61339 · Lingo V11 · S38 · devops
+Phụ thuộc nghiệp vụ B61010
+Vùng mã infrastructure
+Giao diện liên quan GET /ready
+Dữ liệu BackupManifest
+Nhánh dự kiến feature/issue-61339-operations
+Điểm ước tính 5
+
+Hoàn tất khi có bằng chứng kiểm thử gắn với revision, đã rà soát quyền và cập nhật tài liệu ảnh hưởng.",High,lingo-v11,5
+61340,61339,Subtask,Kiểm thử · Cảnh báo hàng đợi,"Thiết lập dữ liệu thử cho “Cảnh báo hàng đợi”.
+1. Theo dõi độ tuổi job và lỗi liên tiếp.
+2. Xác minh kết quả sau khi tải lại. Cảnh báo có chỉ dẫn xử lý, không chứa PII.
+3. Worker dừng hoạt động. Đối chiếu quy tắc của B61339, ghi nhận sai lệch và kiểm tra dữ liệu của tài khoản khác không đổi.
+4. Đính kèm kết quả đã ẩn thông tin cá nhân.
+
+Tham chiếu B61340 · Lingo V11 · S38 · qa
+Phụ thuộc nghiệp vụ B61339
+Vùng mã tests/integration
+Giao diện liên quan GET /ready
+Dữ liệu BackupManifest
+Nhánh dự kiến feature/issue-61340-operations
+Điểm ước tính tính ở cấp Story hoặc Task
+
+Hoàn tất khi có bằng chứng kiểm thử gắn với revision, đã rà soát quyền và cập nhật tài liệu ảnh hưởng.",High,lingo-v11,
+61341,61334,Task,Rollback Kubernetes,"Với vai trò kỹ sư, tôi cần rollback kubernetes để hoàn thành mục tiêu “Độ tin cậy hệ thống”.
+
+Yêu cầu kỹ thuật
+Thử rollback chart cùng bản DB tương thích.
+
+Tiêu chí nghiệm thu
+Đọc được bài và tiến độ sau khôi phục.
+
+Ca cần kiểm tra thêm
+Deployment mới không ready.
+
+Tham chiếu B61341 · Lingo V11 · S38 · devops
+Phụ thuộc nghiệp vụ B61010
+Vùng mã infrastructure
+Giao diện liên quan GET /ready
+Dữ liệu BackupManifest
+Nhánh dự kiến feature/issue-61341-operations
+Điểm ước tính 2
+
+Hoàn tất khi có bằng chứng kiểm thử gắn với revision, đã rà soát quyền và cập nhật tài liệu ảnh hưởng.",High,lingo-v11,2
+61342,61341,Subtask,Kiểm thử · Rollback Kubernetes,"Thiết lập dữ liệu thử cho “Rollback Kubernetes”.
+1. Thử rollback chart cùng bản DB tương thích.
+2. Xác minh kết quả sau khi tải lại. Đọc được bài và tiến độ sau khôi phục.
+3. Deployment mới không ready. Đối chiếu quy tắc của B61341, ghi nhận sai lệch và kiểm tra dữ liệu của tài khoản khác không đổi.
+4. Đính kèm kết quả đã ẩn thông tin cá nhân.
+
+Tham chiếu B61342 · Lingo V11 · S38 · qa
+Phụ thuộc nghiệp vụ B61341
+Vùng mã tests/integration
+Giao diện liên quan GET /ready
+Dữ liệu BackupManifest
+Nhánh dự kiến feature/issue-61342-operations
+Điểm ước tính tính ở cấp Story hoặc Task
+
+Hoàn tất khi có bằng chứng kiểm thử gắn với revision, đã rà soát quyền và cập nhật tài liệu ảnh hưởng.",High,lingo-v11,
+61343,,Epic,Quyền riêng tư và truy cập,"Mục tiêu cho quản trị viên
+- Thu hồi phiên và xử lý tệp cá nhân
+- Không chứa bản ghi của người khác
+- Từ chối tự duyệt nếu bật quy tắc hai người
+- Không có token trong log thử nghiệm
+
+Tham chiếu B61343 · Lingo V11 · S39 · architect
+Phụ thuộc nghiệp vụ B61046
+Vùng mã docs/adr
+Giao diện liên quan DELETE /account
+Dữ liệu Consent, AuditLog
+Nhánh dự kiến feature/issue-61343-privacy
+Điểm ước tính tính ở cấp Story hoặc Task
+
+Hoàn tất khi có bằng chứng kiểm thử gắn với revision, đã rà soát quyền và cập nhật tài liệu ảnh hưởng.",High,lingo-v11,
+61344,61343,Story,Xóa dữ liệu cá nhân,"Với vai trò quản trị viên, tôi cần xóa dữ liệu cá nhân để hoàn thành mục tiêu “Quyền riêng tư và truy cập”.
+
+Yêu cầu kỹ thuật
+Xác minh lại chủ tài khoản trước khi xóa.
+
+Tiêu chí nghiệm thu
+Thu hồi phiên và xử lý tệp cá nhân.
+
+Ca cần kiểm tra thêm
+Tài khoản còn đơn đang đối soát.
+
+Tham chiếu B61344 · Lingo V11 · S39 · backend
+Phụ thuộc nghiệp vụ B61046
+Vùng mã apps/api/src/modules
+Giao diện liên quan DELETE /account
+Dữ liệu Consent, AuditLog
+Nhánh dự kiến feature/issue-61344-privacy
+Điểm ước tính 5
+
+Hoàn tất khi có bằng chứng kiểm thử gắn với revision, đã rà soát quyền và cập nhật tài liệu ảnh hưởng.",High,lingo-v11,5
+61345,61344,Subtask,Kiểm thử · Xóa dữ liệu cá nhân,"Thiết lập dữ liệu thử cho “Xóa dữ liệu cá nhân”.
+1. Xác minh lại chủ tài khoản trước khi xóa.
+2. Xác minh kết quả sau khi tải lại. Thu hồi phiên và xử lý tệp cá nhân.
+3. Tài khoản còn đơn đang đối soát. Đối chiếu quy tắc của B61344, ghi nhận sai lệch và kiểm tra dữ liệu của tài khoản khác không đổi.
+4. Đính kèm kết quả đã ẩn thông tin cá nhân.
+
+Tham chiếu B61345 · Lingo V11 · S39 · qa
+Phụ thuộc nghiệp vụ B61344
+Vùng mã tests/integration
+Giao diện liên quan DELETE /account
+Dữ liệu Consent, AuditLog
+Nhánh dự kiến feature/issue-61345-privacy
+Điểm ước tính tính ở cấp Story hoặc Task
+
+Hoàn tất khi có bằng chứng kiểm thử gắn với revision, đã rà soát quyền và cập nhật tài liệu ảnh hưởng.",High,lingo-v11,
+61346,61343,Story,Xuất dữ liệu cá nhân,"Với vai trò quản trị viên, tôi cần xuất dữ liệu cá nhân để hoàn thành mục tiêu “Quyền riêng tư và truy cập”.
+
+Yêu cầu kỹ thuật
+Tạo bản sao có thời hạn theo chủ sở hữu.
+
+Tiêu chí nghiệm thu
+Không chứa bản ghi của người khác.
+
+Ca cần kiểm tra thêm
+Liên kết đã hết hạn.
+
+Tham chiếu B61346 · Lingo V11 · S39 · backend
+Phụ thuộc nghiệp vụ B61046
+Vùng mã apps/api/src/modules
+Giao diện liên quan DELETE /account
+Dữ liệu Consent, AuditLog
+Nhánh dự kiến feature/issue-61346-privacy
+Điểm ước tính 5
+
+Hoàn tất khi có bằng chứng kiểm thử gắn với revision, đã rà soát quyền và cập nhật tài liệu ảnh hưởng.",High,lingo-v11,5
+61347,61346,Subtask,Kiểm thử · Xuất dữ liệu cá nhân,"Thiết lập dữ liệu thử cho “Xuất dữ liệu cá nhân”.
+1. Tạo bản sao có thời hạn theo chủ sở hữu.
+2. Xác minh kết quả sau khi tải lại. Không chứa bản ghi của người khác.
+3. Liên kết đã hết hạn. Đối chiếu quy tắc của B61346, ghi nhận sai lệch và kiểm tra dữ liệu của tài khoản khác không đổi.
+4. Đính kèm kết quả đã ẩn thông tin cá nhân.
+
+Tham chiếu B61347 · Lingo V11 · S39 · qa
+Phụ thuộc nghiệp vụ B61346
+Vùng mã tests/integration
+Giao diện liên quan DELETE /account
+Dữ liệu Consent, AuditLog
+Nhánh dự kiến feature/issue-61347-privacy
+Điểm ước tính tính ở cấp Story hoặc Task
+
+Hoàn tất khi có bằng chứng kiểm thử gắn với revision, đã rà soát quyền và cập nhật tài liệu ảnh hưởng.",High,lingo-v11,
+61348,61343,Story,Phân quyền biên tập,"Với vai trò quản trị viên, tôi cần phân quyền biên tập để hoàn thành mục tiêu “Quyền riêng tư và truy cập”.
+
+Yêu cầu kỹ thuật
+Tách người viết, duyệt và phát hành.
+
+Tiêu chí nghiệm thu
+Từ chối tự duyệt nếu bật quy tắc hai người.
+
+Ca cần kiểm tra thêm
+Gọi trực tiếp API bằng vai trò sai.
+
+Tham chiếu B61348 · Lingo V11 · S39 · backend
+Phụ thuộc nghiệp vụ B61046
+Vùng mã apps/api/src/modules
+Giao diện liên quan DELETE /account
+Dữ liệu Consent, AuditLog
+Nhánh dự kiến feature/issue-61348-privacy
+Điểm ước tính 8
+
+Hoàn tất khi có bằng chứng kiểm thử gắn với revision, đã rà soát quyền và cập nhật tài liệu ảnh hưởng.",High,lingo-v11,8
+61349,61348,Subtask,Kiểm thử · Phân quyền biên tập,"Thiết lập dữ liệu thử cho “Phân quyền biên tập”.
+1. Tách người viết, duyệt và phát hành.
+2. Xác minh kết quả sau khi tải lại. Từ chối tự duyệt nếu bật quy tắc hai người.
+3. Gọi trực tiếp API bằng vai trò sai. Đối chiếu quy tắc của B61348, ghi nhận sai lệch và kiểm tra dữ liệu của tài khoản khác không đổi.
+4. Đính kèm kết quả đã ẩn thông tin cá nhân.
+
+Tham chiếu B61349 · Lingo V11 · S39 · qa
+Phụ thuộc nghiệp vụ B61348
+Vùng mã tests/integration
+Giao diện liên quan DELETE /account
+Dữ liệu Consent, AuditLog
+Nhánh dự kiến feature/issue-61349-privacy
+Điểm ước tính tính ở cấp Story hoặc Task
+
+Hoàn tất khi có bằng chứng kiểm thử gắn với revision, đã rà soát quyền và cập nhật tài liệu ảnh hưởng.",High,lingo-v11,
+61350,61343,Story,Kiểm tra nhật ký,"Với vai trò quản trị viên, tôi cần kiểm tra nhật ký để hoàn thành mục tiêu “Quyền riêng tư và truy cập”.
+
+Yêu cầu kỹ thuật
+Lọc dữ liệu nhận dạng và thông tin xác thực.
+
+Tiêu chí nghiệm thu
+Không có token trong log thử nghiệm.
+
+Ca cần kiểm tra thêm
+Lỗi xác thực chứa chuỗi giả lập nhạy cảm.
+
+Tham chiếu B61350 · Lingo V11 · S39 · backend
+Phụ thuộc nghiệp vụ B61046
+Vùng mã apps/api/src/modules
+Giao diện liên quan DELETE /account
+Dữ liệu Consent, AuditLog
+Nhánh dự kiến feature/issue-61350-privacy
+Điểm ước tính 3
+
+Hoàn tất khi có bằng chứng kiểm thử gắn với revision, đã rà soát quyền và cập nhật tài liệu ảnh hưởng.",High,lingo-v11,3
+61351,61350,Subtask,Kiểm thử · Kiểm tra nhật ký,"Thiết lập dữ liệu thử cho “Kiểm tra nhật ký”.
+1. Lọc dữ liệu nhận dạng và thông tin xác thực.
+2. Xác minh kết quả sau khi tải lại. Không có token trong log thử nghiệm.
+3. Lỗi xác thực chứa chuỗi giả lập nhạy cảm. Đối chiếu quy tắc của B61350, ghi nhận sai lệch và kiểm tra dữ liệu của tài khoản khác không đổi.
+4. Đính kèm kết quả đã ẩn thông tin cá nhân.
+
+Tham chiếu B61351 · Lingo V11 · S39 · qa
+Phụ thuộc nghiệp vụ B61350
+Vùng mã tests/integration
+Giao diện liên quan DELETE /account
+Dữ liệu Consent, AuditLog
+Nhánh dự kiến feature/issue-61351-privacy
+Điểm ước tính tính ở cấp Story hoặc Task
+
+Hoàn tất khi có bằng chứng kiểm thử gắn với revision, đã rà soát quyền và cập nhật tài liệu ảnh hưởng.",High,lingo-v11,
+61352,,Epic,Ứng dụng di động và PWA,"Mục tiêu cho học viên
+- Mở được bài đã chọn khi offline
+- Bản lỗi không ghi đè gói trước
+- Không nhân đôi tiến độ trên hai máy
+- Hoàn thành một bài không cần chuột
+
+Tham chiếu B61352 · Lingo V12 · S40 · architect
+Phụ thuộc nghiệp vụ B61010, B61343
+Vùng mã docs/adr
+Giao diện liên quan GET /offline/bundles
+Dữ liệu Device, OfflineManifest
+Nhánh dự kiến feature/issue-61352-mobile
+Điểm ước tính tính ở cấp Story hoặc Task
+
+Hoàn tất khi có bằng chứng kiểm thử gắn với revision, đã rà soát quyền và cập nhật tài liệu ảnh hưởng.",Medium,lingo-v12,
+61353,61352,Story,Cài PWA,"Với vai trò học viên, tôi cần cài pwa để hoàn thành mục tiêu “Ứng dụng di động và PWA”.
+
+Yêu cầu kỹ thuật
+Cấu hình manifest và trang dự phòng.
+
+Tiêu chí nghiệm thu
+Mở được bài đã chọn khi offline.
+
+Ca cần kiểm tra thêm
+Khởi động lại trình duyệt.
+
+Tham chiếu B61353 · Lingo V12 · S40 · frontend
+Phụ thuộc nghiệp vụ B61010, B61343
+Vùng mã apps/web/src/features
+Giao diện liên quan GET /offline/bundles
+Dữ liệu Device, OfflineManifest
+Nhánh dự kiến feature/issue-61353-mobile
+Điểm ước tính 3
+
+Hoàn tất khi có bằng chứng kiểm thử gắn với revision, đã rà soát quyền và cập nhật tài liệu ảnh hưởng.",Medium,lingo-v12,3
+61354,61353,Subtask,Kiểm thử · Cài PWA,"Thiết lập dữ liệu thử cho “Cài PWA”.
+1. Cấu hình manifest và trang dự phòng.
+2. Xác minh kết quả sau khi tải lại. Mở được bài đã chọn khi offline.
+3. Khởi động lại trình duyệt. Đối chiếu quy tắc của B61353, ghi nhận sai lệch và kiểm tra dữ liệu của tài khoản khác không đổi.
+4. Đính kèm kết quả đã ẩn thông tin cá nhân.
+
+Tham chiếu B61354 · Lingo V12 · S40 · qa
+Phụ thuộc nghiệp vụ B61353
+Vùng mã tests/integration
+Giao diện liên quan GET /offline/bundles
+Dữ liệu Device, OfflineManifest
+Nhánh dự kiến feature/issue-61354-mobile
+Điểm ước tính tính ở cấp Story hoặc Task
+
+Hoàn tất khi có bằng chứng kiểm thử gắn với revision, đã rà soát quyền và cập nhật tài liệu ảnh hưởng.",Medium,lingo-v12,
+61355,61352,Story,Tải gói học,"Với vai trò học viên, tôi cần tải gói học để hoàn thành mục tiêu “Ứng dụng di động và PWA”.
+
+Yêu cầu kỹ thuật
+Kiểm tra checksum và dung lượng khả dụng.
+
+Tiêu chí nghiệm thu
+Bản lỗi không ghi đè gói trước.
+
+Ca cần kiểm tra thêm
+Mất mạng khi đang tải.
+
+Tham chiếu B61355 · Lingo V12 · S40 · frontend
+Phụ thuộc nghiệp vụ B61010, B61343
+Vùng mã apps/web/src/features
+Giao diện liên quan GET /offline/bundles
+Dữ liệu Device, OfflineManifest
+Nhánh dự kiến feature/issue-61355-mobile
+Điểm ước tính 5
+
+Hoàn tất khi có bằng chứng kiểm thử gắn với revision, đã rà soát quyền và cập nhật tài liệu ảnh hưởng.",Medium,lingo-v12,5
+61356,61355,Subtask,Kiểm thử · Tải gói học,"Thiết lập dữ liệu thử cho “Tải gói học”.
+1. Kiểm tra checksum và dung lượng khả dụng.
+2. Xác minh kết quả sau khi tải lại. Bản lỗi không ghi đè gói trước.
+3. Mất mạng khi đang tải. Đối chiếu quy tắc của B61355, ghi nhận sai lệch và kiểm tra dữ liệu của tài khoản khác không đổi.
+4. Đính kèm kết quả đã ẩn thông tin cá nhân.
+
+Tham chiếu B61356 · Lingo V12 · S40 · qa
+Phụ thuộc nghiệp vụ B61355
+Vùng mã tests/integration
+Giao diện liên quan GET /offline/bundles
+Dữ liệu Device, OfflineManifest
+Nhánh dự kiến feature/issue-61356-mobile
+Điểm ước tính tính ở cấp Story hoặc Task
+
+Hoàn tất khi có bằng chứng kiểm thử gắn với revision, đã rà soát quyền và cập nhật tài liệu ảnh hưởng.",Medium,lingo-v12,
+61357,61352,Story,Đồng bộ lượt học,"Với vai trò học viên, tôi cần đồng bộ lượt học để hoàn thành mục tiêu “Ứng dụng di động và PWA”.
+
+Yêu cầu kỹ thuật
+Gắn ID ổn định và edition khi gửi lại.
+
+Tiêu chí nghiệm thu
+Không nhân đôi tiến độ trên hai máy.
+
+Ca cần kiểm tra thêm
+Bản bài đã được sửa trên server.
+
+Tham chiếu B61357 · Lingo V12 · S40 · frontend
+Phụ thuộc nghiệp vụ B61010, B61343
+Vùng mã apps/web/src/features
+Giao diện liên quan GET /offline/bundles
+Dữ liệu Device, OfflineManifest
+Nhánh dự kiến feature/issue-61357-mobile
+Điểm ước tính 3
+
+Hoàn tất khi có bằng chứng kiểm thử gắn với revision, đã rà soát quyền và cập nhật tài liệu ảnh hưởng.",Medium,lingo-v12,3
+61358,61357,Subtask,Kiểm thử · Đồng bộ lượt học,"Thiết lập dữ liệu thử cho “Đồng bộ lượt học”.
+1. Gắn ID ổn định và edition khi gửi lại.
+2. Xác minh kết quả sau khi tải lại. Không nhân đôi tiến độ trên hai máy.
+3. Bản bài đã được sửa trên server. Đối chiếu quy tắc của B61357, ghi nhận sai lệch và kiểm tra dữ liệu của tài khoản khác không đổi.
+4. Đính kèm kết quả đã ẩn thông tin cá nhân.
+
+Tham chiếu B61358 · Lingo V12 · S40 · qa
+Phụ thuộc nghiệp vụ B61357
+Vùng mã tests/integration
+Giao diện liên quan GET /offline/bundles
+Dữ liệu Device, OfflineManifest
+Nhánh dự kiến feature/issue-61358-mobile
+Điểm ước tính tính ở cấp Story hoặc Task
+
+Hoàn tất khi có bằng chứng kiểm thử gắn với revision, đã rà soát quyền và cập nhật tài liệu ảnh hưởng.",Medium,lingo-v12,
+61359,61352,Story,Kiểm tra khả năng tiếp cận,"Với vai trò học viên, tôi cần kiểm tra khả năng tiếp cận để hoàn thành mục tiêu “Ứng dụng di động và PWA”.
+
+Yêu cầu kỹ thuật
+Thử 390px, trình đọc màn hình và bàn phím.
+
+Tiêu chí nghiệm thu
+Hoàn thành một bài không cần chuột.
+
+Ca cần kiểm tra thêm
+Cỡ chữ tăng gấp đôi.
+
+Tham chiếu B61359 · Lingo V12 · S40 · frontend
+Phụ thuộc nghiệp vụ B61010, B61343
+Vùng mã apps/web/src/features
+Giao diện liên quan GET /offline/bundles
+Dữ liệu Device, OfflineManifest
+Nhánh dự kiến feature/issue-61359-mobile
+Điểm ước tính 5
+
+Hoàn tất khi có bằng chứng kiểm thử gắn với revision, đã rà soát quyền và cập nhật tài liệu ảnh hưởng.",Medium,lingo-v12,5
+61360,61359,Subtask,Kiểm thử · Kiểm tra khả năng tiếp cận,"Thiết lập dữ liệu thử cho “Kiểm tra khả năng tiếp cận”.
+1. Thử 390px, trình đọc màn hình và bàn phím.
+2. Xác minh kết quả sau khi tải lại. Hoàn thành một bài không cần chuột.
+3. Cỡ chữ tăng gấp đôi. Đối chiếu quy tắc của B61359, ghi nhận sai lệch và kiểm tra dữ liệu của tài khoản khác không đổi.
+4. Đính kèm kết quả đã ẩn thông tin cá nhân.
+
+Tham chiếu B61360 · Lingo V12 · S40 · qa
+Phụ thuộc nghiệp vụ B61359
+Vùng mã tests/integration
+Giao diện liên quan GET /offline/bundles
+Dữ liệu Device, OfflineManifest
+Nhánh dự kiến feature/issue-61360-mobile
+Điểm ước tính tính ở cấp Story hoặc Task
+
+Hoàn tất khi có bằng chứng kiểm thử gắn với revision, đã rà soát quyền và cập nhật tài liệu ảnh hưởng.",Medium,lingo-v12,

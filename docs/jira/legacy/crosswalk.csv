@@ -1,0 +1,80 @@
+﻿Old ID,Old summary,Target domain,Primary epic
+1,Quản lý phát hành,release,B61001
+2,Kiểm tra backlog,release,B61001
+3,Xác minh · Kiểm tra backlog,release,B61001
+4,Đóng gói phát hành,release,B61001
+5,Xác minh · Đóng gói phát hành,release,B61001
+6,Xác nhận CI,delivery,B61037
+7,Xác minh · Xác nhận CI,delivery,B61037
+8,Tài khoản và hồ sơ,identity,B61046
+9,Chỉnh hồ sơ,identity,B61046
+10,Xác minh · Chỉnh hồ sơ,identity,B61046
+11,Đổi mật khẩu,identity,B61046
+12,Xác minh · Đổi mật khẩu,identity,B61046
+13,Khôi phục qua email,identity,B61046
+14,Xác minh · Khôi phục qua email,identity,B61046
+15,Định hướng học tập,hub,B61055
+16,Chọn trình độ,hub,B61055
+17,Xác minh · Chọn trình độ,hub,B61055
+18,Thử sức đầu vào,hub,B61055
+19,Xác minh · Thử sức đầu vào,hub,B61055
+20,Gợi ý lộ trình,hub,B61055
+21,Xác minh · Gợi ý lộ trình,hub,B61055
+22,Giáo trình,curriculum,B61064
+23,Tổ chức khóa học,curriculum,B61064
+24,Xác minh · Tổ chức khóa học,curriculum,B61064
+25,Luyện nghe và dùng từ,dictation,B61127
+26,Xác minh · Luyện nghe và dùng từ,dictation,B61127
+27,Quản lý nội dung,studio,B61019
+28,Xác minh · Quản lý nội dung,studio,B61019
+29,Tiến độ và học lại,library,B61010
+30,Tiếp tục bài dở,library,B61010
+31,Xác minh · Tiếp tục bài dở,library,B61010
+32,Xem lịch sử,library,B61010
+33,Xác minh · Xem lịch sử,library,B61010
+34,Học lại,library,B61010
+35,Xác minh · Học lại,library,B61010
+36,Tổng hợp khóa,library,B61010
+37,Xác minh · Tổng hợp khóa,library,B61010
+38,Luyện kỹ năng,vocab,B61145
+39,Sổ từ cá nhân,vocab,B61145
+40,Xác minh · Sổ từ cá nhân,vocab,B61145
+41,Luyện đọc và ngữ pháp,reading,B61190
+42,Xác minh · Luyện đọc và ngữ pháp,reading,B61190
+43,Bài thi,reading,B61190
+44,Xác minh · Bài thi,reading,B61190
+45,Gia sư AI,tutor,B61289
+46,Sửa bài viết,tutor,B61289
+47,Xác minh · Sửa bài viết,tutor,B61289
+48,Luyện nói,tutor,B61289
+49,Xác minh · Luyện nói,tutor,B61289
+50,Kiểm soát chi phí,tutor,B61289
+51,Xác minh · Kiểm soát chi phí,tutor,B61289
+52,Thanh toán thật,payments,B61307
+53,Tạo thanh toán,payments,B61307
+54,Xác minh · Tạo thanh toán,payments,B61307
+55,Xử lý webhook,payments,B61307
+56,Xác minh · Xử lý webhook,payments,B61307
+57,Đối soát hoàn tiền,payments,B61307
+58,Xác minh · Đối soát hoàn tiền,payments,B61307
+59,Duy trì thói quen,alerts,B61262
+60,Nhắc học,alerts,B61262
+61,Xác minh · Nhắc học,alerts,B61262
+62,Huy hiệu,rewards,B61226
+63,Xác minh · Huy hiệu,rewards,B61226
+64,Giới thiệu,community,B61325
+65,Xác minh · Giới thiệu,community,B61325
+66,Vận hành,operations,B61334
+67,Khôi phục dữ liệu,operations,B61334
+68,Xác minh · Khôi phục dữ liệu,operations,B61334
+69,Tải đồng thời,operations,B61334
+70,Xác minh · Tải đồng thời,operations,B61334
+71,Quyền riêng tư,privacy,B61343
+72,Xác minh · Quyền riêng tư,privacy,B61343
+73,Học di động,mobile,B61352
+74,PWA,mobile,B61352
+75,Xác minh · PWA,mobile,B61352
+76,Đồng bộ,mobile,B61352
+77,Xác minh · Đồng bộ,mobile,B61352
+78,Tiếp cận,mobile,B61352
+79,Xác minh · Tiếp cận,mobile,B61352

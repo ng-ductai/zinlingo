@@ -1,3 +1,4 @@
+import { StudioModule } from './modules/studio/studio.module';
 import { AcademyModule } from './modules/academy/academy.module';
 import { HealthService } from './common/health.service';
 import { Module } from '@nestjs/common';
@@ -14,6 +15,7 @@ import { Health } from './common/health.controller';
     StorageModule,
     IdentityModule,
     AcademyModule,
+    StudioModule,
     LearningModule,
     ContentAdminModule,
     BillingModule,

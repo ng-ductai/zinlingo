@@ -1,4 +1,4 @@
-# V6 · Triển khai thử nghiệm
+# V6.1 · Triển khai thử nghiệm
 
 ## Chuẩn bị
 
@@ -11,7 +11,7 @@ kind load docker-image local/lingo-api:dev local/lingo-worker:dev local/lingo-we
 kubectl create namespace lingo
 ```
 
-Với GHCR, chạy workflow Build release images thủ công từ main sau khi CI đạt. Lấy SHA đầy đủ làm tag. Các image ví dụ 6.0.0 chưa được xuất bản. Với registry riêng cần cấu hình imagePullSecrets trên service account của namespace.
+Với GHCR, chạy workflow Build release images thủ công từ main sau khi CI đạt. Lấy SHA đầy đủ làm tag. Các image ví dụ 6.1.0 chưa được xuất bản. Với registry riêng cần cấu hình imagePullSecrets trên service account của namespace.
 
 2. Chuẩn bị Secret bằng công cụ quản lý bí mật. Nếu dùng tệp, tạo tệp riêng ngoài repo, quyền 0600, mỗi dòng KEY=value. Không dùng trực tiếp .env Docker Compose vì hostname nội bộ khác.
 
@@ -32,8 +32,8 @@ kubectl -n lingo create secret generic lingo-bootstrap-env --from-env-file="$HOM
 3. Chỉ với DB thử nghiệm mới, tạo schema bằng Job một lần. Với DB đang có dữ liệu, sao lưu và chạy migration đã kiểm duyệt trước rollout, không dùng db push. Cần bổ sung Attempt.requestId, unique ghép userId và requestId, Outbox, ConsumedEvent, Activity. Chưa có backfill thống kê của V2.
 
 ```sh
-sed 's|ghcr.io/ng-ductai/lingo-api:6.0.0|local/lingo-api:dev|' infrastructure/kubernetes/bootstrap.yaml | kubectl -n lingo apply -f -
-kubectl -n lingo wait --for=condition=complete job/lingo-bootstrap-v6 --timeout=3m
+sed 's|ghcr.io/ng-ductai/lingo-api:6.1.0|local/lingo-api:dev|' infrastructure/kubernetes/bootstrap.yaml | kubectl -n lingo apply -f -
+kubectl -n lingo wait --for=condition=complete job/lingo-bootstrap-v61 --timeout=3m
 ```
 
 ## Kiểm tra và cài chart

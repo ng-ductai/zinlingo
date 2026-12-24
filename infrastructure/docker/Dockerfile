@@ -3,7 +3,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends openssl ca-cert
 WORKDIR /srv
 ENV NEXT_TELEMETRY_DISABLED=1 TURBO_TELEMETRY_DISABLED=1
 COPY . .
-RUN pnpm install --frozen-lockfile && DATABASE_URL=postgresql://localhost/lingo pnpm build && node tests/integration/billing.mjs
+RUN pnpm install --frozen-lockfile && DATABASE_URL=postgresql://localhost/lingo pnpm build && node tests/integration/billing.mjs && node tests/integration/upgrade61.mjs
 FROM nginx:alpine AS admin
 COPY --from=build /srv/apps/admin/dist /usr/share/nginx/html
 COPY infrastructure/nginx/admin.conf /etc/nginx/conf.d/default.conf

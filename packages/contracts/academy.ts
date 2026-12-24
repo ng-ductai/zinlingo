@@ -1,6 +1,7 @@
 export const levels = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'] as const;
 export type Learner = { name: string; level: string; goal: string; minutes: number };
 export type Lesson = {
+  edition?: string;
   id: string;
   level: string;
   title: string;
@@ -15,6 +16,7 @@ export type Question = { gap: string; words: string[] };
 export type Catalog = { lessons: Lesson[]; test: Question[] };
 export type Mark = { answer: string; correct: boolean; expected: string };
 export type Run = {
+  snapshot?: Lesson;
   id: string;
   lesson: string;
   steps: number;

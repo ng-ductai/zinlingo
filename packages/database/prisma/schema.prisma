@@ -187,6 +187,8 @@ model LearnerProfile {
  minutes Int
 }
 model LessonRun {
+ editionId String
+ edition Edition @relation(fields:[editionId], references:[id])
  id String @id
  userId String
  user User @relation(fields:[userId], references:[id], onDelete:Cascade)
@@ -196,4 +198,36 @@ model LessonRun {
  score Int
  updatedAt DateTime @updatedAt
  @@index([userId,updatedAt])
+}
+
+model Content {
+ key String @id
+ level String
+ draft Json
+ stage String
+ version Int
+ changed DateTime @updatedAt
+ revisions Edition[]
+ events ContentEvent[]
+}
+model Edition {
+ id String @id
+ key String
+ content Content @relation(fields:[key],references:[key])
+ version Int
+ data Json
+ published DateTime @default(now())
+ active Boolean @default(true)
+ runs LessonRun[]
+ @@unique([key,version])
+}
+model ContentEvent {
+ id String @id @default(uuid())
+ key String
+ content Content @relation(fields:[key],references:[key])
+ actor String
+ action String
+ version Int
+ at DateTime @default(now())
+ @@index([key,at])
 }

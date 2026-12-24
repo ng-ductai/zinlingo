@@ -33,6 +33,7 @@ jobs:
           node --env-file=.env tests/integration/platform.mjs
           TEST_API=http://127.0.0.1:4000 node --env-file=.env tests/integration/checkout.mjs
           TEST_API=http://127.0.0.1:4000 node tests/integration/academy.mjs
+          TEST_API=http://127.0.0.1:4000 node --env-file=.env tests/integration/studio.mjs
       - run: |
           npm install --prefix /tmp/browser playwright
           cp tests/e2e/*.mjs /tmp/browser/

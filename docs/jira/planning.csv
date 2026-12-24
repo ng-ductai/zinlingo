@@ -1,0 +1,361 @@
+﻿Reference,Domain,Version,Sprint suggestion,Agent role,Points,Priority,Depends on,Branch proposal,Interface,Storage,Summary
+B61001,release,6.1,S01,architect,,High,,feature/issue-61001-release,GET /ready,Không đổi,Đối chiếu các phiên bản
+B61002,release,6.1,S01,qa,3,High,,feature/issue-61002-release,GET /ready,Không đổi,Đối chiếu V1 và V2
+B61003,release,6.1,S01,qa,,High,B61002,feature/issue-61003-release,GET /ready,Không đổi,Kiểm thử · Đối chiếu V1 và V2
+B61004,release,6.1,S01,qa,3,High,,feature/issue-61004-release,GET /ready,Không đổi,Rà soát V3 và V4
+B61005,release,6.1,S01,qa,,High,B61004,feature/issue-61005-release,GET /ready,Không đổi,Kiểm thử · Rà soát V3 và V4
+B61006,release,6.1,S01,qa,5,High,,feature/issue-61006-release,GET /ready,Không đổi,Tái tạo môi trường V5
+B61007,release,6.1,S01,qa,,High,B61006,feature/issue-61007-release,GET /ready,Không đổi,Kiểm thử · Tái tạo môi trường V5
+B61008,release,6.1,S01,qa,2,High,,feature/issue-61008-release,GET /ready,Không đổi,Xác nhận V5.1 và V6
+B61009,release,6.1,S01,qa,,High,B61008,feature/issue-61009-release,GET /ready,Không đổi,Kiểm thử · Xác nhận V5.1 và V6
+B61010,library,6.1,S02,architect,,High,B61001,feature/issue-61010-library,GET /academy,"Content, Edition, LessonRun",Kho học liệu dùng chung
+B61011,library,6.1,S02,database,5,High,B61001,feature/issue-61011-library,GET /academy,"Content, Edition, LessonRun",Nâng DB V6
+B61012,library,6.1,S02,qa,,High,B61011,feature/issue-61012-library,GET /academy,"Content, Edition, LessonRun",Kiểm thử · Nâng DB V6
+B61013,library,6.1,S02,database,5,High,B61001,feature/issue-61013-library,GET /academy,"Content, Edition, LessonRun",Giữ đáp án theo phiên bản
+B61014,library,6.1,S02,qa,,High,B61013,feature/issue-61014-library,GET /academy,"Content, Edition, LessonRun",Kiểm thử · Giữ đáp án theo phiên bản
+B61015,library,6.1,S02,database,8,High,B61001,feature/issue-61015-library,GET /academy,"Content, Edition, LessonRun",Bảo vệ bản công khai
+B61016,library,6.1,S02,qa,,High,B61015,feature/issue-61016-library,GET /academy,"Content, Edition, LessonRun",Kiểm thử · Bảo vệ bản công khai
+B61017,library,6.1,S02,database,3,High,B61001,feature/issue-61017-library,GET /academy,"Content, Edition, LessonRun",Kiểm tra gỡ nội dung
+B61018,library,6.1,S02,qa,,High,B61017,feature/issue-61018-library,GET /academy,"Content, Edition, LessonRun",Kiểm thử · Kiểm tra gỡ nội dung
+B61019,studio,6.1,S03,architect,,High,B61010,feature/issue-61019-studio,POST /admin/studio,"Content, ContentEvent",CMS Lingo Studio
+B61020,studio,6.1,S03,admin,3,High,B61010,feature/issue-61020-studio,POST /admin/studio,"Content, ContentEvent",Tạo nháp song ngữ
+B61021,studio,6.1,S03,qa,,High,B61020,feature/issue-61021-studio,POST /admin/studio,"Content, ContentEvent",Kiểm thử · Tạo nháp song ngữ
+B61022,studio,6.1,S03,admin,5,High,B61010,feature/issue-61022-studio,POST /admin/studio,"Content, ContentEvent",Soạn lời thoại
+B61023,studio,6.1,S03,qa,,High,B61022,feature/issue-61023-studio,POST /admin/studio,"Content, ContentEvent",Kiểm thử · Soạn lời thoại
+B61024,studio,6.1,S03,admin,3,High,B61010,feature/issue-61024-studio,POST /admin/studio,"Content, ContentEvent",Duyệt kịch bản
+B61025,studio,6.1,S03,qa,,High,B61024,feature/issue-61025-studio,POST /admin/studio,"Content, ContentEvent",Kiểm thử · Duyệt kịch bản
+B61026,studio,6.1,S03,admin,5,High,B61010,feature/issue-61026-studio,POST /admin/studio,"Content, ContentEvent",Khôi phục bản trước
+B61027,studio,6.1,S03,qa,,High,B61026,feature/issue-61027-studio,POST /admin/studio,"Content, ContentEvent",Kiểm thử · Khôi phục bản trước
+B61028,media,6.1,S04,architect,,High,B61019,feature/issue-61028-media,GET /media,Edition,Lingo Media và học theo tập
+B61029,media,6.1,S04,frontend,3,High,B61019,feature/issue-61029-media,GET /media,Edition,Hiển thị kịch bản
+B61030,media,6.1,S04,qa,,High,B61029,feature/issue-61030-media,GET /media,Edition,Kiểm thử · Hiển thị kịch bản
+B61031,media,6.1,S04,frontend,5,High,B61019,feature/issue-61031-media,GET /media,Edition,Đọc phụ đề hai ngôn ngữ
+B61032,media,6.1,S04,qa,,High,B61031,feature/issue-61032-media,GET /media,Edition,Kiểm thử · Đọc phụ đề hai ngôn ngữ
+B61033,media,6.1,S04,frontend,3,High,B61019,feature/issue-61033-media,GET /media,Edition,Đi từ tập vào bài
+B61034,media,6.1,S04,qa,,High,B61033,feature/issue-61034-media,GET /media,Edition,Kiểm thử · Đi từ tập vào bài
+B61035,media,6.1,S04,frontend,5,High,B61019,feature/issue-61035-media,GET /media,Edition,Xuất TXT và VTT
+B61036,media,6.1,S04,qa,,High,B61035,feature/issue-61036-media,GET /media,Edition,Kiểm thử · Xuất TXT và VTT
+B61037,delivery,6.1,S05,architect,,High,B61001,feature/issue-61037-delivery,CI / Git,Không đổi,Jira và quy trình phát hành
+B61038,delivery,6.1,S05,devops,3,High,B61001,feature/issue-61038-delivery,CI / Git,Không đổi,Kiểm tra cây Jira
+B61039,delivery,6.1,S05,qa,,High,B61038,feature/issue-61039-delivery,CI / Git,Không đổi,Kiểm thử · Kiểm tra cây Jira
+B61040,delivery,6.1,S05,devops,3,High,B61001,feature/issue-61040-delivery,CI / Git,Không đổi,Thử nhập Jira
+B61041,delivery,6.1,S05,qa,,High,B61040,feature/issue-61041-delivery,CI / Git,Không đổi,Kiểm thử · Thử nhập Jira
+B61042,delivery,6.1,S05,devops,5,High,B61001,feature/issue-61042-delivery,CI / Git,Không đổi,Xuất bản GitHub
+B61043,delivery,6.1,S05,qa,,High,B61042,feature/issue-61043-delivery,CI / Git,Không đổi,Kiểm thử · Xuất bản GitHub
+B61044,delivery,6.1,S05,devops,2,High,B61001,feature/issue-61044-delivery,CI / Git,Không đổi,Chuẩn bị CI
+B61045,delivery,6.1,S05,qa,,High,B61044,feature/issue-61045-delivery,CI / Git,Không đổi,Kiểm thử · Chuẩn bị CI
+B61046,identity,7.0,S06,architect,,High,B61010,feature/issue-61046-identity,POST /identity/recovery,"User, Session, Recovery",Tài khoản học viên
+B61047,identity,7.0,S06,backend,5,High,B61010,feature/issue-61047-identity,POST /identity/recovery,"User, Session, Recovery",Xác thực email
+B61048,identity,7.0,S06,qa,,High,B61047,feature/issue-61048-identity,POST /identity/recovery,"User, Session, Recovery",Kiểm thử · Xác thực email
+B61049,identity,7.0,S06,backend,5,High,B61010,feature/issue-61049-identity,POST /identity/recovery,"User, Session, Recovery",Đặt lại mật khẩu
+B61050,identity,7.0,S06,qa,,High,B61049,feature/issue-61050-identity,POST /identity/recovery,"User, Session, Recovery",Kiểm thử · Đặt lại mật khẩu
+B61051,identity,7.0,S06,backend,8,High,B61010,feature/issue-61051-identity,POST /identity/recovery,"User, Session, Recovery",Liên kết Google
+B61052,identity,7.0,S06,qa,,High,B61051,feature/issue-61052-identity,POST /identity/recovery,"User, Session, Recovery",Kiểm thử · Liên kết Google
+B61053,identity,7.0,S06,backend,3,High,B61010,feature/issue-61053-identity,POST /identity/recovery,"User, Session, Recovery",Đồng bộ học thử
+B61054,identity,7.0,S06,qa,,High,B61053,feature/issue-61054-identity,POST /identity/recovery,"User, Session, Recovery",Kiểm thử · Đồng bộ học thử
+B61055,hub,7.0,S07,architect,,High,B61010,feature/issue-61055-hub,GET /hub,"Course, Enrollment",Trung tâm tám kỹ năng
+B61056,hub,7.0,S07,frontend,3,High,B61010,feature/issue-61056-hub,GET /hub,"Course, Enrollment",Chọn kỹ năng
+B61057,hub,7.0,S07,qa,,High,B61056,feature/issue-61057-hub,GET /hub,"Course, Enrollment",Kiểm thử · Chọn kỹ năng
+B61058,hub,7.0,S07,frontend,5,High,B61010,feature/issue-61058-hub,GET /hub,"Course, Enrollment",Tiếp tục gần nhất
+B61059,hub,7.0,S07,qa,,High,B61058,feature/issue-61059-hub,GET /hub,"Course, Enrollment",Kiểm thử · Tiếp tục gần nhất
+B61060,hub,7.0,S07,frontend,3,High,B61010,feature/issue-61060-hub,GET /hub,"Course, Enrollment",Lọc khóa theo mục tiêu
+B61061,hub,7.0,S07,qa,,High,B61060,feature/issue-61061-hub,GET /hub,"Course, Enrollment",Kiểm thử · Lọc khóa theo mục tiêu
+B61062,hub,7.0,S07,frontend,5,High,B61010,feature/issue-61062-hub,GET /hub,"Course, Enrollment",Gợi ý mục tiêu ngày
+B61063,hub,7.0,S07,qa,,High,B61062,feature/issue-61063-hub,GET /hub,"Course, Enrollment",Kiểm thử · Gợi ý mục tiêu ngày
+B61064,curriculum,7.0,S08,architect,,High,B61019,feature/issue-61064-curriculum,PUT /admin/courses/{id},"Course, Unit, UnitItem",Quản lý khóa và bài
+B61065,curriculum,7.0,S08,admin,3,High,B61019,feature/issue-61065-curriculum,PUT /admin/courses/{id},"Course, Unit, UnitItem",Tạo khóa đa ngôn ngữ
+B61066,curriculum,7.0,S08,qa,,High,B61065,feature/issue-61066-curriculum,PUT /admin/courses/{id},"Course, Unit, UnitItem",Kiểm thử · Tạo khóa đa ngôn ngữ
+B61067,curriculum,7.0,S08,admin,5,High,B61019,feature/issue-61067-curriculum,PUT /admin/courses/{id},"Course, Unit, UnitItem",Sắp xếp chương
+B61068,curriculum,7.0,S08,qa,,High,B61067,feature/issue-61068-curriculum,PUT /admin/courses/{id},"Course, Unit, UnitItem",Kiểm thử · Sắp xếp chương
+B61069,curriculum,7.0,S08,admin,3,High,B61019,feature/issue-61069-curriculum,PUT /admin/courses/{id},"Course, Unit, UnitItem",Điều kiện mở bài
+B61070,curriculum,7.0,S08,qa,,High,B61069,feature/issue-61070-curriculum,PUT /admin/courses/{id},"Course, Unit, UnitItem",Kiểm thử · Điều kiện mở bài
+B61071,curriculum,7.0,S08,admin,5,High,B61019,feature/issue-61071-curriculum,PUT /admin/courses/{id},"Course, Unit, UnitItem",Bảo toàn tiến độ
+B61072,curriculum,7.0,S08,qa,,High,B61071,feature/issue-61072-curriculum,PUT /admin/courses/{id},"Course, Unit, UnitItem",Kiểm thử · Bảo toàn tiến độ
+B61073,assets,7.0,S09,architect,,High,B61019,feature/issue-61073-assets,POST /admin/assets,"Asset, AssetUse",Thư viện tài nguyên
+B61074,assets,7.0,S09,backend,5,High,B61019,feature/issue-61074-assets,POST /admin/assets,"Asset, AssetUse",Tải tệp riêng tư
+B61075,assets,7.0,S09,qa,,High,B61074,feature/issue-61075-assets,POST /admin/assets,"Asset, AssetUse",Kiểm thử · Tải tệp riêng tư
+B61076,assets,7.0,S09,backend,5,High,B61019,feature/issue-61076-assets,POST /admin/assets,"Asset, AssetUse",Quản lý quyền nội dung
+B61077,assets,7.0,S09,qa,,High,B61076,feature/issue-61077-assets,POST /admin/assets,"Asset, AssetUse",Kiểm thử · Quản lý quyền nội dung
+B61078,assets,7.0,S09,backend,8,High,B61019,feature/issue-61078-assets,POST /admin/assets,"Asset, AssetUse",Liên kết tài nguyên
+B61079,assets,7.0,S09,qa,,High,B61078,feature/issue-61079-assets,POST /admin/assets,"Asset, AssetUse",Kiểm thử · Liên kết tài nguyên
+B61080,assets,7.0,S09,backend,3,High,B61019,feature/issue-61080-assets,POST /admin/assets,"Asset, AssetUse",Cấp URL tạm
+B61081,assets,7.0,S09,qa,,High,B61080,feature/issue-61081-assets,POST /admin/assets,"Asset, AssetUse",Kiểm thử · Cấp URL tạm
+B61082,authoring,7.0,S10,architect,,Medium,B61064,feature/issue-61082-authoring,POST /admin/imports,"ImportRun, ImportRow",Nhập và kiểm duyệt hàng loạt
+B61083,authoring,7.0,S10,admin,3,Medium,B61064,feature/issue-61083-authoring,POST /admin/imports,"ImportRun, ImportRow",Xem trước CSV
+B61084,authoring,7.0,S10,qa,,Medium,B61083,feature/issue-61084-authoring,POST /admin/imports,"ImportRun, ImportRow",Kiểm thử · Xem trước CSV
+B61085,authoring,7.0,S10,admin,5,Medium,B61064,feature/issue-61085-authoring,POST /admin/imports,"ImportRun, ImportRow",Kiểm tra XLSX
+B61086,authoring,7.0,S10,qa,,Medium,B61085,feature/issue-61086-authoring,POST /admin/imports,"ImportRun, ImportRow",Kiểm thử · Kiểm tra XLSX
+B61087,authoring,7.0,S10,admin,3,Medium,B61064,feature/issue-61087-authoring,POST /admin/imports,"ImportRun, ImportRow",Duyệt theo lô
+B61088,authoring,7.0,S10,qa,,Medium,B61087,feature/issue-61088-authoring,POST /admin/imports,"ImportRun, ImportRow",Kiểm thử · Duyệt theo lô
+B61089,authoring,7.0,S10,admin,5,Medium,B61064,feature/issue-61089-authoring,POST /admin/imports,"ImportRun, ImportRow",Xuất báo cáo lỗi
+B61090,authoring,7.0,S10,qa,,Medium,B61089,feature/issue-61090-authoring,POST /admin/imports,"ImportRun, ImportRow",Kiểm thử · Xuất báo cáo lỗi
+B61091,trainer,7.1,S11,architect,,High,B61064,feature/issue-61091-trainer,POST /practice/sentences,"Sentence, Token, Attempt",Sentence Trainer
+B61092,trainer,7.1,S11,frontend,3,High,B61064,feature/issue-61092-trainer,POST /practice/sentences,"Sentence, Token, Attempt",Nhập từng từ
+B61093,trainer,7.1,S11,qa,,High,B61092,feature/issue-61093-trainer,POST /practice/sentences,"Sentence, Token, Attempt",Kiểm thử · Nhập từng từ
+B61094,trainer,7.1,S11,frontend,5,High,B61064,feature/issue-61094-trainer,POST /practice/sentences,"Sentence, Token, Attempt",Điều chỉnh độ khó
+B61095,trainer,7.1,S11,qa,,High,B61094,feature/issue-61095-trainer,POST /practice/sentences,"Sentence, Token, Attempt",Kiểm thử · Điều chỉnh độ khó
+B61096,trainer,7.1,S11,frontend,3,High,B61064,feature/issue-61096-trainer,POST /practice/sentences,"Sentence, Token, Attempt",Phân tích màu và IPA
+B61097,trainer,7.1,S11,qa,,High,B61096,feature/issue-61097-trainer,POST /practice/sentences,"Sentence, Token, Attempt",Kiểm thử · Phân tích màu và IPA
+B61098,trainer,7.1,S11,frontend,5,High,B61064,feature/issue-61098-trainer,POST /practice/sentences,"Sentence, Token, Attempt",Luyện dịch nhiều đáp án
+B61099,trainer,7.1,S11,qa,,High,B61098,feature/issue-61099-trainer,POST /practice/sentences,"Sentence, Token, Attempt",Kiểm thử · Luyện dịch nhiều đáp án
+B61100,focus,7.1,S12,architect,,Medium,B61091,feature/issue-61100-focus,PUT /preferences/focus,StudyPreference,Không gian học tập trung
+B61101,focus,7.1,S12,frontend,3,Medium,B61091,feature/issue-61101-focus,PUT /preferences/focus,StudyPreference,Bật toàn màn hình
+B61102,focus,7.1,S12,qa,,Medium,B61101,feature/issue-61102-focus,PUT /preferences/focus,StudyPreference,Kiểm thử · Bật toàn màn hình
+B61103,focus,7.1,S12,frontend,5,Medium,B61091,feature/issue-61103-focus,PUT /preferences/focus,StudyPreference,Phím tắt
+B61104,focus,7.1,S12,qa,,Medium,B61103,feature/issue-61104-focus,PUT /preferences/focus,StudyPreference,Kiểm thử · Phím tắt
+B61105,focus,7.1,S12,frontend,3,Medium,B61091,feature/issue-61105-focus,PUT /preferences/focus,StudyPreference,Đồng hồ phiên
+B61106,focus,7.1,S12,qa,,Medium,B61105,feature/issue-61106-focus,PUT /preferences/focus,StudyPreference,Kiểm thử · Đồng hồ phiên
+B61107,focus,7.1,S12,frontend,5,Medium,B61091,feature/issue-61107-focus,PUT /preferences/focus,StudyPreference,Danh sách câu
+B61108,focus,7.1,S12,qa,,Medium,B61107,feature/issue-61108-focus,PUT /preferences/focus,StudyPreference,Kiểm thử · Danh sách câu
+B61109,grading,7.1,S13,architect,,High,B61091,feature/issue-61109-grading,POST /grading/attempts,"AnswerVariant, TokenError",Chấm lỗi theo từ
+B61110,grading,7.1,S13,backend,5,High,B61091,feature/issue-61110-grading,POST /grading/attempts,"AnswerVariant, TokenError",Căn chỉnh từ
+B61111,grading,7.1,S13,qa,,High,B61110,feature/issue-61111-grading,POST /grading/attempts,"AnswerVariant, TokenError",Kiểm thử · Căn chỉnh từ
+B61112,grading,7.1,S13,backend,5,High,B61091,feature/issue-61112-grading,POST /grading/attempts,"AnswerVariant, TokenError",Chuẩn hóa đầu vào
+B61113,grading,7.1,S13,qa,,High,B61112,feature/issue-61113-grading,POST /grading/attempts,"AnswerVariant, TokenError",Kiểm thử · Chuẩn hóa đầu vào
+B61114,grading,7.1,S13,backend,8,High,B61091,feature/issue-61114-grading,POST /grading/attempts,"AnswerVariant, TokenError",Tính điểm lần đầu
+B61115,grading,7.1,S13,qa,,High,B61114,feature/issue-61115-grading,POST /grading/attempts,"AnswerVariant, TokenError",Kiểm thử · Tính điểm lần đầu
+B61116,grading,7.1,S13,backend,3,High,B61091,feature/issue-61116-grading,POST /grading/attempts,"AnswerVariant, TokenError",Tổng kết phiên
+B61117,grading,7.1,S13,qa,,High,B61116,feature/issue-61117-grading,POST /grading/attempts,"AnswerVariant, TokenError",Kiểm thử · Tổng kết phiên
+B61118,audio,7.2,S14,architect,,High,B61073,feature/issue-61118-audio,GET /lessons/{id}/tracks,"Track, Cue",Trình phát bài nghe
+B61119,audio,7.2,S14,frontend,3,High,B61073,feature/issue-61119-audio,GET /lessons/{id}/tracks,"Track, Cue",Nghe toàn bài
+B61120,audio,7.2,S14,qa,,High,B61119,feature/issue-61120-audio,GET /lessons/{id}/tracks,"Track, Cue",Kiểm thử · Nghe toàn bài
+B61121,audio,7.2,S14,frontend,5,High,B61073,feature/issue-61121-audio,GET /lessons/{id}/tracks,"Track, Cue",Lặp đoạn A–B
+B61122,audio,7.2,S14,qa,,High,B61121,feature/issue-61122-audio,GET /lessons/{id}/tracks,"Track, Cue",Kiểm thử · Lặp đoạn A–B
+B61123,audio,7.2,S14,frontend,3,High,B61073,feature/issue-61123-audio,GET /lessons/{id}/tracks,"Track, Cue",Đồng bộ phụ đề
+B61124,audio,7.2,S14,qa,,High,B61123,feature/issue-61124-audio,GET /lessons/{id}/tracks,"Track, Cue",Kiểm thử · Đồng bộ phụ đề
+B61125,audio,7.2,S14,frontend,5,High,B61073,feature/issue-61125-audio,GET /lessons/{id}/tracks,"Track, Cue",Nhớ vị trí
+B61126,audio,7.2,S14,qa,,High,B61125,feature/issue-61126-audio,GET /lessons/{id}/tracks,"Track, Cue",Kiểm thử · Nhớ vị trí
+B61127,dictation,7.2,S15,architect,,High,"B61118, B61109",feature/issue-61127-dictation,POST /dictations,DictationSession,Nghe chép nâng cao
+B61128,dictation,7.2,S15,frontend,3,High,"B61118, B61109",feature/issue-61128-dictation,POST /dictations,DictationSession,Nghe từng câu
+B61129,dictation,7.2,S15,qa,,High,B61128,feature/issue-61129-dictation,POST /dictations,DictationSession,Kiểm thử · Nghe từng câu
+B61130,dictation,7.2,S15,frontend,5,High,"B61118, B61109",feature/issue-61130-dictation,POST /dictations,DictationSession,Chế độ thi nghe
+B61131,dictation,7.2,S15,qa,,High,B61130,feature/issue-61131-dictation,POST /dictations,DictationSession,Kiểm thử · Chế độ thi nghe
+B61132,dictation,7.2,S15,frontend,3,High,"B61118, B61109",feature/issue-61132-dictation,POST /dictations,DictationSession,Phản hồi tức thì
+B61133,dictation,7.2,S15,qa,,High,B61132,feature/issue-61133-dictation,POST /dictations,DictationSession,Kiểm thử · Phản hồi tức thì
+B61134,dictation,7.2,S15,frontend,5,High,"B61118, B61109",feature/issue-61134-dictation,POST /dictations,DictationSession,Chỉ luyện câu sai
+B61135,dictation,7.2,S15,qa,,High,B61134,feature/issue-61135-dictation,POST /dictations,DictationSession,Kiểm thử · Chỉ luyện câu sai
+B61136,podcast,7.2,S16,architect,,High,"B61028, B61073",feature/issue-61136-podcast,PUT /admin/series/{id},"Series, Episode, Clip",Chuỗi podcast và video dọc
+B61137,podcast,7.2,S16,admin,3,High,"B61028, B61073",feature/issue-61137-podcast,PUT /admin/series/{id},"Series, Episode, Clip",Tạo mùa và tập
+B61138,podcast,7.2,S16,qa,,High,B61137,feature/issue-61138-podcast,PUT /admin/series/{id},"Series, Episode, Clip",Kiểm thử · Tạo mùa và tập
+B61139,podcast,7.2,S16,admin,5,High,"B61028, B61073",feature/issue-61139-podcast,PUT /admin/series/{id},"Series, Episode, Clip",Chọn đoạn ngắn
+B61140,podcast,7.2,S16,qa,,High,B61139,feature/issue-61140-podcast,PUT /admin/series/{id},"Series, Episode, Clip",Kiểm thử · Chọn đoạn ngắn
+B61141,podcast,7.2,S16,admin,3,High,"B61028, B61073",feature/issue-61141-podcast,PUT /admin/series/{id},"Series, Episode, Clip",Chỉnh phụ đề
+B61142,podcast,7.2,S16,qa,,High,B61141,feature/issue-61142-podcast,PUT /admin/series/{id},"Series, Episode, Clip",Kiểm thử · Chỉnh phụ đề
+B61143,podcast,7.2,S16,admin,5,High,"B61028, B61073",feature/issue-61143-podcast,PUT /admin/series/{id},"Series, Episode, Clip",Gắn lời mời luyện tập
+B61144,podcast,7.2,S16,qa,,High,B61143,feature/issue-61144-podcast,PUT /admin/series/{id},"Series, Episode, Clip",Kiểm thử · Gắn lời mời luyện tập
+B61145,vocab,7.3,S17,architect,,High,B61091,feature/issue-61145-vocab,POST /notebook/words,"Lexeme, Sense, SavedContext",Từ điển cá nhân
+B61146,vocab,7.3,S17,frontend,3,High,B61091,feature/issue-61146-vocab,POST /notebook/words,"Lexeme, Sense, SavedContext",Tra từ trong câu
+B61147,vocab,7.3,S17,qa,,High,B61146,feature/issue-61147-vocab,POST /notebook/words,"Lexeme, Sense, SavedContext",Kiểm thử · Tra từ trong câu
+B61148,vocab,7.3,S17,frontend,5,High,B61091,feature/issue-61148-vocab,POST /notebook/words,"Lexeme, Sense, SavedContext",Lưu bộ từ
+B61149,vocab,7.3,S17,qa,,High,B61148,feature/issue-61149-vocab,POST /notebook/words,"Lexeme, Sense, SavedContext",Kiểm thử · Lưu bộ từ
+B61150,vocab,7.3,S17,frontend,3,High,B61091,feature/issue-61150-vocab,POST /notebook/words,"Lexeme, Sense, SavedContext",Nghe US và UK
+B61151,vocab,7.3,S17,qa,,High,B61150,feature/issue-61151-vocab,POST /notebook/words,"Lexeme, Sense, SavedContext",Kiểm thử · Nghe US và UK
+B61152,vocab,7.3,S17,frontend,5,High,B61091,feature/issue-61152-vocab,POST /notebook/words,"Lexeme, Sense, SavedContext",Thêm vào thẻ ôn
+B61153,vocab,7.3,S17,qa,,High,B61152,feature/issue-61153-vocab,POST /notebook/words,"Lexeme, Sense, SavedContext",Kiểm thử · Thêm vào thẻ ôn
+B61154,cards,7.3,S18,architect,,High,B61145,feature/issue-61154-cards,POST /cards/review,"Card, ReviewLog",Ôn thẻ theo ngữ cảnh
+B61155,cards,7.3,S18,backend,5,High,B61145,feature/issue-61155-cards,POST /cards/review,"Card, ReviewLog",Chọn dạng gợi nhớ
+B61156,cards,7.3,S18,qa,,High,B61155,feature/issue-61156-cards,POST /cards/review,"Card, ReviewLog",Kiểm thử · Chọn dạng gợi nhớ
+B61157,cards,7.3,S18,backend,5,High,B61145,feature/issue-61157-cards,POST /cards/review,"Card, ReviewLog",Sắp lịch FSRS
+B61158,cards,7.3,S18,qa,,High,B61157,feature/issue-61158-cards,POST /cards/review,"Card, ReviewLog",Kiểm thử · Sắp lịch FSRS
+B61159,cards,7.3,S18,backend,8,High,B61145,feature/issue-61159-cards,POST /cards/review,"Card, ReviewLog",Quản lý thẻ khó
+B61160,cards,7.3,S18,qa,,High,B61159,feature/issue-61160-cards,POST /cards/review,"Card, ReviewLog",Kiểm thử · Quản lý thẻ khó
+B61161,cards,7.3,S18,backend,3,High,B61145,feature/issue-61161-cards,POST /cards/review,"Card, ReviewLog",Thống kê ghi nhớ
+B61162,cards,7.3,S18,qa,,High,B61161,feature/issue-61162-cards,POST /cards/review,"Card, ReviewLog",Kiểm thử · Thống kê ghi nhớ
+B61163,writing,7.4,S19,architect,,High,B61109,feature/issue-61163-writing,POST /writing/attempts,"WritingPrompt, DraftAnswer",Luyện viết
+B61164,writing,7.4,S19,frontend,3,High,B61109,feature/issue-61164-writing,POST /writing/attempts,"WritingPrompt, DraftAnswer",Sắp xếp câu
+B61165,writing,7.4,S19,qa,,High,B61164,feature/issue-61165-writing,POST /writing/attempts,"WritingPrompt, DraftAnswer",Kiểm thử · Sắp xếp câu
+B61166,writing,7.4,S19,frontend,5,High,B61109,feature/issue-61166-writing,POST /writing/attempts,"WritingPrompt, DraftAnswer",Điền khuyết
+B61167,writing,7.4,S19,qa,,High,B61166,feature/issue-61167-writing,POST /writing/attempts,"WritingPrompt, DraftAnswer",Kiểm thử · Điền khuyết
+B61168,writing,7.4,S19,frontend,3,High,B61109,feature/issue-61168-writing,POST /writing/attempts,"WritingPrompt, DraftAnswer",Viết lại câu
+B61169,writing,7.4,S19,qa,,High,B61168,feature/issue-61169-writing,POST /writing/attempts,"WritingPrompt, DraftAnswer",Kiểm thử · Viết lại câu
+B61170,writing,7.4,S19,frontend,5,High,B61109,feature/issue-61170-writing,POST /writing/attempts,"WritingPrompt, DraftAnswer",Viết tự do
+B61171,writing,7.4,S19,qa,,High,B61170,feature/issue-61171-writing,POST /writing/attempts,"WritingPrompt, DraftAnswer",Kiểm thử · Viết tự do
+B61172,grammar,7.4,S20,architect,,Medium,B61163,feature/issue-61172-grammar,GET /grammar/{id},"GrammarRule, Span",Ngữ pháp trong ngữ cảnh
+B61173,grammar,7.4,S20,frontend,3,Medium,B61163,feature/issue-61173-grammar,GET /grammar/{id},"GrammarRule, Span",Tách thành phần câu
+B61174,grammar,7.4,S20,qa,,Medium,B61173,feature/issue-61174-grammar,GET /grammar/{id},"GrammarRule, Span",Kiểm thử · Tách thành phần câu
+B61175,grammar,7.4,S20,frontend,5,Medium,B61163,feature/issue-61175-grammar,GET /grammar/{id},"GrammarRule, Span",Giải thích thì
+B61176,grammar,7.4,S20,qa,,Medium,B61175,feature/issue-61176-grammar,GET /grammar/{id},"GrammarRule, Span",Kiểm thử · Giải thích thì
+B61177,grammar,7.4,S20,frontend,3,Medium,B61163,feature/issue-61177-grammar,GET /grammar/{id},"GrammarRule, Span",Sửa lỗi có hướng dẫn
+B61178,grammar,7.4,S20,qa,,Medium,B61177,feature/issue-61178-grammar,GET /grammar/{id},"GrammarRule, Span",Kiểm thử · Sửa lỗi có hướng dẫn
+B61179,grammar,7.4,S20,frontend,5,Medium,B61163,feature/issue-61179-grammar,GET /grammar/{id},"GrammarRule, Span",Bài tập liên quan
+B61180,grammar,7.4,S20,qa,,Medium,B61179,feature/issue-61180-grammar,GET /grammar/{id},"GrammarRule, Span",Kiểm thử · Bài tập liên quan
+B61181,voice,7.5,S21,architect,,High,B61118,feature/issue-61181-voice,POST /recordings,"Recording, Consent",Shadowing và ghi âm
+B61182,voice,7.5,S21,frontend,3,High,B61118,feature/issue-61182-voice,POST /recordings,"Recording, Consent",Hỏi quyền micro
+B61183,voice,7.5,S21,qa,,High,B61182,feature/issue-61183-voice,POST /recordings,"Recording, Consent",Kiểm thử · Hỏi quyền micro
+B61184,voice,7.5,S21,frontend,5,High,B61118,feature/issue-61184-voice,POST /recordings,"Recording, Consent",Luyện nhại theo vai
+B61185,voice,7.5,S21,qa,,High,B61184,feature/issue-61185-voice,POST /recordings,"Recording, Consent",Kiểm thử · Luyện nhại theo vai
+B61186,voice,7.5,S21,frontend,3,High,B61118,feature/issue-61186-voice,POST /recordings,"Recording, Consent",So sánh bản thu
+B61187,voice,7.5,S21,qa,,High,B61186,feature/issue-61187-voice,POST /recordings,"Recording, Consent",Kiểm thử · So sánh bản thu
+B61188,voice,7.5,S21,frontend,5,High,B61118,feature/issue-61188-voice,POST /recordings,"Recording, Consent",Xóa bản ghi
+B61189,voice,7.5,S21,qa,,High,B61188,feature/issue-61189-voice,POST /recordings,"Recording, Consent",Kiểm thử · Xóa bản ghi
+B61190,reading,7.5,S22,architect,,High,B61109,feature/issue-61190-reading,POST /exams/{id}/submit,"Passage, Question, ExamRun",Đọc hiểu và ngân hàng đề
+B61191,reading,7.5,S22,backend,5,High,B61109,feature/issue-61191-reading,POST /exams/{id}/submit,"Passage, Question, ExamRun",Tạo đoạn đọc
+B61192,reading,7.5,S22,qa,,High,B61191,feature/issue-61192-reading,POST /exams/{id}/submit,"Passage, Question, ExamRun",Kiểm thử · Tạo đoạn đọc
+B61193,reading,7.5,S22,backend,5,High,B61109,feature/issue-61193-reading,POST /exams/{id}/submit,"Passage, Question, ExamRun",Ngân hàng câu hỏi
+B61194,reading,7.5,S22,qa,,High,B61193,feature/issue-61194-reading,POST /exams/{id}/submit,"Passage, Question, ExamRun",Kiểm thử · Ngân hàng câu hỏi
+B61195,reading,7.5,S22,backend,8,High,B61109,feature/issue-61195-reading,POST /exams/{id}/submit,"Passage, Question, ExamRun",Chấm bài thi
+B61196,reading,7.5,S22,qa,,High,B61195,feature/issue-61196-reading,POST /exams/{id}/submit,"Passage, Question, ExamRun",Kiểm thử · Chấm bài thi
+B61197,reading,7.5,S22,backend,3,High,B61109,feature/issue-61197-reading,POST /exams/{id}/submit,"Passage, Question, ExamRun",Giải thích kết quả
+B61198,reading,7.5,S22,qa,,High,B61197,feature/issue-61198-reading,POST /exams/{id}/submit,"Passage, Question, ExamRun",Kiểm thử · Giải thích kết quả
+B61199,errors,7.6,S23,architect,,High,B61109,feature/issue-61199-errors,GET /mistakes,"Mistake, MistakeSource",Sổ lỗi cá nhân
+B61200,errors,7.6,S23,backend,5,High,B61109,feature/issue-61200-errors,GET /mistakes,"Mistake, MistakeSource",Thu lỗi từ nhiều kỹ năng
+B61201,errors,7.6,S23,qa,,High,B61200,feature/issue-61201-errors,GET /mistakes,"Mistake, MistakeSource",Kiểm thử · Thu lỗi từ nhiều kỹ năng
+B61202,errors,7.6,S23,backend,5,High,B61109,feature/issue-61202-errors,GET /mistakes,"Mistake, MistakeSource",Nhóm lỗi
+B61203,errors,7.6,S23,qa,,High,B61202,feature/issue-61203-errors,GET /mistakes,"Mistake, MistakeSource",Kiểm thử · Nhóm lỗi
+B61204,errors,7.6,S23,backend,8,High,B61109,feature/issue-61204-errors,GET /mistakes,"Mistake, MistakeSource",Làm lại có chọn lọc
+B61205,errors,7.6,S23,qa,,High,B61204,feature/issue-61205-errors,GET /mistakes,"Mistake, MistakeSource",Kiểm thử · Làm lại có chọn lọc
+B61206,errors,7.6,S23,backend,3,High,B61109,feature/issue-61206-errors,GET /mistakes,"Mistake, MistakeSource",Xác nhận đã sửa
+B61207,errors,7.6,S23,qa,,High,B61206,feature/issue-61207-errors,GET /mistakes,"Mistake, MistakeSource",Kiểm thử · Xác nhận đã sửa
+B61208,daily,7.6,S24,architect,,High,"B61199, B61154",feature/issue-61208-daily,GET /review/today,"DailyPlan, DailyItem",Ôn tập hôm nay
+B61209,daily,7.6,S24,backend,5,High,"B61199, B61154",feature/issue-61209-daily,GET /review/today,"DailyPlan, DailyItem",Tạo lịch theo thời lượng
+B61210,daily,7.6,S24,qa,,High,B61209,feature/issue-61210-daily,GET /review/today,"DailyPlan, DailyItem",Kiểm thử · Tạo lịch theo thời lượng
+B61211,daily,7.6,S24,backend,5,High,"B61199, B61154",feature/issue-61211-daily,GET /review/today,"DailyPlan, DailyItem",Chọn ưu tiên
+B61212,daily,7.6,S24,qa,,High,B61211,feature/issue-61212-daily,GET /review/today,"DailyPlan, DailyItem",Kiểm thử · Chọn ưu tiên
+B61213,daily,7.6,S24,backend,8,High,"B61199, B61154",feature/issue-61213-daily,GET /review/today,"DailyPlan, DailyItem",Điều chỉnh giữa ngày
+B61214,daily,7.6,S24,qa,,High,B61213,feature/issue-61214-daily,GET /review/today,"DailyPlan, DailyItem",Kiểm thử · Điều chỉnh giữa ngày
+B61215,daily,7.6,S24,backend,3,High,"B61199, B61154",feature/issue-61215-daily,GET /review/today,"DailyPlan, DailyItem",Báo cáo cuối phiên
+B61216,daily,7.6,S24,qa,,High,B61215,feature/issue-61216-daily,GET /review/today,"DailyPlan, DailyItem",Kiểm thử · Báo cáo cuối phiên
+B61217,rank,7.7,S25,architect,,Medium,B61208,feature/issue-61217-rank,GET /leaderboards,"ActiveSession, Ranking",Bảng xếp hạng tự nguyện
+B61218,rank,7.7,S25,backend,5,Medium,B61208,feature/issue-61218-rank,GET /leaderboards,"ActiveSession, Ranking",Xác minh thời gian hoạt động
+B61219,rank,7.7,S25,qa,,Medium,B61218,feature/issue-61219-rank,GET /leaderboards,"ActiveSession, Ranking",Kiểm thử · Xác minh thời gian hoạt động
+B61220,rank,7.7,S25,backend,5,Medium,B61208,feature/issue-61220-rank,GET /leaderboards,"ActiveSession, Ranking",Bảng thời gian và chuỗi
+B61221,rank,7.7,S25,qa,,Medium,B61220,feature/issue-61221-rank,GET /leaderboards,"ActiveSession, Ranking",Kiểm thử · Bảng thời gian và chuỗi
+B61222,rank,7.7,S25,backend,8,Medium,B61208,feature/issue-61222-rank,GET /leaderboards,"ActiveSession, Ranking",Ẩn danh
+B61223,rank,7.7,S25,qa,,Medium,B61222,feature/issue-61223-rank,GET /leaderboards,"ActiveSession, Ranking",Kiểm thử · Ẩn danh
+B61224,rank,7.7,S25,backend,3,Medium,B61208,feature/issue-61224-rank,GET /leaderboards,"ActiveSession, Ranking",Thống kê cá nhân
+B61225,rank,7.7,S25,qa,,Medium,B61224,feature/issue-61225-rank,GET /leaderboards,"ActiveSession, Ranking",Kiểm thử · Thống kê cá nhân
+B61226,rewards,7.7,S26,architect,,Medium,B61217,feature/issue-61226-rewards,GET /rewards,"XpEntry, Badge",Động lực học
+B61227,rewards,7.7,S26,backend,5,Medium,B61217,feature/issue-61227-rewards,GET /rewards,"XpEntry, Badge",Thưởng XP
+B61228,rewards,7.7,S26,qa,,Medium,B61227,feature/issue-61228-rewards,GET /rewards,"XpEntry, Badge",Kiểm thử · Thưởng XP
+B61229,rewards,7.7,S26,backend,5,Medium,B61217,feature/issue-61229-rewards,GET /rewards,"XpEntry, Badge",Chuỗi ngày học
+B61230,rewards,7.7,S26,qa,,Medium,B61229,feature/issue-61230-rewards,GET /rewards,"XpEntry, Badge",Kiểm thử · Chuỗi ngày học
+B61231,rewards,7.7,S26,backend,8,Medium,B61217,feature/issue-61231-rewards,GET /rewards,"XpEntry, Badge",Huy hiệu kỹ năng
+B61232,rewards,7.7,S26,qa,,Medium,B61231,feature/issue-61232-rewards,GET /rewards,"XpEntry, Badge",Kiểm thử · Huy hiệu kỹ năng
+B61233,rewards,7.7,S26,backend,3,Medium,B61217,feature/issue-61233-rewards,GET /rewards,"XpEntry, Badge",Nhiệm vụ tuần
+B61234,rewards,7.7,S26,qa,,Medium,B61233,feature/issue-61234-rewards,GET /rewards,"XpEntry, Badge",Kiểm thử · Nhiệm vụ tuần
+B61235,knowledge,7.8,S27,architect,,Medium,B61019,feature/issue-61235-knowledge,POST /admin/articles,"Article, ArticleVersion",Trung tâm kiến thức
+B61236,knowledge,7.8,S27,admin,3,Medium,B61019,feature/issue-61236-knowledge,POST /admin/articles,"Article, ArticleVersion",Soạn bài và danh mục
+B61237,knowledge,7.8,S27,qa,,Medium,B61236,feature/issue-61237-knowledge,POST /admin/articles,"Article, ArticleVersion",Kiểm thử · Soạn bài và danh mục
+B61238,knowledge,7.8,S27,admin,5,Medium,B61019,feature/issue-61238-knowledge,POST /admin/articles,"Article, ArticleVersion",Gắn bài thực hành
+B61239,knowledge,7.8,S27,qa,,Medium,B61238,feature/issue-61239-knowledge,POST /admin/articles,"Article, ArticleVersion",Kiểm thử · Gắn bài thực hành
+B61240,knowledge,7.8,S27,admin,3,Medium,B61019,feature/issue-61240-knowledge,POST /admin/articles,"Article, ArticleVersion",Đa ngôn ngữ bài viết
+B61241,knowledge,7.8,S27,qa,,Medium,B61240,feature/issue-61241-knowledge,POST /admin/articles,"Article, ArticleVersion",Kiểm thử · Đa ngôn ngữ bài viết
+B61242,knowledge,7.8,S27,admin,5,Medium,B61019,feature/issue-61242-knowledge,POST /admin/articles,"Article, ArticleVersion",Đánh dấu đọc sau
+B61243,knowledge,7.8,S27,qa,,Medium,B61242,feature/issue-61243-knowledge,POST /admin/articles,"Article, ArticleVersion",Kiểm thử · Đánh dấu đọc sau
+B61244,seo,7.8,S28,architect,,Medium,B61235,feature/issue-61244-seo,GET /sitemap.xml,"ArticleVersion, Redirect",Khám phá nội dung
+B61245,seo,7.8,S28,frontend,3,Medium,B61235,feature/issue-61245-seo,GET /sitemap.xml,"ArticleVersion, Redirect",Lập chỉ mục
+B61246,seo,7.8,S28,qa,,Medium,B61245,feature/issue-61246-seo,GET /sitemap.xml,"ArticleVersion, Redirect",Kiểm thử · Lập chỉ mục
+B61247,seo,7.8,S28,frontend,5,Medium,B61235,feature/issue-61247-seo,GET /sitemap.xml,"ArticleVersion, Redirect",Trang chia sẻ
+B61248,seo,7.8,S28,qa,,Medium,B61247,feature/issue-61248-seo,GET /sitemap.xml,"ArticleVersion, Redirect",Kiểm thử · Trang chia sẻ
+B61249,seo,7.8,S28,frontend,3,Medium,B61235,feature/issue-61249-seo,GET /sitemap.xml,"ArticleVersion, Redirect",Tìm kiếm toàn trang
+B61250,seo,7.8,S28,qa,,Medium,B61249,feature/issue-61250-seo,GET /sitemap.xml,"ArticleVersion, Redirect",Kiểm thử · Tìm kiếm toàn trang
+B61251,seo,7.8,S28,frontend,5,Medium,B61235,feature/issue-61251-seo,GET /sitemap.xml,"ArticleVersion, Redirect",Chuyển hướng slug
+B61252,seo,7.8,S28,qa,,Medium,B61251,feature/issue-61252-seo,GET /sitemap.xml,"ArticleVersion, Redirect",Kiểm thử · Chuyển hướng slug
+B61253,insights,7.9,S29,architect,,Medium,B61208,feature/issue-61253-insights,GET /insights,"DailyMetric, SkillMetric",Phân tích học tập
+B61254,insights,7.9,S29,frontend,3,Medium,B61208,feature/issue-61254-insights,GET /insights,"DailyMetric, SkillMetric",Lịch nhiệt hoạt động
+B61255,insights,7.9,S29,qa,,Medium,B61254,feature/issue-61255-insights,GET /insights,"DailyMetric, SkillMetric",Kiểm thử · Lịch nhiệt hoạt động
+B61256,insights,7.9,S29,frontend,5,Medium,B61208,feature/issue-61256-insights,GET /insights,"DailyMetric, SkillMetric",Biểu đồ năng lực
+B61257,insights,7.9,S29,qa,,Medium,B61256,feature/issue-61257-insights,GET /insights,"DailyMetric, SkillMetric",Kiểm thử · Biểu đồ năng lực
+B61258,insights,7.9,S29,frontend,3,Medium,B61208,feature/issue-61258-insights,GET /insights,"DailyMetric, SkillMetric",So sánh theo tuần
+B61259,insights,7.9,S29,qa,,Medium,B61258,feature/issue-61259-insights,GET /insights,"DailyMetric, SkillMetric",Kiểm thử · So sánh theo tuần
+B61260,insights,7.9,S29,frontend,5,Medium,B61208,feature/issue-61260-insights,GET /insights,"DailyMetric, SkillMetric",Báo cáo tập podcast
+B61261,insights,7.9,S29,qa,,Medium,B61260,feature/issue-61261-insights,GET /insights,"DailyMetric, SkillMetric",Kiểm thử · Báo cáo tập podcast
+B61262,alerts,7.9,S30,architect,,Medium,B61208,feature/issue-61262-alerts,PUT /notifications,"Preference, Delivery",Nhắc học và thông báo
+B61263,alerts,7.9,S30,worker,5,Medium,B61208,feature/issue-61263-alerts,PUT /notifications,"Preference, Delivery",Lịch nhắc
+B61264,alerts,7.9,S30,qa,,Medium,B61263,feature/issue-61264-alerts,PUT /notifications,"Preference, Delivery",Kiểm thử · Lịch nhắc
+B61265,alerts,7.9,S30,worker,5,Medium,B61208,feature/issue-61265-alerts,PUT /notifications,"Preference, Delivery",Hộp thông báo
+B61266,alerts,7.9,S30,qa,,Medium,B61265,feature/issue-61266-alerts,PUT /notifications,"Preference, Delivery",Kiểm thử · Hộp thông báo
+B61267,alerts,7.9,S30,worker,8,Medium,B61208,feature/issue-61267-alerts,PUT /notifications,"Preference, Delivery",Gửi lại an toàn
+B61268,alerts,7.9,S30,qa,,Medium,B61267,feature/issue-61268-alerts,PUT /notifications,"Preference, Delivery",Kiểm thử · Gửi lại an toàn
+B61269,alerts,7.9,S30,worker,3,Medium,B61208,feature/issue-61269-alerts,PUT /notifications,"Preference, Delivery",Hủy đăng ký
+B61270,alerts,7.9,S30,qa,,Medium,B61269,feature/issue-61270-alerts,PUT /notifications,"Preference, Delivery",Kiểm thử · Hủy đăng ký
+B61271,render,7.9,S31,architect,,Medium,B61136,feature/issue-61271-render,POST /studio/renders,"RenderJob, RenderOutput",Sản xuất video đa định dạng
+B61272,render,7.9,S31,worker,5,Medium,B61136,feature/issue-61272-render,POST /studio/renders,"RenderJob, RenderOutput",Bản ngang 16 trên 9
+B61273,render,7.9,S31,qa,,Medium,B61272,feature/issue-61273-render,POST /studio/renders,"RenderJob, RenderOutput",Kiểm thử · Bản ngang 16 trên 9
+B61274,render,7.9,S31,worker,5,Medium,B61136,feature/issue-61274-render,POST /studio/renders,"RenderJob, RenderOutput",Bản dọc 9 trên 16
+B61275,render,7.9,S31,qa,,Medium,B61274,feature/issue-61275-render,POST /studio/renders,"RenderJob, RenderOutput",Kiểm thử · Bản dọc 9 trên 16
+B61276,render,7.9,S31,worker,8,Medium,B61136,feature/issue-61276-render,POST /studio/renders,"RenderJob, RenderOutput",Quản lý hàng đợi
+B61277,render,7.9,S31,qa,,Medium,B61276,feature/issue-61277-render,POST /studio/renders,"RenderJob, RenderOutput",Kiểm thử · Quản lý hàng đợi
+B61278,render,7.9,S31,worker,3,Medium,B61136,feature/issue-61278-render,POST /studio/renders,"RenderJob, RenderOutput",Kiểm duyệt bản dựng
+B61279,render,7.9,S31,qa,,Medium,B61278,feature/issue-61279-render,POST /studio/renders,"RenderJob, RenderOutput",Kiểm thử · Kiểm duyệt bản dựng
+B61280,channels,7.9,S32,architect,,Medium,B61271,feature/issue-61280-channels,POST /studio/publications,"Publication, ChannelGrant",Lịch phát hành đa kênh
+B61281,channels,7.9,S32,worker,5,Medium,B61271,feature/issue-61281-channels,POST /studio/publications,"Publication, ChannelGrant",Kết nối kênh
+B61282,channels,7.9,S32,qa,,Medium,B61281,feature/issue-61282-channels,POST /studio/publications,"Publication, ChannelGrant",Kiểm thử · Kết nối kênh
+B61283,channels,7.9,S32,worker,5,Medium,B61271,feature/issue-61283-channels,POST /studio/publications,"Publication, ChannelGrant",Lịch xuất bản
+B61284,channels,7.9,S32,qa,,Medium,B61283,feature/issue-61284-channels,POST /studio/publications,"Publication, ChannelGrant",Kiểm thử · Lịch xuất bản
+B61285,channels,7.9,S32,worker,8,Medium,B61271,feature/issue-61285-channels,POST /studio/publications,"Publication, ChannelGrant",Duyệt đăng
+B61286,channels,7.9,S32,qa,,Medium,B61285,feature/issue-61286-channels,POST /studio/publications,"Publication, ChannelGrant",Kiểm thử · Duyệt đăng
+B61287,channels,7.9,S32,worker,3,Medium,B61271,feature/issue-61287-channels,POST /studio/publications,"Publication, ChannelGrant",Đối soát liên kết
+B61288,channels,7.9,S32,qa,,Medium,B61287,feature/issue-61288-channels,POST /studio/publications,"Publication, ChannelGrant",Kiểm thử · Đối soát liên kết
+B61289,tutor,8,S33,architect,,Medium,"B61163, B61181",feature/issue-61289-tutor,POST /tutor/feedback,"Inference, Budget",Gia sư AI
+B61290,tutor,8,S33,backend,5,Medium,"B61163, B61181",feature/issue-61290-tutor,POST /tutor/feedback,"Inference, Budget",Phản hồi bài viết
+B61291,tutor,8,S33,qa,,Medium,B61290,feature/issue-61291-tutor,POST /tutor/feedback,"Inference, Budget",Kiểm thử · Phản hồi bài viết
+B61292,tutor,8,S33,backend,5,Medium,"B61163, B61181",feature/issue-61292-tutor,POST /tutor/feedback,"Inference, Budget",Luyện phát âm
+B61293,tutor,8,S33,qa,,Medium,B61292,feature/issue-61293-tutor,POST /tutor/feedback,"Inference, Budget",Kiểm thử · Luyện phát âm
+B61294,tutor,8,S33,backend,8,Medium,"B61163, B61181",feature/issue-61294-tutor,POST /tutor/feedback,"Inference, Budget",Đóng vai hội thoại
+B61295,tutor,8,S33,qa,,Medium,B61294,feature/issue-61295-tutor,POST /tutor/feedback,"Inference, Budget",Kiểm thử · Đóng vai hội thoại
+B61296,tutor,8,S33,backend,3,Medium,"B61163, B61181",feature/issue-61296-tutor,POST /tutor/feedback,"Inference, Budget",Kiểm soát ngân sách
+B61297,tutor,8,S33,qa,,Medium,B61296,feature/issue-61297-tutor,POST /tutor/feedback,"Inference, Budget",Kiểm thử · Kiểm soát ngân sách
+B61298,creative,8,S34,architect,,Medium,"B61271, B61289",feature/issue-61298-creative,POST /studio/suggestions,"Suggestion, Approval",Trợ lý biên tập AI
+B61299,creative,8,S34,admin,3,Medium,"B61271, B61289",feature/issue-61299-creative,POST /studio/suggestions,"Suggestion, Approval",Lập đề cương
+B61300,creative,8,S34,qa,,Medium,B61299,feature/issue-61300-creative,POST /studio/suggestions,"Suggestion, Approval",Kiểm thử · Lập đề cương
+B61301,creative,8,S34,admin,5,Medium,"B61271, B61289",feature/issue-61301-creative,POST /studio/suggestions,"Suggestion, Approval",Viết nháp hội thoại
+B61302,creative,8,S34,qa,,Medium,B61301,feature/issue-61302-creative,POST /studio/suggestions,"Suggestion, Approval",Kiểm thử · Viết nháp hội thoại
+B61303,creative,8,S34,admin,3,Medium,"B61271, B61289",feature/issue-61303-creative,POST /studio/suggestions,"Suggestion, Approval",Gợi ý từ loại và IPA
+B61304,creative,8,S34,qa,,Medium,B61303,feature/issue-61304-creative,POST /studio/suggestions,"Suggestion, Approval",Kiểm thử · Gợi ý từ loại và IPA
+B61305,creative,8,S34,admin,5,Medium,"B61271, B61289",feature/issue-61305-creative,POST /studio/suggestions,"Suggestion, Approval",Kiểm soát chi phí sản xuất
+B61306,creative,8,S34,qa,,Medium,B61305,feature/issue-61306-creative,POST /studio/suggestions,"Suggestion, Approval",Kiểm thử · Kiểm soát chi phí sản xuất
+B61307,payments,9,S35,architect,,High,B61046,feature/issue-61307-payments,POST /payments,"Purchase, PaymentEvent",Cổng thanh toán thật
+B61308,payments,9,S35,billing,5,High,B61046,feature/issue-61308-payments,POST /payments,"Purchase, PaymentEvent",Khởi tạo giao dịch
+B61309,payments,9,S35,qa,,High,B61308,feature/issue-61309-payments,POST /payments,"Purchase, PaymentEvent",Kiểm thử · Khởi tạo giao dịch
+B61310,payments,9,S35,billing,5,High,B61046,feature/issue-61310-payments,POST /payments,"Purchase, PaymentEvent",Nhận webhook
+B61311,payments,9,S35,qa,,High,B61310,feature/issue-61311-payments,POST /payments,"Purchase, PaymentEvent",Kiểm thử · Nhận webhook
+B61312,payments,9,S35,billing,8,High,B61046,feature/issue-61312-payments,POST /payments,"Purchase, PaymentEvent",Đối soát tiền
+B61313,payments,9,S35,qa,,High,B61312,feature/issue-61313-payments,POST /payments,"Purchase, PaymentEvent",Kiểm thử · Đối soát tiền
+B61314,payments,9,S35,billing,3,High,B61046,feature/issue-61314-payments,POST /payments,"Purchase, PaymentEvent",Hoàn tiền
+B61315,payments,9,S35,qa,,High,B61314,feature/issue-61315-payments,POST /payments,"Purchase, PaymentEvent",Kiểm thử · Hoàn tiền
+B61316,plans,9,S36,architect,,High,B61307,feature/issue-61316-plans,POST /subscriptions,"Subscription, Entitlement",Vòng đời gói học
+B61317,plans,9,S36,billing,5,High,B61307,feature/issue-61317-plans,POST /subscriptions,"Subscription, Entitlement",Dùng thử
+B61318,plans,9,S36,qa,,High,B61317,feature/issue-61318-plans,POST /subscriptions,"Subscription, Entitlement",Kiểm thử · Dùng thử
+B61319,plans,9,S36,billing,5,High,B61307,feature/issue-61319-plans,POST /subscriptions,"Subscription, Entitlement",Gia hạn tự nguyện
+B61320,plans,9,S36,qa,,High,B61319,feature/issue-61320-plans,POST /subscriptions,"Subscription, Entitlement",Kiểm thử · Gia hạn tự nguyện
+B61321,plans,9,S36,billing,8,High,B61307,feature/issue-61321-plans,POST /subscriptions,"Subscription, Entitlement",Hủy và đổi gói
+B61322,plans,9,S36,qa,,High,B61321,feature/issue-61322-plans,POST /subscriptions,"Subscription, Entitlement",Kiểm thử · Hủy và đổi gói
+B61323,plans,9,S36,billing,3,High,B61307,feature/issue-61323-plans,POST /subscriptions,"Subscription, Entitlement",Mã giảm giá
+B61324,plans,9,S36,qa,,High,B61323,feature/issue-61324-plans,POST /subscriptions,"Subscription, Entitlement",Kiểm thử · Mã giảm giá
+B61325,community,10,S37,architect,,Medium,B61226,feature/issue-61325-community,POST /groups,"Group, Membership",Học theo nhóm
+B61326,community,10,S37,backend,5,Medium,B61226,feature/issue-61326-community,POST /groups,"Group, Membership",Tạo nhóm riêng
+B61327,community,10,S37,qa,,Medium,B61326,feature/issue-61327-community,POST /groups,"Group, Membership",Kiểm thử · Tạo nhóm riêng
+B61328,community,10,S37,backend,5,Medium,B61226,feature/issue-61328-community,POST /groups,"Group, Membership",Thử thách chung
+B61329,community,10,S37,qa,,Medium,B61328,feature/issue-61329-community,POST /groups,"Group, Membership",Kiểm thử · Thử thách chung
+B61330,community,10,S37,backend,8,Medium,B61226,feature/issue-61330-community,POST /groups,"Group, Membership",Giới thiệu bạn bè
+B61331,community,10,S37,qa,,Medium,B61330,feature/issue-61331-community,POST /groups,"Group, Membership",Kiểm thử · Giới thiệu bạn bè
+B61332,community,10,S37,backend,3,Medium,B61226,feature/issue-61332-community,POST /groups,"Group, Membership",Báo cáo vi phạm
+B61333,community,10,S37,qa,,Medium,B61332,feature/issue-61333-community,POST /groups,"Group, Membership",Kiểm thử · Báo cáo vi phạm
+B61334,operations,11,S38,architect,,High,B61010,feature/issue-61334-operations,GET /ready,BackupManifest,Độ tin cậy hệ thống
+B61335,operations,11,S38,devops,3,High,B61010,feature/issue-61335-operations,GET /ready,BackupManifest,Phục hồi PostgreSQL
+B61336,operations,11,S38,qa,,High,B61335,feature/issue-61336-operations,GET /ready,BackupManifest,Kiểm thử · Phục hồi PostgreSQL
+B61337,operations,11,S38,devops,3,High,B61010,feature/issue-61337-operations,GET /ready,BackupManifest,Kiểm thử tải
+B61338,operations,11,S38,qa,,High,B61337,feature/issue-61338-operations,GET /ready,BackupManifest,Kiểm thử · Kiểm thử tải
+B61339,operations,11,S38,devops,5,High,B61010,feature/issue-61339-operations,GET /ready,BackupManifest,Cảnh báo hàng đợi
+B61340,operations,11,S38,qa,,High,B61339,feature/issue-61340-operations,GET /ready,BackupManifest,Kiểm thử · Cảnh báo hàng đợi
+B61341,operations,11,S38,devops,2,High,B61010,feature/issue-61341-operations,GET /ready,BackupManifest,Rollback Kubernetes
+B61342,operations,11,S38,qa,,High,B61341,feature/issue-61342-operations,GET /ready,BackupManifest,Kiểm thử · Rollback Kubernetes
+B61343,privacy,11,S39,architect,,High,B61046,feature/issue-61343-privacy,DELETE /account,"Consent, AuditLog",Quyền riêng tư và truy cập
+B61344,privacy,11,S39,backend,5,High,B61046,feature/issue-61344-privacy,DELETE /account,"Consent, AuditLog",Xóa dữ liệu cá nhân
+B61345,privacy,11,S39,qa,,High,B61344,feature/issue-61345-privacy,DELETE /account,"Consent, AuditLog",Kiểm thử · Xóa dữ liệu cá nhân
+B61346,privacy,11,S39,backend,5,High,B61046,feature/issue-61346-privacy,DELETE /account,"Consent, AuditLog",Xuất dữ liệu cá nhân
+B61347,privacy,11,S39,qa,,High,B61346,feature/issue-61347-privacy,DELETE /account,"Consent, AuditLog",Kiểm thử · Xuất dữ liệu cá nhân
+B61348,privacy,11,S39,backend,8,High,B61046,feature/issue-61348-privacy,DELETE /account,"Consent, AuditLog",Phân quyền biên tập
+B61349,privacy,11,S39,qa,,High,B61348,feature/issue-61349-privacy,DELETE /account,"Consent, AuditLog",Kiểm thử · Phân quyền biên tập
+B61350,privacy,11,S39,backend,3,High,B61046,feature/issue-61350-privacy,DELETE /account,"Consent, AuditLog",Kiểm tra nhật ký
+B61351,privacy,11,S39,qa,,High,B61350,feature/issue-61351-privacy,DELETE /account,"Consent, AuditLog",Kiểm thử · Kiểm tra nhật ký
+B61352,mobile,12,S40,architect,,Medium,"B61010, B61343",feature/issue-61352-mobile,GET /offline/bundles,"Device, OfflineManifest",Ứng dụng di động và PWA
+B61353,mobile,12,S40,frontend,3,Medium,"B61010, B61343",feature/issue-61353-mobile,GET /offline/bundles,"Device, OfflineManifest",Cài PWA
+B61354,mobile,12,S40,qa,,Medium,B61353,feature/issue-61354-mobile,GET /offline/bundles,"Device, OfflineManifest",Kiểm thử · Cài PWA
+B61355,mobile,12,S40,frontend,5,Medium,"B61010, B61343",feature/issue-61355-mobile,GET /offline/bundles,"Device, OfflineManifest",Tải gói học
+B61356,mobile,12,S40,qa,,Medium,B61355,feature/issue-61356-mobile,GET /offline/bundles,"Device, OfflineManifest",Kiểm thử · Tải gói học
+B61357,mobile,12,S40,frontend,3,Medium,"B61010, B61343",feature/issue-61357-mobile,GET /offline/bundles,"Device, OfflineManifest",Đồng bộ lượt học
+B61358,mobile,12,S40,qa,,Medium,B61357,feature/issue-61358-mobile,GET /offline/bundles,"Device, OfflineManifest",Kiểm thử · Đồng bộ lượt học
+B61359,mobile,12,S40,frontend,5,Medium,"B61010, B61343",feature/issue-61359-mobile,GET /offline/bundles,"Device, OfflineManifest",Kiểm tra khả năng tiếp cận
+B61360,mobile,12,S40,qa,,Medium,B61359,feature/issue-61360-mobile,GET /offline/bundles,"Device, OfflineManifest",Kiểm thử · Kiểm tra khả năng tiếp cận
