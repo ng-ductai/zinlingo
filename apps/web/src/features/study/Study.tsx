@@ -1,4 +1,5 @@
 'use client';
+import { Welcome, Explore } from './Home';
 import { Media } from '../media/Media';
 import { Academy } from '../academy/Academy';
 import React from 'react';
@@ -15,7 +16,12 @@ import type { Word, Profile, Mode } from '../../../../../packages/contracts';
 import { useStudySession } from './useStudySession';
 const tabs = ['today', 'review', 'course', 'dictionary', 'plans', 'media'];
 const modes: Mode[] = ['review', 'dictation', 'speak', 'quiz'];
-const icons = ['▤', '♫', '◉', 'ϟ'];
+const icons = [
+  'M3 7h15v13H3z M6 3h15v13 M7 12h7 M7 15h4',
+  'M3 15v-4a9 9 0 0118 0v4 M3 12h4v8H5a2 2 0 01-2-2z M21 12h-4v8h2a2 2 0 002-2z',
+  'M9 5a3 3 0 016 0v6a3 3 0 01-6 0z M5 10a7 7 0 0014 0 M12 17v5 M9 22h6',
+  'M14 2L4 14h7l-1 8 10-12h-7z',
+];
 export function Study() {
   const [focus, selectLesson] = React.useState('');
   const {
@@ -89,7 +95,21 @@ export function Study() {
       <div className="grid4">
         {modes.map((m, j) => (
           <Button className="box tile" key={m} onClick={() => start(m, items)}>
-            <i>{icons[j]}</i>
+            <i>
+              <svg
+                aria-hidden="true"
+                width="25"
+                height="25"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.9"
+                strokeLinejoin="round"
+                strokeLinecap="round"
+              >
+                <path d={icons[j]} />
+              </svg>
+            </i>
             {t(j === 0 ? 'flash' : m)}
             <small>
               {Math.min(items.length, j ? 10 : 15)} {t('cards')}　→
@@ -124,7 +144,26 @@ export function Study() {
       })}
     </div>
   );
-  if (me.isPending || bank.isPending) return <main>{t('loading')}</main>;
+  React.useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [tab, topic]);
+  const vi = prefs.language === 'vi';
+  function go(n: number, id = '') {
+    selectLesson(id);
+    setTab(n);
+    setTopic(-1);
+    search('');
+  }
+  function practice() {
+    const pool = [...due, ...shuffle(fresh)];
+    start('review', pool.length ? pool : words, 15);
+  }
+  if (me.isPending || bank.isPending)
+    return (
+      <main role="status" className="placeholder">
+        {t('loading')}
+      </main>
+    );
   return (
     <>
       <header>
@@ -142,7 +181,7 @@ export function Study() {
                   search('');
                 }}
               >
-                {t(key)}
+                {!n && !me.data ? (vi ? 'Trang chủ' : 'Home') : t(key)}
               </Button>
             ))}
           </nav>
@@ -195,12 +234,14 @@ export function Study() {
             <Button onClick={() => location.reload()}>{t('retry')}</Button>
           </aside>
         )}
-        <div className="row spread">
-          <h1>{topic >= 0 ? t('t' + topic) : t(tabs[tab])}</h1>
-          <strong>
-            🔥 {streak} {t('streak')}
-          </strong>
-        </div>
+        {tab !== 0 && (
+          <div className="row spread">
+            <h1>{topic >= 0 ? t('t' + topic) : t(tabs[tab])}</h1>
+            <strong>
+              🔥 {streak} {t('streak')}
+            </strong>
+          </div>
+        )}
         {tab === 5 ? (
           <Media
             lang={prefs.language}
@@ -216,6 +257,24 @@ export function Study() {
           <Plans user={me.data?.username || ''} login={() => open('login')} />
         ) : tab === 0 ? (
           <>
+            <Welcome
+              lang={prefs.language}
+              user={me.data?.username || ''}
+              go={(id) => go(2, id)}
+              register={() => open('register')}
+              start={practice}
+              label={t('start')}
+              streak={streak}
+              due={due.length}
+            />
+            {!me.data && (
+              <>
+                <h2>{t('skills')}</h2>
+                {skills(words)}
+                <h2>{t('topics')}</h2>
+                {courses}
+              </>
+            )}
             <section className="hero">
               <div className="box goal">
                 <small>{t('goal')}</small>
@@ -236,7 +295,7 @@ export function Study() {
                     start('review', pool.length ? pool.slice(0, n) : words, n);
                   }}
                 >
-                  ▶　{t('start')}　→
+                  {vi ? 'Luyện thêm' : 'Practice more'} →
                 </Button>
                 <Button onClick={() => start('review', due)}>
                   {t('due')} ({due.length})
@@ -278,10 +337,15 @@ export function Study() {
                 )}
               </div>
             </section>
-            <h2>{t('skills')}</h2>
-            {skills(words)}
-            <h2>{t('topics')}</h2>
-            {courses}
+            {me.data && (
+              <>
+                {' '}
+                <h2>{t('skills')}</h2>
+                {skills(words)}
+                <h2>{t('topics')}</h2>
+                {courses}
+              </>
+            )}{' '}
             <h2>{t('week')}</h2>
             <div className="box week">
               {[6, 5, 4, 3, 2, 1, 0].map((n) => (
@@ -292,6 +356,7 @@ export function Study() {
                 </div>
               ))}
             </div>
+            {!me.data && <Explore vi={vi} go={go} register={() => open('register')} />}
           </>
         ) : tab === 2 && topic < 0 ? (
           <Academy

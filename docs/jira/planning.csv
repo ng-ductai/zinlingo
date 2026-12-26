@@ -359,3 +359,39 @@ B61357,mobile,12,S40,frontend,3,Medium,"B61010, B61343",feature/issue-61357-mobi
 B61358,mobile,12,S40,qa,,Medium,B61357,feature/issue-61358-mobile,GET /offline/bundles,"Device, OfflineManifest",Kiểm thử · Đồng bộ lượt học
 B61359,mobile,12,S40,frontend,5,Medium,"B61010, B61343",feature/issue-61359-mobile,GET /offline/bundles,"Device, OfflineManifest",Kiểm tra khả năng tiếp cận
 B61360,mobile,12,S40,qa,,Medium,B61359,feature/issue-61360-mobile,GET /offline/bundles,"Device, OfflineManifest",Kiểm thử · Kiểm tra khả năng tiếp cận
+B61361,design62,6.2,S41,architect,,High,B61001,feature/issue-61361-design62,UI,Không đổi,Nhận diện Lingo và giao diện dùng chung
+B61362,design62,6.2,S41,frontend,3,High,B61001,feature/issue-61362-design62,UI,Không đổi,Dùng cùng nhận diện trên Web và Studio
+B61363,design62,6.2,S41,qa,,High,B61362,feature/issue-61363-design62,UI,Không đổi,Kiểm thử · Dùng cùng nhận diện trên Web và Studio
+B61364,design62,6.2,S41,frontend,5,High,B61001,feature/issue-61364-design62,UI,Không đổi,Chuẩn hóa thẻ và tiêu đề
+B61365,design62,6.2,S41,qa,,High,B61364,feature/issue-61365-design62,UI,Không đổi,Kiểm thử · Chuẩn hóa thẻ và tiêu đề
+B61366,design62,6.2,S41,frontend,3,High,B61001,feature/issue-61366-design62,UI,Không đổi,Kiểm tra ba chế độ màu
+B61367,design62,6.2,S41,qa,,High,B61366,feature/issue-61367-design62,UI,Không đổi,Kiểm thử · Kiểm tra ba chế độ màu
+B61368,design62,6.2,S41,frontend,5,High,B61001,feature/issue-61368-design62,UI,Không đổi,Điều hướng bằng bàn phím
+B61369,design62,6.2,S41,qa,,High,B61368,feature/issue-61369-design62,UI,Không đổi,Kiểm thử · Điều hướng bằng bàn phím
+B61370,landing62,6.2,S42,architect,,High,B61361,feature/issue-61370-landing62,GET academy và POST academy/placement,Không đổi,Khám phá Lingo trước đăng ký
+B61371,landing62,6.2,S42,frontend,3,High,B61361,feature/issue-61371-landing62,GET academy và POST academy/placement,Không đổi,Học thử ngay trên trang chủ
+B61372,landing62,6.2,S42,qa,,High,B61371,feature/issue-61372-landing62,GET academy và POST academy/placement,Không đổi,Kiểm thử · Học thử ngay trên trang chủ
+B61373,landing62,6.2,S42,frontend,5,High,B61361,feature/issue-61373-landing62,GET academy và POST academy/placement,Không đổi,Thử sức với sáu câu
+B61374,landing62,6.2,S42,qa,,High,B61373,feature/issue-61374-landing62,GET academy và POST academy/placement,Không đổi,Kiểm thử · Thử sức với sáu câu
+B61375,landing62,6.2,S42,frontend,3,High,B61361,feature/issue-61375-landing62,GET academy và POST academy/placement,Không đổi,Khám phá nội dung
+B61376,landing62,6.2,S42,qa,,High,B61375,feature/issue-61376-landing62,GET academy và POST academy/placement,Không đổi,Kiểm thử · Khám phá nội dung
+B61377,landing62,6.2,S42,frontend,5,High,B61361,feature/issue-61377-landing62,GET academy và POST academy/placement,Không đổi,Đọc hướng dẫn và đăng ký
+B61378,landing62,6.2,S42,qa,,High,B61377,feature/issue-61378-landing62,GET academy và POST academy/placement,Không đổi,Kiểm thử · Đọc hướng dẫn và đăng ký
+B61379,dashboard62,6.2,S43,architect,,High,B61361,feature/issue-61379-dashboard62,GET academy/me,RecordBook,Theo dõi và tiếp tục học
+B61380,dashboard62,6.2,S43,frontend,3,High,B61361,feature/issue-61380-dashboard62,GET academy/me,RecordBook,Tiếp tục đúng bài đang học
+B61381,dashboard62,6.2,S43,qa,,High,B61380,feature/issue-61381-dashboard62,GET academy/me,RecordBook,Kiểm thử · Tiếp tục đúng bài đang học
+B61382,dashboard62,6.2,S43,frontend,5,High,B61361,feature/issue-61382-dashboard62,GET academy/me,RecordBook,Đếm bài hoàn tất
+B61383,dashboard62,6.2,S43,qa,,High,B61382,feature/issue-61383-dashboard62,GET academy/me,RecordBook,Kiểm thử · Đếm bài hoàn tất
+B61384,dashboard62,6.2,S43,frontend,3,High,B61361,feature/issue-61384-dashboard62,GET academy/me,RecordBook,Xem mục tiêu và lịch sử tuần
+B61385,dashboard62,6.2,S43,qa,,High,B61384,feature/issue-61385-dashboard62,GET academy/me,RecordBook,Kiểm thử · Xem mục tiêu và lịch sử tuần
+B61386,dashboard62,6.2,S43,frontend,5,High,B61361,feature/issue-61386-dashboard62,GET academy/me,RecordBook,Ôn thẻ đến hạn
+B61387,dashboard62,6.2,S43,qa,,High,B61386,feature/issue-61387-dashboard62,GET academy/me,RecordBook,Kiểm thử · Ôn thẻ đến hạn
+B61388,qa62,6.2,S44,architect,,High,"B61379, B61370",feature/issue-61388-qa62,Web và API,Dữ liệu thử,Nghiệm thu V6.2
+B61389,qa62,6.2,S44,qa,3,High,"B61379, B61370",feature/issue-61389-qa62,Web và API,Dữ liệu thử,Kiểm thử màn hình nhỏ
+B61390,qa62,6.2,S44,qa,,High,B61389,feature/issue-61390-qa62,Web và API,Dữ liệu thử,Kiểm thử · Kiểm thử màn hình nhỏ
+B61391,qa62,6.2,S44,qa,3,High,"B61379, B61370",feature/issue-61391-qa62,Web và API,Dữ liệu thử,Kiểm thử phân tách phiên
+B61392,qa62,6.2,S44,qa,,High,B61391,feature/issue-61392-qa62,Web và API,Dữ liệu thử,Kiểm thử · Kiểm thử phân tách phiên
+B61393,qa62,6.2,S44,qa,5,High,"B61379, B61370",feature/issue-61393-qa62,Web và API,Dữ liệu thử,Kiểm thử phục hồi lỗi
+B61394,qa62,6.2,S44,qa,,High,B61393,feature/issue-61394-qa62,Web và API,Dữ liệu thử,Kiểm thử · Kiểm thử phục hồi lỗi
+B61395,qa62,6.2,S44,qa,2,High,"B61379, B61370",feature/issue-61395-qa62,Web và API,Dữ liệu thử,Kiểm tra tệp nhập Jira
+B61396,qa62,6.2,S44,qa,,High,B61395,feature/issue-61396-qa62,Web và API,Dữ liệu thử,Kiểm thử · Kiểm tra tệp nhập Jira

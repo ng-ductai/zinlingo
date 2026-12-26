@@ -44,3 +44,7 @@ Mỗi dòng là một nhóm dự kiến cho hai tuần, không phải cam kết 
 | S38 | V11 | B61334 · Độ tin cậy hệ thống | 13 | Đọc được bài và tiến độ sau khôi phục |
 | S39 | V11 | B61343 · Quyền riêng tư và truy cập | 21 | Không có token trong log thử nghiệm |
 | S40 | V12 | B61352 · Ứng dụng di động và PWA | 16 | Hoàn thành một bài không cần chuột |
+| S41 | V6.2 | B61361 · Nhận diện Lingo và giao diện dùng chung | 16 | Dùng được nút chính và đóng hộp thoại bằng Escape |
+| S42 | V6.2 | B61370 · Khám phá Lingo trước đăng ký | 16 | Có giải thích về lưu tiến độ và mở được đăng ký |
+| S43 | V6.2 | B61379 · Theo dõi và tiếp tục học | 16 | Số thẻ khớp dữ liệu người học và có thể mở phiên luyện |
+| S44 | V6.2 | B61388 · Nghiệm thu V6.2 | 13 | 396 ID duy nhất và lô cuối đủ 36 dòng dữ liệu |

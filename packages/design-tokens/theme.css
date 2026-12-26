@@ -34,3 +34,11 @@
     color-scheme: dark;
   }
 }
+:root {
+  --display: clamp(2.15rem, 4.1vw, 3.65rem);
+  --space-section: clamp(24px, 3vw, 42px);
+  --surface-radius: 20px;
+  --surface-shadow: 0 5px 20px #102f2706;
+  --on-mint: #12392e;
+  --mint: #e2f7ed;
+}

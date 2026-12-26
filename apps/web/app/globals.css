@@ -1,5 +1,6 @@
 @import 'tailwindcss';
 @import '../../../packages/ui/theme.css';
+@import './home.css';
 .offers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:24px 0}
 .offer{display:flex;flex-direction:column}
 .offer h2{margin-top:10px;font-size:28px}

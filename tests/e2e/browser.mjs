@@ -8,6 +8,12 @@ try {
     page.on('pageerror', (e) => errors.push(e.message));
     await page.goto('http://localhost:3000');
     const click = (name) => page.getByRole('button', { name }).click();
+    await click('Thử sức với 6 câu');
+    for (const name of ['has', 'came', 'since', 'would', 'had I seen', 'susceptible']) {
+      await page.getByRole('button', { name, exact: true }).click();
+    }
+    await page.getByText('6/6 · C2').waitFor();
+    await page.keyboard.press('Escape');
     await click(/Bắt đầu học/);
     await click('Lật thẻ');
     await click(/Tốt/);

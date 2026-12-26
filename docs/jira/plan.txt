@@ -199,3 +199,23 @@ Cài PWA|Cấu hình manifest và trang dự phòng|Mở được bài đã ch�
 Tải gói học|Kiểm tra checksum và dung lượng khả dụng|Bản lỗi không ghi đè gói trước|Mất mạng khi đang tải
 Đồng bộ lượt học|Gắn ID ổn định và edition khi gửi lại|Không nhân đôi tiến độ trên hai máy|Bản bài đã được sửa trên server
 Kiểm tra khả năng tiếp cận|Thử 390px, trình đọc màn hình và bàn phím|Hoàn thành một bài không cần chuột|Cỡ chữ tăng gấp đôi
+6.2|design62|Nhận diện Lingo và giao diện dùng chung|Nhà thiết kế|frontend|UI|Không đổi|release|High
+Dùng cùng nhận diện trên Web và Studio|Dùng SVG của Logo trong gói UI|Tên Lingo đọc được và biểu tượng không lặp lời đọc|Tắt tải ảnh ngoài
+Chuẩn hóa thẻ và tiêu đề|Áp dụng token display, surface-radius và space-section|Thẻ có cùng bo góc ở trang chủ và trang cá nhân|Phóng to 200%
+Kiểm tra ba chế độ màu|So sánh light, dark và system|Chữ trên nền mint và hộp thoại đều dễ đọc|Đổi giao diện khi đang làm bài
+Điều hướng bằng bàn phím|Kiểm tra focus-visible và thứ tự Tab|Dùng được nút chính và đóng hộp thoại bằng Escape|Chuyển ngôn ngữ giữa phiên
+6.2|landing62|Khám phá Lingo trước đăng ký|Khách truy cập|frontend|GET academy và POST academy/placement|Không đổi|design62|High
+Học thử ngay trên trang chủ|Mở phiên thẻ từ từ nút chính|Lật và tự đánh giá thẻ đầu tiên được|Kho từ tạm mất kết nối
+Thử sức với sáu câu|Gửi câu trả lời theo thứ tự và hiển thị gợi ý trình độ|Kết quả hiện số đúng và cấp độ kèm lưu ý|Nhấn liên tiếp ở câu cuối
+Khám phá nội dung|Liên kết khóa học, podcast và gói học|Mỗi nút mở đúng trang và về đầu trang|Quay về sau khi chọn chủ đề
+Đọc hướng dẫn và đăng ký|Dùng details và biểu mẫu tạo tài khoản|Có giải thích về lưu tiến độ và mở được đăng ký|Tên đăng nhập trùng
+6.2|dashboard62|Theo dõi và tiếp tục học|Học viên|frontend|GET academy/me|RecordBook|design62|High
+Tiếp tục đúng bài đang học|Ưu tiên lượt chưa hoàn tất có trong danh mục|Mở lại đúng bước và bản nội dung đã lưu|Xuất bản bản mới sau bước một
+Đếm bài hoàn tất|Lấy số bước lớn nhất theo mã bài hiện có|Học lại không tăng tổng số bài đã hoàn thành|Danh mục trống
+Xem mục tiêu và lịch sử tuần|Đối chiếu số thẻ từng ngày với hồ sơ|Biểu đồ đủ bảy ngày kể cả ngày trống|Chuyển ngày tại UTC+7
+Ôn thẻ đến hạn|Đặt thẻ đến hạn trước thẻ mới|Số thẻ khớp dữ liệu người học và có thể mở phiên luyện|Chưa có thẻ nào đến hạn
+6.2|qa62|Nghiệm thu V6.2|Kiểm thử viên|qa|Web và API|Dữ liệu thử|dashboard62,landing62|High
+Kiểm thử màn hình nhỏ|Đo chiều rộng nội dung ở 390 và 1366 px|Không cuộn ngang khi đổi ngôn ngữ|Tên tài khoản dài
+Kiểm thử phân tách phiên|Đăng xuất rồi vào bằng tài khoản thứ hai|Không hiển thị tiến độ người trước|Tải lại trong lúc chuyển phiên
+Kiểm thử phục hồi lỗi|Giả lập lỗi truy vấn hồ sơ|Hiện thông báo và có thể tải lại|API trả lỗi khi vừa hết phiên
+Kiểm tra tệp nhập Jira|So sánh bản đầy đủ và sáu lô theo ID|396 ID duy nhất và lô cuối đủ 36 dòng dữ liệu|Phát hiện Parent bị thiếu

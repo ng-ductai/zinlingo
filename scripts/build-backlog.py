@@ -40,7 +40,7 @@ for n in range(0,len(lines),5):
  assert module not in index
  deps=', '.join('B'+str(index[m]) for m in before.split(',') if m!='-')
  sprint='S%02d'%(1+n//5)
- batch='01-pilot' if n==0 else '02-core' if v=='6.1' else '03-learning' if v.startswith(('7.0','7.1','7.2','7.3','7.4')) else '04-media' if v.startswith('7.') else '05-expansion'
+ batch='06-ui-v62' if v=='6.2' else '01-pilot' if n==0 else '02-core' if v=='6.1' else '03-learning' if v.startswith(('7.0','7.1','7.2','7.3','7.4')) else '04-media' if v.startswith('7.') else '05-expansion'
  scenarios=[s.split('|') for s in lines[n+1:n+5]]
  epic=add('Epic','',title,'Mục tiêu cho '+persona.lower()+'\n'+'\n'.join('- '+s[2] for s in scenarios),'architect','',deps)
  index[module]=epic

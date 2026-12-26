@@ -2317,3 +2317,235 @@ Hoàn thành một bài không cần chuột.
 
 Ca cần kiểm tra thêm
 Cỡ chữ tăng gấp đôi.
+
+# Nhận diện Lingo và giao diện dùng chung · B61361
+
+V6.2 · frontend · apps/web/src/features · UI · Không đổi
+
+Phụ thuộc B61001
+
+## B61362 · Dùng cùng nhận diện trên Web và Studio
+
+Với vai trò nhà thiết kế, tôi cần dùng cùng nhận diện trên web và studio để hoàn thành mục tiêu “Nhận diện Lingo và giao diện dùng chung”.
+
+Yêu cầu kỹ thuật
+Dùng SVG của Logo trong gói UI.
+
+Tiêu chí nghiệm thu
+Tên Lingo đọc được và biểu tượng không lặp lời đọc.
+
+Ca cần kiểm tra thêm
+Tắt tải ảnh ngoài.
+
+## B61364 · Chuẩn hóa thẻ và tiêu đề
+
+Với vai trò nhà thiết kế, tôi cần chuẩn hóa thẻ và tiêu đề để hoàn thành mục tiêu “Nhận diện Lingo và giao diện dùng chung”.
+
+Yêu cầu kỹ thuật
+Áp dụng token display, surface-radius và space-section.
+
+Tiêu chí nghiệm thu
+Thẻ có cùng bo góc ở trang chủ và trang cá nhân.
+
+Ca cần kiểm tra thêm
+Phóng to 200%.
+
+## B61366 · Kiểm tra ba chế độ màu
+
+Với vai trò nhà thiết kế, tôi cần kiểm tra ba chế độ màu để hoàn thành mục tiêu “Nhận diện Lingo và giao diện dùng chung”.
+
+Yêu cầu kỹ thuật
+So sánh light, dark và system.
+
+Tiêu chí nghiệm thu
+Chữ trên nền mint và hộp thoại đều dễ đọc.
+
+Ca cần kiểm tra thêm
+Đổi giao diện khi đang làm bài.
+
+## B61368 · Điều hướng bằng bàn phím
+
+Với vai trò nhà thiết kế, tôi cần điều hướng bằng bàn phím để hoàn thành mục tiêu “Nhận diện Lingo và giao diện dùng chung”.
+
+Yêu cầu kỹ thuật
+Kiểm tra focus-visible và thứ tự Tab.
+
+Tiêu chí nghiệm thu
+Dùng được nút chính và đóng hộp thoại bằng Escape.
+
+Ca cần kiểm tra thêm
+Chuyển ngôn ngữ giữa phiên.
+
+# Khám phá Lingo trước đăng ký · B61370
+
+V6.2 · frontend · apps/web/src/features · GET academy và POST academy/placement · Không đổi
+
+Phụ thuộc B61361
+
+## B61371 · Học thử ngay trên trang chủ
+
+Với vai trò khách truy cập, tôi cần học thử ngay trên trang chủ để hoàn thành mục tiêu “Khám phá Lingo trước đăng ký”.
+
+Yêu cầu kỹ thuật
+Mở phiên thẻ từ từ nút chính.
+
+Tiêu chí nghiệm thu
+Lật và tự đánh giá thẻ đầu tiên được.
+
+Ca cần kiểm tra thêm
+Kho từ tạm mất kết nối.
+
+## B61373 · Thử sức với sáu câu
+
+Với vai trò khách truy cập, tôi cần thử sức với sáu câu để hoàn thành mục tiêu “Khám phá Lingo trước đăng ký”.
+
+Yêu cầu kỹ thuật
+Gửi câu trả lời theo thứ tự và hiển thị gợi ý trình độ.
+
+Tiêu chí nghiệm thu
+Kết quả hiện số đúng và cấp độ kèm lưu ý.
+
+Ca cần kiểm tra thêm
+Nhấn liên tiếp ở câu cuối.
+
+## B61375 · Khám phá nội dung
+
+Với vai trò khách truy cập, tôi cần khám phá nội dung để hoàn thành mục tiêu “Khám phá Lingo trước đăng ký”.
+
+Yêu cầu kỹ thuật
+Liên kết khóa học, podcast và gói học.
+
+Tiêu chí nghiệm thu
+Mỗi nút mở đúng trang và về đầu trang.
+
+Ca cần kiểm tra thêm
+Quay về sau khi chọn chủ đề.
+
+## B61377 · Đọc hướng dẫn và đăng ký
+
+Với vai trò khách truy cập, tôi cần đọc hướng dẫn và đăng ký để hoàn thành mục tiêu “Khám phá Lingo trước đăng ký”.
+
+Yêu cầu kỹ thuật
+Dùng details và biểu mẫu tạo tài khoản.
+
+Tiêu chí nghiệm thu
+Có giải thích về lưu tiến độ và mở được đăng ký.
+
+Ca cần kiểm tra thêm
+Tên đăng nhập trùng.
+
+# Theo dõi và tiếp tục học · B61379
+
+V6.2 · frontend · apps/web/src/features · GET academy/me · RecordBook
+
+Phụ thuộc B61361
+
+## B61380 · Tiếp tục đúng bài đang học
+
+Với vai trò học viên, tôi cần tiếp tục đúng bài đang học để hoàn thành mục tiêu “Theo dõi và tiếp tục học”.
+
+Yêu cầu kỹ thuật
+Ưu tiên lượt chưa hoàn tất có trong danh mục.
+
+Tiêu chí nghiệm thu
+Mở lại đúng bước và bản nội dung đã lưu.
+
+Ca cần kiểm tra thêm
+Xuất bản bản mới sau bước một.
+
+## B61382 · Đếm bài hoàn tất
+
+Với vai trò học viên, tôi cần đếm bài hoàn tất để hoàn thành mục tiêu “Theo dõi và tiếp tục học”.
+
+Yêu cầu kỹ thuật
+Lấy số bước lớn nhất theo mã bài hiện có.
+
+Tiêu chí nghiệm thu
+Học lại không tăng tổng số bài đã hoàn thành.
+
+Ca cần kiểm tra thêm
+Danh mục trống.
+
+## B61384 · Xem mục tiêu và lịch sử tuần
+
+Với vai trò học viên, tôi cần xem mục tiêu và lịch sử tuần để hoàn thành mục tiêu “Theo dõi và tiếp tục học”.
+
+Yêu cầu kỹ thuật
+Đối chiếu số thẻ từng ngày với hồ sơ.
+
+Tiêu chí nghiệm thu
+Biểu đồ đủ bảy ngày kể cả ngày trống.
+
+Ca cần kiểm tra thêm
+Chuyển ngày tại UTC+7.
+
+## B61386 · Ôn thẻ đến hạn
+
+Với vai trò học viên, tôi cần ôn thẻ đến hạn để hoàn thành mục tiêu “Theo dõi và tiếp tục học”.
+
+Yêu cầu kỹ thuật
+Đặt thẻ đến hạn trước thẻ mới.
+
+Tiêu chí nghiệm thu
+Số thẻ khớp dữ liệu người học và có thể mở phiên luyện.
+
+Ca cần kiểm tra thêm
+Chưa có thẻ nào đến hạn.
+
+# Nghiệm thu V6.2 · B61388
+
+V6.2 · qa · tests/integration · Web và API · Dữ liệu thử
+
+Phụ thuộc B61379, B61370
+
+## B61389 · Kiểm thử màn hình nhỏ
+
+Với vai trò kiểm thử viên, tôi cần kiểm thử màn hình nhỏ để hoàn thành mục tiêu “Nghiệm thu V6.2”.
+
+Yêu cầu kỹ thuật
+Đo chiều rộng nội dung ở 390 và 1366 px.
+
+Tiêu chí nghiệm thu
+Không cuộn ngang khi đổi ngôn ngữ.
+
+Ca cần kiểm tra thêm
+Tên tài khoản dài.
+
+## B61391 · Kiểm thử phân tách phiên
+
+Với vai trò kiểm thử viên, tôi cần kiểm thử phân tách phiên để hoàn thành mục tiêu “Nghiệm thu V6.2”.
+
+Yêu cầu kỹ thuật
+Đăng xuất rồi vào bằng tài khoản thứ hai.
+
+Tiêu chí nghiệm thu
+Không hiển thị tiến độ người trước.
+
+Ca cần kiểm tra thêm
+Tải lại trong lúc chuyển phiên.
+
+## B61393 · Kiểm thử phục hồi lỗi
+
+Với vai trò kiểm thử viên, tôi cần kiểm thử phục hồi lỗi để hoàn thành mục tiêu “Nghiệm thu V6.2”.
+
+Yêu cầu kỹ thuật
+Giả lập lỗi truy vấn hồ sơ.
+
+Tiêu chí nghiệm thu
+Hiện thông báo và có thể tải lại.
+
+Ca cần kiểm tra thêm
+API trả lỗi khi vừa hết phiên.
+
+## B61395 · Kiểm tra tệp nhập Jira
+
+Với vai trò kiểm thử viên, tôi cần kiểm tra tệp nhập jira để hoàn thành mục tiêu “Nghiệm thu V6.2”.
+
+Yêu cầu kỹ thuật
+So sánh bản đầy đủ và sáu lô theo ID.
+
+Tiêu chí nghiệm thu
+396 ID duy nhất và lô cuối đủ 36 dòng dữ liệu.
+
+Ca cần kiểm tra thêm
+Phát hiện Parent bị thiếu.

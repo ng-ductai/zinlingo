@@ -40,3 +40,7 @@
 - [Độ tin cậy hệ thống](../agents/modules/operations.md) · devops
 - [Quyền riêng tư và truy cập](../agents/modules/privacy.md) · backend
 - [Ứng dụng di động và PWA](../agents/modules/mobile.md) · frontend
+- [Nhận diện Lingo và giao diện dùng chung](../agents/modules/design62.md) · frontend
+- [Khám phá Lingo trước đăng ký](../agents/modules/landing62.md) · frontend
+- [Theo dõi và tiếp tục học](../agents/modules/dashboard62.md) · frontend
+- [Nghiệm thu V6.2](../agents/modules/qa62.md) · qa

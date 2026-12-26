@@ -42,3 +42,7 @@
 | B61334 | Độ tin cậy hệ thống | V11 | B61010 |
 | B61343 | Quyền riêng tư và truy cập | V11 | B61046 |
 | B61352 | Ứng dụng di động và PWA | V12 | B61010, B61343 |
+| B61361 | Nhận diện Lingo và giao diện dùng chung | V6.2 | B61001 |
+| B61370 | Khám phá Lingo trước đăng ký | V6.2 | B61361 |
+| B61379 | Theo dõi và tiếp tục học | V6.2 | B61361 |
+| B61388 | Nghiệm thu V6.2 | V6.2 | B61379, B61370 |

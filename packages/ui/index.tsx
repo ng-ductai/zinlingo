@@ -39,7 +39,13 @@ export function Modal({
 export function Logo() {
   return (
     <strong className="logo">
-      <i>▶</i> Lingo
+      <svg width="37" height="37" viewBox="0 0 40 40" aria-hidden="true">
+        <path d="M2 39V19a18 18 0 1136 0v2a18 18 0 01-18 18Z" fill="#078357" />
+        <path d="M9 29Q9 8 23 9q9 0 9 10H22q-1 11-13 10" fill="#dbfbd6" />
+        <circle cx="23" cy="15" r="3" fill="#12392e" />
+        <path d="M22 19h13l-12 8Z" fill="#ffb42b" />
+      </svg>{' '}
+      Lingo
     </strong>
   );
 }

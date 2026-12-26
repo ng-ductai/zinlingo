@@ -1,6 +1,8 @@
-# Lingo 6.1
+# Lingo 6.2
 
-[Hướng dẫn V6.1](docs/v6.1/README.md) · [Chạy CMS](docs/v6.1/operations.md) · [Jira 360 mục](docs/jira/README.md)
+[Trang chủ và dashboard](docs/v6.2.md) · [Hệ thống thiết kế](docs/design-system.md)
+
+[Hướng dẫn V6.1](docs/v6.1/README.md) · [Chạy CMS](docs/v6.1/operations.md) · [Jira 396 mục](docs/jira/README.md)
 
 Learn, Media và Studio dùng chung phiên bản bài trong PostgreSQL. Mở Admin → Lingo Studio để tạo tập đầu tiên. Với DB V6, đọc hướng dẫn nâng cấp trước khi chạy.
 

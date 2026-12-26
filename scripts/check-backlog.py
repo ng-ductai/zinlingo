@@ -23,7 +23,7 @@ for file in sorted((root/'import').glob('*.csv')):
     batch=read(file)
     verify(batch)
     parts.extend(batch)
-assert parts==rows and len(rows)==360
+assert parts==rows and len(rows)==396
 refs=set()
 for item,row in zip(read(root/'planning.csv'),rows,strict=True):
     assert item['Reference']=='B'+row['Work item ID']
