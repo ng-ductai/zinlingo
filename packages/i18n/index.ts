@@ -1,5 +1,5 @@
 export const vi = {
-  media: 'Media',
+  media: 'Zinlingo Media',
   plans: 'Gói học',
   sandbox: 'Chế độ mô phỏng · Không thu tiền',
   preview: 'Giá tham khảo · Chưa mở thanh toán',
@@ -86,7 +86,7 @@ export const vi = {
   auto: 'Tự đổi từ',
 };
 export const en: Record<keyof typeof vi, string> = {
-  media: 'Media',
+  media: 'Zinlingo Media',
   plans: 'Plans',
   sandbox: 'Simulation · No charge',
   preview: 'Example prices · Checkout unavailable',

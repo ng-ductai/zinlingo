@@ -1,5 +1,5 @@
 {
-  "name": "@lingo/worker",
+  "name": "@zinlingo/worker",
   "private": true,
   "scripts": {
     "build": "tsc",

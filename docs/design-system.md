@@ -1,4 +1,4 @@
-# Lingo UI
+# Zinlingo UI
 
 Nguồn chuẩn là packages/ui/theme.css và packages/ui/index.tsx. Web dùng thêm Tailwind CSS. Admin tái sử dụng CSS và component. Không cần tải font ngoài để hoạt động.
 

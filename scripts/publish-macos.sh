@@ -3,7 +3,7 @@
 set -eu
 cd "$(dirname "$0")/.."
 owner=ng-ductai
-repo="$owner/lingo-web"
+repo="$owner/zinlingo"
 test "$(git remote get-url origin)" = "https://github.com/$repo.git"
 test "$(gh api user --jq .login)" = "$owner" || { echo "Sign in as $owner first"; exit 1; }
 test -z "$(git status --porcelain)" || { echo "Review your working tree first."; exit 1; }

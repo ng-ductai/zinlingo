@@ -143,7 +143,7 @@ export function Studio() {
   return (
     <section className="box studio">
       <div className="row spread">
-        <h2>Lingo Studio</h2>
+        <h2>Zinlingo Studio</h2>
         <B onClick={() => switchTo()}>＋ Tạo bài</B>
       </div>
       <div className="studio-layout">
@@ -289,7 +289,7 @@ export function Studio() {
                   checked={d.media}
                   onChange={() => set({ ...d, media: !d.media })}
                 />{' '}
-                Đăng cùng lúc lên Lingo Media
+                Đăng cùng lúc lên Zinlingo Media
               </label>
               {field('video', 'YouTube ID · 11 ký tự, có thể bỏ trống')}
               <B primary type="submit">

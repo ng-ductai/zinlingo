@@ -111,7 +111,7 @@ export function Admin() {
             </p>
             <details>
               <summary style={{ cursor: 'pointer', padding: 16, fontWeight: 700 }}>
-                Lingo Studio · Học liệu và Media
+                Zinlingo Studio · Học liệu và Media
               </summary>
               <Studio />
             </details>

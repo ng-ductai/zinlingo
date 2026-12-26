@@ -5,7 +5,7 @@
 - Hai lần xuất bản đồng thời chỉ một lần thành công
 - Bài biến mất trên cả hai danh mục, lịch sử còn đọc được
 
-Tham chiếu B61010 · Lingo V6.1 · S02 · architect
+Tham chiếu B61010 · Zinlingo V6.1 · S02 · architect
 Phụ thuộc nghiệp vụ B61001
 Vùng mã docs/adr
 Giao diện liên quan GET /academy
@@ -25,7 +25,7 @@ Tiêu chí nghiệm thu
 Ca cần kiểm tra thêm
 Chèn mã bài không tồn tại trước khi nâng.
 
-Tham chiếu B61011 · Lingo V6.1 · S02 · database
+Tham chiếu B61011 · Zinlingo V6.1 · S02 · database
 Phụ thuộc nghiệp vụ B61001
 Vùng mã packages/database/prisma
 Giao diện liên quan GET /academy
@@ -40,7 +40,7 @@ Hoàn tất khi có bằng chứng kiểm thử gắn với revision, đã rà s
 3. Chèn mã bài không tồn tại trước khi nâng. Đối chiếu quy tắc của B61011, ghi nhận sai lệch và kiểm tra dữ liệu của tài khoản khác không đổi.
 4. Đính kèm kết quả đã ẩn thông tin cá nhân.
 
-Tham chiếu B61012 · Lingo V6.1 · S02 · qa
+Tham chiếu B61012 · Zinlingo V6.1 · S02 · qa
 Phụ thuộc nghiệp vụ B61011
 Vùng mã tests/integration
 Giao diện liên quan GET /academy
@@ -60,7 +60,7 @@ Tiêu chí nghiệm thu
 Ca cần kiểm tra thêm
 Gửi bản cũ khi bắt đầu lượt mới.
 
-Tham chiếu B61013 · Lingo V6.1 · S02 · database
+Tham chiếu B61013 · Zinlingo V6.1 · S02 · database
 Phụ thuộc nghiệp vụ B61001
 Vùng mã packages/database/prisma
 Giao diện liên quan GET /academy
@@ -75,7 +75,7 @@ Hoàn tất khi có bằng chứng kiểm thử gắn với revision, đã rà s
 3. Gửi bản cũ khi bắt đầu lượt mới. Đối chiếu quy tắc của B61013, ghi nhận sai lệch và kiểm tra dữ liệu của tài khoản khác không đổi.
 4. Đính kèm kết quả đã ẩn thông tin cá nhân.
 
-Tham chiếu B61014 · Lingo V6.1 · S02 · qa
+Tham chiếu B61014 · Zinlingo V6.1 · S02 · qa
 Phụ thuộc nghiệp vụ B61013
 Vùng mã tests/integration
 Giao diện liên quan GET /academy
@@ -95,7 +95,7 @@ Hai lần xuất bản đồng thời chỉ một lần thành công.
 Ca cần kiểm tra thêm
 Gửi hai request cùng version.
 
-Tham chiếu B61015 · Lingo V6.1 · S02 · database
+Tham chiếu B61015 · Zinlingo V6.1 · S02 · database
 Phụ thuộc nghiệp vụ B61001
 Vùng mã packages/database/prisma
 Giao diện liên quan GET /academy
@@ -110,7 +110,7 @@ Hoàn tất khi có bằng chứng kiểm thử gắn với revision, đã rà s
 3. Gửi hai request cùng version. Đối chiếu quy tắc của B61015, ghi nhận sai lệch và kiểm tra dữ liệu của tài khoản khác không đổi.
 4. Đính kèm kết quả đã ẩn thông tin cá nhân.
 
-Tham chiếu B61016 · Lingo V6.1 · S02 · qa
+Tham chiếu B61016 · Zinlingo V6.1 · S02 · qa
 Phụ thuộc nghiệp vụ B61015
 Vùng mã tests/integration
 Giao diện liên quan GET /academy
@@ -130,7 +130,7 @@ Bài biến mất trên cả hai danh mục, lịch sử còn đọc được.
 Ca cần kiểm tra thêm
 Tiếp tục lượt trước khi gỡ.
 
-Tham chiếu B61017 · Lingo V6.1 · S02 · database
+Tham chiếu B61017 · Zinlingo V6.1 · S02 · database
 Phụ thuộc nghiệp vụ B61001
 Vùng mã packages/database/prisma
 Giao diện liên quan GET /academy
@@ -145,7 +145,7 @@ Hoàn tất khi có bằng chứng kiểm thử gắn với revision, đã rà s
 3. Tiếp tục lượt trước khi gỡ. Đối chiếu quy tắc của B61017, ghi nhận sai lệch và kiểm tra dữ liệu của tài khoản khác không đổi.
 4. Đính kèm kết quả đã ẩn thông tin cá nhân.
 
-Tham chiếu B61018 · Lingo V6.1 · S02 · qa
+Tham chiếu B61018 · Zinlingo V6.1 · S02 · qa
 Phụ thuộc nghiệp vụ B61017
 Vùng mã tests/integration
 Giao diện liên quan GET /academy
@@ -154,13 +154,13 @@ Nhánh dự kiến feature/issue-61018-library
 Điểm ước tính tính ở cấp Story hoặc Task
 
 Hoàn tất khi có bằng chứng kiểm thử gắn với revision, đã rà soát quyền và cập nhật tài liệu ảnh hưởng.",High,lingo-v6-1,
-61019,,Epic,CMS Lingo Studio,"Mục tiêu cho biên tập viên
+61019,,Epic,CMS Zinlingo Studio,"Mục tiêu cho biên tập viên
 - Lưu được bản có một đáp án đúng mỗi nhóm
 - Mốc đầu bằng 0, các dòng sau tăng dần
 - Từ chối đăng thẳng bản nháp, lưu người thao tác
 - Sau khi duyệt tạo edition mới, bản cũ bất biến
 
-Tham chiếu B61019 · Lingo V6.1 · S03 · architect
+Tham chiếu B61019 · Zinlingo V6.1 · S03 · architect
 Phụ thuộc nghiệp vụ B61010
 Vùng mã docs/adr
 Giao diện liên quan POST /admin/studio
@@ -169,7 +169,7 @@ Nhánh dự kiến feature/issue-61019-studio
 Điểm ước tính tính ở cấp Story hoặc Task
 
 Hoàn tất khi có bằng chứng kiểm thử gắn với revision, đã rà soát quyền và cập nhật tài liệu ảnh hưởng.",High,lingo-v6-1,
-61020,61019,Story,Tạo nháp song ngữ,"Với vai trò biên tập viên, tôi cần tạo nháp song ngữ để hoàn thành mục tiêu “CMS Lingo Studio”.
+61020,61019,Story,Tạo nháp song ngữ,"Với vai trò biên tập viên, tôi cần tạo nháp song ngữ để hoàn thành mục tiêu “CMS Zinlingo Studio”.
 
 Yêu cầu kỹ thuật
 Gắn mã cố định, cấp độ, hai bộ đáp án và nguồn.
@@ -180,7 +180,7 @@ Lưu được bản có một đáp án đúng mỗi nhóm.
 Ca cần kiểm tra thêm
 Hai lựa chọn giống nhau.
 
-Tham chiếu B61020 · Lingo V6.1 · S03 · admin
+Tham chiếu B61020 · Zinlingo V6.1 · S03 · admin
 Phụ thuộc nghiệp vụ B61010
 Vùng mã apps/admin/src/features
 Giao diện liên quan POST /admin/studio
@@ -195,7 +195,7 @@ Hoàn tất khi có bằng chứng kiểm thử gắn với revision, đã rà s
 3. Hai lựa chọn giống nhau. Đối chiếu quy tắc của B61020, ghi nhận sai lệch và kiểm tra dữ liệu của tài khoản khác không đổi.
 4. Đính kèm kết quả đã ẩn thông tin cá nhân.
 
-Tham chiếu B61021 · Lingo V6.1 · S03 · qa
+Tham chiếu B61021 · Zinlingo V6.1 · S03 · qa
 Phụ thuộc nghiệp vụ B61020
 Vùng mã tests/integration
 Giao diện liên quan POST /admin/studio
@@ -204,7 +204,7 @@ Nhánh dự kiến feature/issue-61021-studio
 Điểm ước tính tính ở cấp Story hoặc Task
 
 Hoàn tất khi có bằng chứng kiểm thử gắn với revision, đã rà soát quyền và cập nhật tài liệu ảnh hưởng.",High,lingo-v6-1,
-61022,61019,Story,Soạn lời thoại,"Với vai trò biên tập viên, tôi cần soạn lời thoại để hoàn thành mục tiêu “CMS Lingo Studio”.
+61022,61019,Story,Soạn lời thoại,"Với vai trò biên tập viên, tôi cần soạn lời thoại để hoàn thành mục tiêu “CMS Zinlingo Studio”.
 
 Yêu cầu kỹ thuật
 Thêm vai, mốc ms và hai ngôn ngữ cho từng dòng.
@@ -215,7 +215,7 @@ Mốc đầu bằng 0, các dòng sau tăng dần.
 Ca cần kiểm tra thêm
 Gửi hai câu cùng mốc.
 
-Tham chiếu B61022 · Lingo V6.1 · S03 · admin
+Tham chiếu B61022 · Zinlingo V6.1 · S03 · admin
 Phụ thuộc nghiệp vụ B61010
 Vùng mã apps/admin/src/features
 Giao diện liên quan POST /admin/studio
@@ -230,7 +230,7 @@ Hoàn tất khi có bằng chứng kiểm thử gắn với revision, đã rà s
 3. Gửi hai câu cùng mốc. Đối chiếu quy tắc của B61022, ghi nhận sai lệch và kiểm tra dữ liệu của tài khoản khác không đổi.
 4. Đính kèm kết quả đã ẩn thông tin cá nhân.
 
-Tham chiếu B61023 · Lingo V6.1 · S03 · qa
+Tham chiếu B61023 · Zinlingo V6.1 · S03 · qa
 Phụ thuộc nghiệp vụ B61022
 Vùng mã tests/integration
 Giao diện liên quan POST /admin/studio
@@ -239,7 +239,7 @@ Nhánh dự kiến feature/issue-61023-studio
 Điểm ước tính tính ở cấp Story hoặc Task
 
 Hoàn tất khi có bằng chứng kiểm thử gắn với revision, đã rà soát quyền và cập nhật tài liệu ảnh hưởng.",High,lingo-v6-1,
-61024,61019,Story,Duyệt kịch bản,"Với vai trò biên tập viên, tôi cần duyệt kịch bản để hoàn thành mục tiêu “CMS Lingo Studio”.
+61024,61019,Story,Duyệt kịch bản,"Với vai trò biên tập viên, tôi cần duyệt kịch bản để hoàn thành mục tiêu “CMS Zinlingo Studio”.
 
 Yêu cầu kỹ thuật
 Gửi duyệt, trả lại hoặc công bố bằng quyền admin.
@@ -250,7 +250,7 @@ Từ chối đăng thẳng bản nháp, lưu người thao tác.
 Ca cần kiểm tra thêm
 Học viên gọi API phát hành.
 
-Tham chiếu B61024 · Lingo V6.1 · S03 · admin
+Tham chiếu B61024 · Zinlingo V6.1 · S03 · admin
 Phụ thuộc nghiệp vụ B61010
 Vùng mã apps/admin/src/features
 Giao diện liên quan POST /admin/studio
@@ -265,7 +265,7 @@ Hoàn tất khi có bằng chứng kiểm thử gắn với revision, đã rà s
 3. Học viên gọi API phát hành. Đối chiếu quy tắc của B61024, ghi nhận sai lệch và kiểm tra dữ liệu của tài khoản khác không đổi.
 4. Đính kèm kết quả đã ẩn thông tin cá nhân.
 
-Tham chiếu B61025 · Lingo V6.1 · S03 · qa
+Tham chiếu B61025 · Zinlingo V6.1 · S03 · qa
 Phụ thuộc nghiệp vụ B61024
 Vùng mã tests/integration
 Giao diện liên quan POST /admin/studio
@@ -274,7 +274,7 @@ Nhánh dự kiến feature/issue-61025-studio
 Điểm ước tính tính ở cấp Story hoặc Task
 
 Hoàn tất khi có bằng chứng kiểm thử gắn với revision, đã rà soát quyền và cập nhật tài liệu ảnh hưởng.",High,lingo-v6-1,
-61026,61019,Story,Khôi phục bản trước,"Với vai trò biên tập viên, tôi cần khôi phục bản trước để hoàn thành mục tiêu “CMS Lingo Studio”.
+61026,61019,Story,Khôi phục bản trước,"Với vai trò biên tập viên, tôi cần khôi phục bản trước để hoàn thành mục tiêu “CMS Zinlingo Studio”.
 
 Yêu cầu kỹ thuật
 Nạp dữ liệu phiên bản cũ thành bản sửa.
@@ -285,7 +285,7 @@ Sau khi duyệt tạo edition mới, bản cũ bất biến.
 Ca cần kiểm tra thêm
 Sửa trên tab đã lỗi thời.
 
-Tham chiếu B61026 · Lingo V6.1 · S03 · admin
+Tham chiếu B61026 · Zinlingo V6.1 · S03 · admin
 Phụ thuộc nghiệp vụ B61010
 Vùng mã apps/admin/src/features
 Giao diện liên quan POST /admin/studio
@@ -300,7 +300,7 @@ Hoàn tất khi có bằng chứng kiểm thử gắn với revision, đã rà s
 3. Sửa trên tab đã lỗi thời. Đối chiếu quy tắc của B61026, ghi nhận sai lệch và kiểm tra dữ liệu của tài khoản khác không đổi.
 4. Đính kèm kết quả đã ẩn thông tin cá nhân.
 
-Tham chiếu B61027 · Lingo V6.1 · S03 · qa
+Tham chiếu B61027 · Zinlingo V6.1 · S03 · qa
 Phụ thuộc nghiệp vụ B61026
 Vùng mã tests/integration
 Giao diện liên quan POST /admin/studio
@@ -309,13 +309,13 @@ Nhánh dự kiến feature/issue-61027-studio
 Điểm ước tính tính ở cấp Story hoặc Task
 
 Hoàn tất khi có bằng chứng kiểm thử gắn với revision, đã rà soát quyền và cập nhật tài liệu ảnh hưởng.",High,lingo-v6-1,
-61028,,Epic,Lingo Media và học theo tập,"Mục tiêu cho học viên
+61028,,Epic,Zinlingo Media và học theo tập,"Mục tiêu cho học viên
 - Danh sách chỉ có bản đang hoạt động và không lộ quyền nguồn
 - Ẩn dịch vẫn giữ văn bản tiếng Anh và mốc giờ
 - Chọn đúng bài hoặc tiếp tục lượt dở khi có tài khoản
 - Tệp UTF-8 đúng thứ tự, dòng cuối có điểm kết thúc
 
-Tham chiếu B61028 · Lingo V6.1 · S04 · architect
+Tham chiếu B61028 · Zinlingo V6.1 · S04 · architect
 Phụ thuộc nghiệp vụ B61019
 Vùng mã docs/adr
 Giao diện liên quan GET /media
@@ -324,7 +324,7 @@ Nhánh dự kiến feature/issue-61028-media
 Điểm ước tính tính ở cấp Story hoặc Task
 
 Hoàn tất khi có bằng chứng kiểm thử gắn với revision, đã rà soát quyền và cập nhật tài liệu ảnh hưởng.",High,lingo-v6-1,
-61029,61028,Story,Hiển thị kịch bản,"Với vai trò học viên, tôi cần hiển thị kịch bản để hoàn thành mục tiêu “Lingo Media và học theo tập”.
+61029,61028,Story,Hiển thị kịch bản,"Với vai trò học viên, tôi cần hiển thị kịch bản để hoàn thành mục tiêu “Zinlingo Media và học theo tập”.
 
 Yêu cầu kỹ thuật
 Đọc dữ liệu công bố có cờ Media.
@@ -335,7 +335,7 @@ Danh sách chỉ có bản đang hoạt động và không lộ quyền nguồn.
 Ca cần kiểm tra thêm
 Tắt cờ Media rồi xuất bản lại.
 
-Tham chiếu B61029 · Lingo V6.1 · S04 · frontend
+Tham chiếu B61029 · Zinlingo V6.1 · S04 · frontend
 Phụ thuộc nghiệp vụ B61019
 Vùng mã apps/web/src/features
 Giao diện liên quan GET /media
@@ -350,7 +350,7 @@ Hoàn tất khi có bằng chứng kiểm thử gắn với revision, đã rà s
 3. Tắt cờ Media rồi xuất bản lại. Đối chiếu quy tắc của B61029, ghi nhận sai lệch và kiểm tra dữ liệu của tài khoản khác không đổi.
 4. Đính kèm kết quả đã ẩn thông tin cá nhân.
 
-Tham chiếu B61030 · Lingo V6.1 · S04 · qa
+Tham chiếu B61030 · Zinlingo V6.1 · S04 · qa
 Phụ thuộc nghiệp vụ B61029
 Vùng mã tests/integration
 Giao diện liên quan GET /media
@@ -359,7 +359,7 @@ Nhánh dự kiến feature/issue-61030-media
 Điểm ước tính tính ở cấp Story hoặc Task
 
 Hoàn tất khi có bằng chứng kiểm thử gắn với revision, đã rà soát quyền và cập nhật tài liệu ảnh hưởng.",High,lingo-v6-1,
-61031,61028,Story,Đọc phụ đề hai ngôn ngữ,"Với vai trò học viên, tôi cần đọc phụ đề hai ngôn ngữ để hoàn thành mục tiêu “Lingo Media và học theo tập”.
+61031,61028,Story,Đọc phụ đề hai ngôn ngữ,"Với vai trò học viên, tôi cần đọc phụ đề hai ngôn ngữ để hoàn thành mục tiêu “Zinlingo Media và học theo tập”.
 
 Yêu cầu kỹ thuật
 Bật tắt tiếng Việt theo từng phiên.
@@ -370,7 +370,7 @@ Tiêu chí nghiệm thu
 Ca cần kiểm tra thêm
 Kiểm tra tập một câu trên màn nhỏ.
 
-Tham chiếu B61031 · Lingo V6.1 · S04 · frontend
+Tham chiếu B61031 · Zinlingo V6.1 · S04 · frontend
 Phụ thuộc nghiệp vụ B61019
 Vùng mã apps/web/src/features
 Giao diện liên quan GET /media
@@ -385,7 +385,7 @@ Hoàn tất khi có bằng chứng kiểm thử gắn với revision, đã rà s
 3. Kiểm tra tập một câu trên màn nhỏ. Đối chiếu quy tắc của B61031, ghi nhận sai lệch và kiểm tra dữ liệu của tài khoản khác không đổi.
 4. Đính kèm kết quả đã ẩn thông tin cá nhân.
 
-Tham chiếu B61032 · Lingo V6.1 · S04 · qa
+Tham chiếu B61032 · Zinlingo V6.1 · S04 · qa
 Phụ thuộc nghiệp vụ B61031
 Vùng mã tests/integration
 Giao diện liên quan GET /media
@@ -394,7 +394,7 @@ Nhánh dự kiến feature/issue-61032-media
 Điểm ước tính tính ở cấp Story hoặc Task
 
 Hoàn tất khi có bằng chứng kiểm thử gắn với revision, đã rà soát quyền và cập nhật tài liệu ảnh hưởng.",High,lingo-v6-1,
-61033,61028,Story,Đi từ tập vào bài,"Với vai trò học viên, tôi cần đi từ tập vào bài để hoàn thành mục tiêu “Lingo Media và học theo tập”.
+61033,61028,Story,Đi từ tập vào bài,"Với vai trò học viên, tôi cần đi từ tập vào bài để hoàn thành mục tiêu “Zinlingo Media và học theo tập”.
 
 Yêu cầu kỹ thuật
 Chuyển mã tập đến Giáo trình và kiểm tra phiên.
@@ -405,7 +405,7 @@ Chọn đúng bài hoặc tiếp tục lượt dở khi có tài khoản.
 Ca cần kiểm tra thêm
 Khách đăng nhập trước khi học.
 
-Tham chiếu B61033 · Lingo V6.1 · S04 · frontend
+Tham chiếu B61033 · Zinlingo V6.1 · S04 · frontend
 Phụ thuộc nghiệp vụ B61019
 Vùng mã apps/web/src/features
 Giao diện liên quan GET /media
@@ -420,7 +420,7 @@ Hoàn tất khi có bằng chứng kiểm thử gắn với revision, đã rà s
 3. Khách đăng nhập trước khi học. Đối chiếu quy tắc của B61033, ghi nhận sai lệch và kiểm tra dữ liệu của tài khoản khác không đổi.
 4. Đính kèm kết quả đã ẩn thông tin cá nhân.
 
-Tham chiếu B61034 · Lingo V6.1 · S04 · qa
+Tham chiếu B61034 · Zinlingo V6.1 · S04 · qa
 Phụ thuộc nghiệp vụ B61033
 Vùng mã tests/integration
 Giao diện liên quan GET /media
@@ -429,7 +429,7 @@ Nhánh dự kiến feature/issue-61034-media
 Điểm ước tính tính ở cấp Story hoặc Task
 
 Hoàn tất khi có bằng chứng kiểm thử gắn với revision, đã rà soát quyền và cập nhật tài liệu ảnh hưởng.",High,lingo-v6-1,
-61035,61028,Story,Xuất TXT và VTT,"Với vai trò học viên, tôi cần xuất txt và vtt để hoàn thành mục tiêu “Lingo Media và học theo tập”.
+61035,61028,Story,Xuất TXT và VTT,"Với vai trò học viên, tôi cần xuất txt và vtt để hoàn thành mục tiêu “Zinlingo Media và học theo tập”.
 
 Yêu cầu kỹ thuật
 So sánh tên vai, mốc giờ và nội dung hai định dạng.
@@ -440,7 +440,7 @@ Tệp UTF-8 đúng thứ tự, dòng cuối có điểm kết thúc.
 Ca cần kiểm tra thêm
 Kịch bản có dấu tiếng Việt và ký hiệu góc.
 
-Tham chiếu B61035 · Lingo V6.1 · S04 · frontend
+Tham chiếu B61035 · Zinlingo V6.1 · S04 · frontend
 Phụ thuộc nghiệp vụ B61019
 Vùng mã apps/web/src/features
 Giao diện liên quan GET /media
@@ -455,7 +455,7 @@ Hoàn tất khi có bằng chứng kiểm thử gắn với revision, đã rà s
 3. Kịch bản có dấu tiếng Việt và ký hiệu góc. Đối chiếu quy tắc của B61035, ghi nhận sai lệch và kiểm tra dữ liệu của tài khoản khác không đổi.
 4. Đính kèm kết quả đã ẩn thông tin cá nhân.
 
-Tham chiếu B61036 · Lingo V6.1 · S04 · qa
+Tham chiếu B61036 · Zinlingo V6.1 · S04 · qa
 Phụ thuộc nghiệp vụ B61035
 Vùng mã tests/integration
 Giao diện liên quan GET /media
@@ -470,7 +470,7 @@ Hoàn tất khi có bằng chứng kiểm thử gắn với revision, đã rà s
 - SHA từ remote trùng bản được duyệt, không ghi đè lịch sử
 - Lỗi migration hoặc sai quyền làm CI thất bại
 
-Tham chiếu B61037 · Lingo V6.1 · S05 · architect
+Tham chiếu B61037 · Zinlingo V6.1 · S05 · architect
 Phụ thuộc nghiệp vụ B61001
 Vùng mã docs/adr
 Giao diện liên quan CI / Git
@@ -490,7 +490,7 @@ Không có ID trùng hoặc cha xuất hiện sau con.
 Ca cần kiểm tra thêm
 Đảo ngược hai dòng liên quan.
 
-Tham chiếu B61038 · Lingo V6.1 · S05 · devops
+Tham chiếu B61038 · Zinlingo V6.1 · S05 · devops
 Phụ thuộc nghiệp vụ B61001
 Vùng mã infrastructure
 Giao diện liên quan CI / Git
@@ -505,7 +505,7 @@ Hoàn tất khi có bằng chứng kiểm thử gắn với revision, đã rà s
 3. Đảo ngược hai dòng liên quan. Đối chiếu quy tắc của B61038, ghi nhận sai lệch và kiểm tra dữ liệu của tài khoản khác không đổi.
 4. Đính kèm kết quả đã ẩn thông tin cá nhân.
 
-Tham chiếu B61039 · Lingo V6.1 · S05 · qa
+Tham chiếu B61039 · Zinlingo V6.1 · S05 · qa
 Phụ thuộc nghiệp vụ B61038
 Vùng mã tests/integration
 Giao diện liên quan CI / Git
@@ -525,7 +525,7 @@ Các liên kết cha con khớp CSV sau nhập.
 Ca cần kiểm tra thêm
 Kiểm tra tên Subtask khác chính tả.
 
-Tham chiếu B61040 · Lingo V6.1 · S05 · devops
+Tham chiếu B61040 · Zinlingo V6.1 · S05 · devops
 Phụ thuộc nghiệp vụ B61001
 Vùng mã infrastructure
 Giao diện liên quan CI / Git
@@ -540,7 +540,7 @@ Hoàn tất khi có bằng chứng kiểm thử gắn với revision, đã rà s
 3. Kiểm tra tên Subtask khác chính tả. Đối chiếu quy tắc của B61040, ghi nhận sai lệch và kiểm tra dữ liệu của tài khoản khác không đổi.
 4. Đính kèm kết quả đã ẩn thông tin cá nhân.
 
-Tham chiếu B61041 · Lingo V6.1 · S05 · qa
+Tham chiếu B61041 · Zinlingo V6.1 · S05 · qa
 Phụ thuộc nghiệp vụ B61040
 Vùng mã tests/integration
 Giao diện liên quan CI / Git
@@ -560,7 +560,7 @@ SHA từ remote trùng bản được duyệt, không ghi đè lịch sử.
 Ca cần kiểm tra thêm
 Remote có commit độc lập.
 
-Tham chiếu B61042 · Lingo V6.1 · S05 · devops
+Tham chiếu B61042 · Zinlingo V6.1 · S05 · devops
 Phụ thuộc nghiệp vụ B61001
 Vùng mã infrastructure
 Giao diện liên quan CI / Git
@@ -575,7 +575,7 @@ Hoàn tất khi có bằng chứng kiểm thử gắn với revision, đã rà s
 3. Remote có commit độc lập. Đối chiếu quy tắc của B61042, ghi nhận sai lệch và kiểm tra dữ liệu của tài khoản khác không đổi.
 4. Đính kèm kết quả đã ẩn thông tin cá nhân.
 
-Tham chiếu B61043 · Lingo V6.1 · S05 · qa
+Tham chiếu B61043 · Zinlingo V6.1 · S05 · qa
 Phụ thuộc nghiệp vụ B61042
 Vùng mã tests/integration
 Giao diện liên quan CI / Git
@@ -595,7 +595,7 @@ Lỗi migration hoặc sai quyền làm CI thất bại.
 Ca cần kiểm tra thêm
 Tạm dùng fixture trả HTTP 200 cho khách.
 
-Tham chiếu B61044 · Lingo V6.1 · S05 · devops
+Tham chiếu B61044 · Zinlingo V6.1 · S05 · devops
 Phụ thuộc nghiệp vụ B61001
 Vùng mã infrastructure
 Giao diện liên quan CI / Git
@@ -610,7 +610,7 @@ Hoàn tất khi có bằng chứng kiểm thử gắn với revision, đã rà s
 3. Tạm dùng fixture trả HTTP 200 cho khách. Đối chiếu quy tắc của B61044, ghi nhận sai lệch và kiểm tra dữ liệu của tài khoản khác không đổi.
 4. Đính kèm kết quả đã ẩn thông tin cá nhân.
 
-Tham chiếu B61045 · Lingo V6.1 · S05 · qa
+Tham chiếu B61045 · Zinlingo V6.1 · S05 · qa
 Phụ thuộc nghiệp vụ B61044
 Vùng mã tests/integration
 Giao diện liên quan CI / Git

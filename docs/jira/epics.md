@@ -4,8 +4,8 @@
 |---|---|---|---|
 | B61001 | Đối chiếu các phiên bản | V6.1 | — |
 | B61010 | Kho học liệu dùng chung | V6.1 | B61001 |
-| B61019 | CMS Lingo Studio | V6.1 | B61010 |
-| B61028 | Lingo Media và học theo tập | V6.1 | B61019 |
+| B61019 | CMS Zinlingo Studio | V6.1 | B61010 |
+| B61028 | Zinlingo Media và học theo tập | V6.1 | B61019 |
 | B61037 | Jira và quy trình phát hành | V6.1 | B61001 |
 | B61046 | Tài khoản học viên | V7.0 | B61010 |
 | B61055 | Trung tâm tám kỹ năng | V7.0 | B61010 |
@@ -42,7 +42,7 @@
 | B61334 | Độ tin cậy hệ thống | V11 | B61010 |
 | B61343 | Quyền riêng tư và truy cập | V11 | B61046 |
 | B61352 | Ứng dụng di động và PWA | V12 | B61010, B61343 |
-| B61361 | Nhận diện Lingo và giao diện dùng chung | V6.2 | B61001 |
-| B61370 | Khám phá Lingo trước đăng ký | V6.2 | B61361 |
+| B61361 | Nhận diện Zinlingo và giao diện dùng chung | V6.2 | B61001 |
+| B61370 | Khám phá Zinlingo trước đăng ký | V6.2 | B61361 |
 | B61379 | Theo dõi và tiếp tục học | V6.2 | B61361 |
 | B61388 | Nghiệm thu V6.2 | V6.2 | B61379, B61370 |

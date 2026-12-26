@@ -1,4 +1,4 @@
-# Lingo Media và học theo tập · B61028
+# Zinlingo Media và học theo tập · B61028
 
 V6.1 · frontend · apps/web/src/features · GET /media · Edition
 
@@ -6,7 +6,7 @@ Phụ thuộc B61019
 
 ## B61029 · Hiển thị kịch bản
 
-Với vai trò học viên, tôi cần hiển thị kịch bản để hoàn thành mục tiêu “Lingo Media và học theo tập”.
+Với vai trò học viên, tôi cần hiển thị kịch bản để hoàn thành mục tiêu “Zinlingo Media và học theo tập”.
 
 Yêu cầu kỹ thuật
 Đọc dữ liệu công bố có cờ Media.
@@ -19,7 +19,7 @@ Tắt cờ Media rồi xuất bản lại.
 
 ## B61031 · Đọc phụ đề hai ngôn ngữ
 
-Với vai trò học viên, tôi cần đọc phụ đề hai ngôn ngữ để hoàn thành mục tiêu “Lingo Media và học theo tập”.
+Với vai trò học viên, tôi cần đọc phụ đề hai ngôn ngữ để hoàn thành mục tiêu “Zinlingo Media và học theo tập”.
 
 Yêu cầu kỹ thuật
 Bật tắt tiếng Việt theo từng phiên.
@@ -32,7 +32,7 @@ Kiểm tra tập một câu trên màn nhỏ.
 
 ## B61033 · Đi từ tập vào bài
 
-Với vai trò học viên, tôi cần đi từ tập vào bài để hoàn thành mục tiêu “Lingo Media và học theo tập”.
+Với vai trò học viên, tôi cần đi từ tập vào bài để hoàn thành mục tiêu “Zinlingo Media và học theo tập”.
 
 Yêu cầu kỹ thuật
 Chuyển mã tập đến Giáo trình và kiểm tra phiên.
@@ -45,7 +45,7 @@ Khách đăng nhập trước khi học.
 
 ## B61035 · Xuất TXT và VTT
 
-Với vai trò học viên, tôi cần xuất txt và vtt để hoàn thành mục tiêu “Lingo Media và học theo tập”.
+Với vai trò học viên, tôi cần xuất txt và vtt để hoàn thành mục tiêu “Zinlingo Media và học theo tập”.
 
 Yêu cầu kỹ thuật
 So sánh tên vai, mốc giờ và nội dung hai định dạng.

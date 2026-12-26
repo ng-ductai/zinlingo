@@ -1,5 +1,5 @@
 {
-  "name": "@lingo/web",
+  "name": "@zinlingo/web",
   "private": true,
   "scripts": {
     "build": "next build --webpack",

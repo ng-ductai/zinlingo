@@ -114,7 +114,7 @@ Bài biến mất trên cả hai danh mục, lịch sử còn đọc được.
 Ca cần kiểm tra thêm
 Tiếp tục lượt trước khi gỡ.
 
-# CMS Lingo Studio · B61019
+# CMS Zinlingo Studio · B61019
 
 V6.1 · admin · apps/admin/src/features · POST /admin/studio · Content, ContentEvent
 
@@ -122,7 +122,7 @@ Phụ thuộc B61010
 
 ## B61020 · Tạo nháp song ngữ
 
-Với vai trò biên tập viên, tôi cần tạo nháp song ngữ để hoàn thành mục tiêu “CMS Lingo Studio”.
+Với vai trò biên tập viên, tôi cần tạo nháp song ngữ để hoàn thành mục tiêu “CMS Zinlingo Studio”.
 
 Yêu cầu kỹ thuật
 Gắn mã cố định, cấp độ, hai bộ đáp án và nguồn.
@@ -135,7 +135,7 @@ Hai lựa chọn giống nhau.
 
 ## B61022 · Soạn lời thoại
 
-Với vai trò biên tập viên, tôi cần soạn lời thoại để hoàn thành mục tiêu “CMS Lingo Studio”.
+Với vai trò biên tập viên, tôi cần soạn lời thoại để hoàn thành mục tiêu “CMS Zinlingo Studio”.
 
 Yêu cầu kỹ thuật
 Thêm vai, mốc ms và hai ngôn ngữ cho từng dòng.
@@ -148,7 +148,7 @@ Gửi hai câu cùng mốc.
 
 ## B61024 · Duyệt kịch bản
 
-Với vai trò biên tập viên, tôi cần duyệt kịch bản để hoàn thành mục tiêu “CMS Lingo Studio”.
+Với vai trò biên tập viên, tôi cần duyệt kịch bản để hoàn thành mục tiêu “CMS Zinlingo Studio”.
 
 Yêu cầu kỹ thuật
 Gửi duyệt, trả lại hoặc công bố bằng quyền admin.
@@ -161,7 +161,7 @@ Học viên gọi API phát hành.
 
 ## B61026 · Khôi phục bản trước
 
-Với vai trò biên tập viên, tôi cần khôi phục bản trước để hoàn thành mục tiêu “CMS Lingo Studio”.
+Với vai trò biên tập viên, tôi cần khôi phục bản trước để hoàn thành mục tiêu “CMS Zinlingo Studio”.
 
 Yêu cầu kỹ thuật
 Nạp dữ liệu phiên bản cũ thành bản sửa.
@@ -172,7 +172,7 @@ Sau khi duyệt tạo edition mới, bản cũ bất biến.
 Ca cần kiểm tra thêm
 Sửa trên tab đã lỗi thời.
 
-# Lingo Media và học theo tập · B61028
+# Zinlingo Media và học theo tập · B61028
 
 V6.1 · frontend · apps/web/src/features · GET /media · Edition
 
@@ -180,7 +180,7 @@ Phụ thuộc B61019
 
 ## B61029 · Hiển thị kịch bản
 
-Với vai trò học viên, tôi cần hiển thị kịch bản để hoàn thành mục tiêu “Lingo Media và học theo tập”.
+Với vai trò học viên, tôi cần hiển thị kịch bản để hoàn thành mục tiêu “Zinlingo Media và học theo tập”.
 
 Yêu cầu kỹ thuật
 Đọc dữ liệu công bố có cờ Media.
@@ -193,7 +193,7 @@ Tắt cờ Media rồi xuất bản lại.
 
 ## B61031 · Đọc phụ đề hai ngôn ngữ
 
-Với vai trò học viên, tôi cần đọc phụ đề hai ngôn ngữ để hoàn thành mục tiêu “Lingo Media và học theo tập”.
+Với vai trò học viên, tôi cần đọc phụ đề hai ngôn ngữ để hoàn thành mục tiêu “Zinlingo Media và học theo tập”.
 
 Yêu cầu kỹ thuật
 Bật tắt tiếng Việt theo từng phiên.
@@ -206,7 +206,7 @@ Kiểm tra tập một câu trên màn nhỏ.
 
 ## B61033 · Đi từ tập vào bài
 
-Với vai trò học viên, tôi cần đi từ tập vào bài để hoàn thành mục tiêu “Lingo Media và học theo tập”.
+Với vai trò học viên, tôi cần đi từ tập vào bài để hoàn thành mục tiêu “Zinlingo Media và học theo tập”.
 
 Yêu cầu kỹ thuật
 Chuyển mã tập đến Giáo trình và kiểm tra phiên.
@@ -219,7 +219,7 @@ Khách đăng nhập trước khi học.
 
 ## B61035 · Xuất TXT và VTT
 
-Với vai trò học viên, tôi cần xuất txt và vtt để hoàn thành mục tiêu “Lingo Media và học theo tập”.
+Với vai trò học viên, tôi cần xuất txt và vtt để hoàn thành mục tiêu “Zinlingo Media và học theo tập”.
 
 Yêu cầu kỹ thuật
 So sánh tên vai, mốc giờ và nội dung hai định dạng.
@@ -2318,7 +2318,7 @@ Hoàn thành một bài không cần chuột.
 Ca cần kiểm tra thêm
 Cỡ chữ tăng gấp đôi.
 
-# Nhận diện Lingo và giao diện dùng chung · B61361
+# Nhận diện Zinlingo và giao diện dùng chung · B61361
 
 V6.2 · frontend · apps/web/src/features · UI · Không đổi
 
@@ -2326,20 +2326,20 @@ Phụ thuộc B61001
 
 ## B61362 · Dùng cùng nhận diện trên Web và Studio
 
-Với vai trò nhà thiết kế, tôi cần dùng cùng nhận diện trên web và studio để hoàn thành mục tiêu “Nhận diện Lingo và giao diện dùng chung”.
+Với vai trò nhà thiết kế, tôi cần dùng cùng nhận diện trên web và studio để hoàn thành mục tiêu “Nhận diện Zinlingo và giao diện dùng chung”.
 
 Yêu cầu kỹ thuật
 Dùng SVG của Logo trong gói UI.
 
 Tiêu chí nghiệm thu
-Tên Lingo đọc được và biểu tượng không lặp lời đọc.
+Tên Zinlingo đọc được và biểu tượng không lặp lời đọc.
 
 Ca cần kiểm tra thêm
 Tắt tải ảnh ngoài.
 
 ## B61364 · Chuẩn hóa thẻ và tiêu đề
 
-Với vai trò nhà thiết kế, tôi cần chuẩn hóa thẻ và tiêu đề để hoàn thành mục tiêu “Nhận diện Lingo và giao diện dùng chung”.
+Với vai trò nhà thiết kế, tôi cần chuẩn hóa thẻ và tiêu đề để hoàn thành mục tiêu “Nhận diện Zinlingo và giao diện dùng chung”.
 
 Yêu cầu kỹ thuật
 Áp dụng token display, surface-radius và space-section.
@@ -2352,7 +2352,7 @@ Phóng to 200%.
 
 ## B61366 · Kiểm tra ba chế độ màu
 
-Với vai trò nhà thiết kế, tôi cần kiểm tra ba chế độ màu để hoàn thành mục tiêu “Nhận diện Lingo và giao diện dùng chung”.
+Với vai trò nhà thiết kế, tôi cần kiểm tra ba chế độ màu để hoàn thành mục tiêu “Nhận diện Zinlingo và giao diện dùng chung”.
 
 Yêu cầu kỹ thuật
 So sánh light, dark và system.
@@ -2365,7 +2365,7 @@ Ca cần kiểm tra thêm
 
 ## B61368 · Điều hướng bằng bàn phím
 
-Với vai trò nhà thiết kế, tôi cần điều hướng bằng bàn phím để hoàn thành mục tiêu “Nhận diện Lingo và giao diện dùng chung”.
+Với vai trò nhà thiết kế, tôi cần điều hướng bằng bàn phím để hoàn thành mục tiêu “Nhận diện Zinlingo và giao diện dùng chung”.
 
 Yêu cầu kỹ thuật
 Kiểm tra focus-visible và thứ tự Tab.
@@ -2376,7 +2376,7 @@ Dùng được nút chính và đóng hộp thoại bằng Escape.
 Ca cần kiểm tra thêm
 Chuyển ngôn ngữ giữa phiên.
 
-# Khám phá Lingo trước đăng ký · B61370
+# Khám phá Zinlingo trước đăng ký · B61370
 
 V6.2 · frontend · apps/web/src/features · GET academy và POST academy/placement · Không đổi
 
@@ -2384,7 +2384,7 @@ Phụ thuộc B61361
 
 ## B61371 · Học thử ngay trên trang chủ
 
-Với vai trò khách truy cập, tôi cần học thử ngay trên trang chủ để hoàn thành mục tiêu “Khám phá Lingo trước đăng ký”.
+Với vai trò khách truy cập, tôi cần học thử ngay trên trang chủ để hoàn thành mục tiêu “Khám phá Zinlingo trước đăng ký”.
 
 Yêu cầu kỹ thuật
 Mở phiên thẻ từ từ nút chính.
@@ -2397,7 +2397,7 @@ Kho từ tạm mất kết nối.
 
 ## B61373 · Thử sức với sáu câu
 
-Với vai trò khách truy cập, tôi cần thử sức với sáu câu để hoàn thành mục tiêu “Khám phá Lingo trước đăng ký”.
+Với vai trò khách truy cập, tôi cần thử sức với sáu câu để hoàn thành mục tiêu “Khám phá Zinlingo trước đăng ký”.
 
 Yêu cầu kỹ thuật
 Gửi câu trả lời theo thứ tự và hiển thị gợi ý trình độ.
@@ -2410,7 +2410,7 @@ Nhấn liên tiếp ở câu cuối.
 
 ## B61375 · Khám phá nội dung
 
-Với vai trò khách truy cập, tôi cần khám phá nội dung để hoàn thành mục tiêu “Khám phá Lingo trước đăng ký”.
+Với vai trò khách truy cập, tôi cần khám phá nội dung để hoàn thành mục tiêu “Khám phá Zinlingo trước đăng ký”.
 
 Yêu cầu kỹ thuật
 Liên kết khóa học, podcast và gói học.
@@ -2423,7 +2423,7 @@ Quay về sau khi chọn chủ đề.
 
 ## B61377 · Đọc hướng dẫn và đăng ký
 
-Với vai trò khách truy cập, tôi cần đọc hướng dẫn và đăng ký để hoàn thành mục tiêu “Khám phá Lingo trước đăng ký”.
+Với vai trò khách truy cập, tôi cần đọc hướng dẫn và đăng ký để hoàn thành mục tiêu “Khám phá Zinlingo trước đăng ký”.
 
 Yêu cầu kỹ thuật
 Dùng details và biểu mẫu tạo tài khoản.

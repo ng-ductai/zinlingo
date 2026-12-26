@@ -22,7 +22,7 @@ def add(kind,parent,title,body,owner,points,deps):
  ref='B'+str(i)
  label='lingo-v'+v.replace('.','-')
  code='feature/issue-'+str(i)+'-'+module
- meta=f'''Tham chiếu {ref} · Lingo V{v} · {sprint} · {owner}
+ meta=f'''Tham chiếu {ref} · Zinlingo V{v} · {sprint} · {owner}
 Phụ thuộc nghiệp vụ {deps or 'Không có'}
 Vùng mã {paths[owner]}
 Giao diện liên quan {api}

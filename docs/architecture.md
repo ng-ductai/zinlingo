@@ -1,4 +1,4 @@
-# Lingo 6.1 · Quyết định kiến trúc
+# Zinlingo 6.1 · Quyết định kiến trúc
 
 [Kiến trúc CMS](architecture/system-design.md) · [API V6.1](architecture/api-design.md)
 

@@ -1,4 +1,4 @@
-# CMS Lingo Studio · B61019
+# CMS Zinlingo Studio · B61019
 
 V6.1 · admin · apps/admin/src/features · POST /admin/studio · Content, ContentEvent
 
@@ -6,7 +6,7 @@ Phụ thuộc B61010
 
 ## B61020 · Tạo nháp song ngữ
 
-Với vai trò biên tập viên, tôi cần tạo nháp song ngữ để hoàn thành mục tiêu “CMS Lingo Studio”.
+Với vai trò biên tập viên, tôi cần tạo nháp song ngữ để hoàn thành mục tiêu “CMS Zinlingo Studio”.
 
 Yêu cầu kỹ thuật
 Gắn mã cố định, cấp độ, hai bộ đáp án và nguồn.
@@ -19,7 +19,7 @@ Hai lựa chọn giống nhau.
 
 ## B61022 · Soạn lời thoại
 
-Với vai trò biên tập viên, tôi cần soạn lời thoại để hoàn thành mục tiêu “CMS Lingo Studio”.
+Với vai trò biên tập viên, tôi cần soạn lời thoại để hoàn thành mục tiêu “CMS Zinlingo Studio”.
 
 Yêu cầu kỹ thuật
 Thêm vai, mốc ms và hai ngôn ngữ cho từng dòng.
@@ -32,7 +32,7 @@ Gửi hai câu cùng mốc.
 
 ## B61024 · Duyệt kịch bản
 
-Với vai trò biên tập viên, tôi cần duyệt kịch bản để hoàn thành mục tiêu “CMS Lingo Studio”.
+Với vai trò biên tập viên, tôi cần duyệt kịch bản để hoàn thành mục tiêu “CMS Zinlingo Studio”.
 
 Yêu cầu kỹ thuật
 Gửi duyệt, trả lại hoặc công bố bằng quyền admin.
@@ -45,7 +45,7 @@ Học viên gọi API phát hành.
 
 ## B61026 · Khôi phục bản trước
 
-Với vai trò biên tập viên, tôi cần khôi phục bản trước để hoàn thành mục tiêu “CMS Lingo Studio”.
+Với vai trò biên tập viên, tôi cần khôi phục bản trước để hoàn thành mục tiêu “CMS Zinlingo Studio”.
 
 Yêu cầu kỹ thuật
 Nạp dữ liệu phiên bản cũ thành bản sửa.

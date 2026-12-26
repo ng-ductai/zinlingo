@@ -17,7 +17,7 @@ Tiền tố /api/v1. Các lệnh ghi từ trình duyệt dùng JSON và Origin �
 ## Ví dụ tạo nháp
 
 ```json
-{"key":"trip-01","version":0,"action":"save","level":"A1","draft":{"title":"Train tickets","vi":"Vé tàu","phrase":"a ticket","options":["một tấm vé","một chiếc túi"],"meaning":"một tấm vé","gap":"I _ a ticket.","words":["need","needs"],"right":"need","rights":"Lingo original","video":"","media":true,"segments":[{"ms":0,"speaker":"Mai","en":"I need a ticket.","vi":"Tôi cần một tấm vé."},{"ms":2600,"speaker":"Tom","en":"Where to?","vi":"Bạn đi đâu?"}]}}
+{"key":"trip-01","version":0,"action":"save","level":"A1","draft":{"title":"Train tickets","vi":"Vé tàu","phrase":"a ticket","options":["một tấm vé","một chiếc túi"],"meaning":"một tấm vé","gap":"I _ a ticket.","words":["need","needs"],"right":"need","rights":"Zinlingo original","video":"","media":true,"segments":[{"ms":0,"speaker":"Mai","en":"I need a ticket.","vi":"Tôi cần một tấm vé."},{"ms":2600,"speaker":"Tom","en":"Where to?","vi":"Bạn đi đâu?"}]}}
 ```
 
 Gửi tiếp {"key":"trip-01","version":1,"action":"review"} và sau khi kiểm tra {"key":"trip-01","version":2,"action":"publish"}. Edition đầu là trip-01@3. Có thể return từ REVIEW, archive khi còn edition công khai, save từ DRAFT, LIVE hoặc ARCHIVED. Mỗi lần dùng version mới nhất. Draft yêu cầu mã 2–48 ký tự chữ số hoặc gạch nối, đúng một dấu gạch dưới cho câu khuyết, video rỗng hoặc ID YouTube 11 ký tự, tối đa 60 dòng tăng dần từ ms 0. Hai đáp án khác nhau và đáp án đúng thuộc lựa chọn.

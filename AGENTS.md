@@ -1,4 +1,4 @@
-# Lingo engineering guide
+# Zinlingo engineering guide
 
 Read the nearest scoped AGENTS.md, docs/project/status.md and applicable specs before editing. Inspect the current Git diff. Prioritize the actual contracts and tests if a status note is stale.
 

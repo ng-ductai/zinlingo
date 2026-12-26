@@ -17,7 +17,7 @@ B61015,library,6.1,S02,database,8,High,B61001,feature/issue-61015-library,GET /a
 B61016,library,6.1,S02,qa,,High,B61015,feature/issue-61016-library,GET /academy,"Content, Edition, LessonRun",Kiểm thử · Bảo vệ bản công khai
 B61017,library,6.1,S02,database,3,High,B61001,feature/issue-61017-library,GET /academy,"Content, Edition, LessonRun",Kiểm tra gỡ nội dung
 B61018,library,6.1,S02,qa,,High,B61017,feature/issue-61018-library,GET /academy,"Content, Edition, LessonRun",Kiểm thử · Kiểm tra gỡ nội dung
-B61019,studio,6.1,S03,architect,,High,B61010,feature/issue-61019-studio,POST /admin/studio,"Content, ContentEvent",CMS Lingo Studio
+B61019,studio,6.1,S03,architect,,High,B61010,feature/issue-61019-studio,POST /admin/studio,"Content, ContentEvent",CMS Zinlingo Studio
 B61020,studio,6.1,S03,admin,3,High,B61010,feature/issue-61020-studio,POST /admin/studio,"Content, ContentEvent",Tạo nháp song ngữ
 B61021,studio,6.1,S03,qa,,High,B61020,feature/issue-61021-studio,POST /admin/studio,"Content, ContentEvent",Kiểm thử · Tạo nháp song ngữ
 B61022,studio,6.1,S03,admin,5,High,B61010,feature/issue-61022-studio,POST /admin/studio,"Content, ContentEvent",Soạn lời thoại
@@ -26,7 +26,7 @@ B61024,studio,6.1,S03,admin,3,High,B61010,feature/issue-61024-studio,POST /admin
 B61025,studio,6.1,S03,qa,,High,B61024,feature/issue-61025-studio,POST /admin/studio,"Content, ContentEvent",Kiểm thử · Duyệt kịch bản
 B61026,studio,6.1,S03,admin,5,High,B61010,feature/issue-61026-studio,POST /admin/studio,"Content, ContentEvent",Khôi phục bản trước
 B61027,studio,6.1,S03,qa,,High,B61026,feature/issue-61027-studio,POST /admin/studio,"Content, ContentEvent",Kiểm thử · Khôi phục bản trước
-B61028,media,6.1,S04,architect,,High,B61019,feature/issue-61028-media,GET /media,Edition,Lingo Media và học theo tập
+B61028,media,6.1,S04,architect,,High,B61019,feature/issue-61028-media,GET /media,Edition,Zinlingo Media và học theo tập
 B61029,media,6.1,S04,frontend,3,High,B61019,feature/issue-61029-media,GET /media,Edition,Hiển thị kịch bản
 B61030,media,6.1,S04,qa,,High,B61029,feature/issue-61030-media,GET /media,Edition,Kiểm thử · Hiển thị kịch bản
 B61031,media,6.1,S04,frontend,5,High,B61019,feature/issue-61031-media,GET /media,Edition,Đọc phụ đề hai ngôn ngữ
@@ -359,7 +359,7 @@ B61357,mobile,12,S40,frontend,3,Medium,"B61010, B61343",feature/issue-61357-mobi
 B61358,mobile,12,S40,qa,,Medium,B61357,feature/issue-61358-mobile,GET /offline/bundles,"Device, OfflineManifest",Kiểm thử · Đồng bộ lượt học
 B61359,mobile,12,S40,frontend,5,Medium,"B61010, B61343",feature/issue-61359-mobile,GET /offline/bundles,"Device, OfflineManifest",Kiểm tra khả năng tiếp cận
 B61360,mobile,12,S40,qa,,Medium,B61359,feature/issue-61360-mobile,GET /offline/bundles,"Device, OfflineManifest",Kiểm thử · Kiểm tra khả năng tiếp cận
-B61361,design62,6.2,S41,architect,,High,B61001,feature/issue-61361-design62,UI,Không đổi,Nhận diện Lingo và giao diện dùng chung
+B61361,design62,6.2,S41,architect,,High,B61001,feature/issue-61361-design62,UI,Không đổi,Nhận diện Zinlingo và giao diện dùng chung
 B61362,design62,6.2,S41,frontend,3,High,B61001,feature/issue-61362-design62,UI,Không đổi,Dùng cùng nhận diện trên Web và Studio
 B61363,design62,6.2,S41,qa,,High,B61362,feature/issue-61363-design62,UI,Không đổi,Kiểm thử · Dùng cùng nhận diện trên Web và Studio
 B61364,design62,6.2,S41,frontend,5,High,B61001,feature/issue-61364-design62,UI,Không đổi,Chuẩn hóa thẻ và tiêu đề
@@ -368,7 +368,7 @@ B61366,design62,6.2,S41,frontend,3,High,B61001,feature/issue-61366-design62,UI,K
 B61367,design62,6.2,S41,qa,,High,B61366,feature/issue-61367-design62,UI,Không đổi,Kiểm thử · Kiểm tra ba chế độ màu
 B61368,design62,6.2,S41,frontend,5,High,B61001,feature/issue-61368-design62,UI,Không đổi,Điều hướng bằng bàn phím
 B61369,design62,6.2,S41,qa,,High,B61368,feature/issue-61369-design62,UI,Không đổi,Kiểm thử · Điều hướng bằng bàn phím
-B61370,landing62,6.2,S42,architect,,High,B61361,feature/issue-61370-landing62,GET academy và POST academy/placement,Không đổi,Khám phá Lingo trước đăng ký
+B61370,landing62,6.2,S42,architect,,High,B61361,feature/issue-61370-landing62,GET academy và POST academy/placement,Không đổi,Khám phá Zinlingo trước đăng ký
 B61371,landing62,6.2,S42,frontend,3,High,B61361,feature/issue-61371-landing62,GET academy và POST academy/placement,Không đổi,Học thử ngay trên trang chủ
 B61372,landing62,6.2,S42,qa,,High,B61371,feature/issue-61372-landing62,GET academy và POST academy/placement,Không đổi,Kiểm thử · Học thử ngay trên trang chủ
 B61373,landing62,6.2,S42,frontend,5,High,B61361,feature/issue-61373-landing62,GET academy và POST academy/placement,Không đổi,Thử sức với sáu câu

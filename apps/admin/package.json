@@ -1,5 +1,5 @@
 {
-  "name": "@lingo/admin",
+  "name": "@zinlingo/admin",
   "private": true,
   "scripts": {
     "build": "tsc --noEmit && vite build",

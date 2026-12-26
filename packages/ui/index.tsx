@@ -45,7 +45,7 @@ export function Logo() {
         <circle cx="23" cy="15" r="3" fill="#12392e" />
         <path d="M22 19h13l-12 8Z" fill="#ffb42b" />
       </svg>{' '}
-      Lingo
+      Zinlingo
     </strong>
   );
 }

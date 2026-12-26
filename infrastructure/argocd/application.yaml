@@ -6,7 +6,7 @@ metadata:
 spec:
   project: default
   source:
-    repoURL: https://github.com/ng-ductai/lingo-web.git
+    repoURL: https://github.com/ng-ductai/zinlingo.git
     targetRevision: main
     path: infrastructure/helm/lingo
     helm:

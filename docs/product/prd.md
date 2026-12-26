@@ -1,4 +1,4 @@
-# Lingo V6.1 · Yêu cầu sản phẩm
+# Zinlingo V6.1 · Yêu cầu sản phẩm
 
 ## Mục tiêu
 

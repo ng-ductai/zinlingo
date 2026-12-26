@@ -77,14 +77,14 @@ export function Welcome({ lang, user, go, register, start, label, streak, due }:
       <div>
         <small>✦　{vi ? 'TIẾNG ANH' : 'ENGLISH'}　·　A1 – C2</small>
         <h1>
-          {vi ? 'Học tiếng Anh' : 'Learn English'}
+          {vi ? 'Học tự nhiên.' : 'Learn naturally.'}
           <br />
-          <span>{vi ? 'theo nhịp của bạn.' : 'at your own pace.'}</span>
+          <span>{vi ? 'Nói tự tin.' : 'Speak confidently.'}</span>
         </h1>
         <p>
           {vi
-            ? 'Từ những từ đầu tiên đến hội thoại tự nhiên. Luyện nghe, nói và ôn từ mỗi ngày cùng Lingo.'
-            : 'From first words to real conversations. Practice listening, speaking and vocabulary with Lingo every day.'}
+            ? 'Từ những từ đầu tiên đến hội thoại tự nhiên. Luyện nghe, nói và ôn từ mỗi ngày cùng Zinlingo.'
+            : 'From first words to real conversations. Practice listening, speaking and vocabulary with Zinlingo every day.'}
         </p>
         <div className="row">
           <B primary onClick={start}>

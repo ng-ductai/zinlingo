@@ -1,7 +1,7 @@
-# Lingo V6.1
+# Zinlingo V6.2
 
 - Đọc docs/v6.1/README.md. Studio quản lý Content, phiên bản Edition và lịch sử thao tác. API Academy đọc Edition, chấm theo editionId. Media dùng cùng ID. Không chỉnh trực tiếp SQL migration đã áp dụng.
-- Jira dùng 360 dòng trong docs/jira/backlog.csv. Đọc hướng dẫn nhập và chọn module trong docs/v6.1/agent-index.md.
+- Jira dùng 396 dòng trong docs/jira/backlog.csv. Đọc hướng dẫn nhập và chọn module trong docs/v6.1/agent-index.md.
 
 - Xem docs/runbooks/academy.md. Module academy sở hữu hồ sơ, danh mục và lịch sử. Hồ sơ học tập khác dữ liệu luyện từ.
 

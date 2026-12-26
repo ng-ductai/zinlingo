@@ -1,4 +1,4 @@
-# Lingo V5 · Agent, Jira và MCP
+# Zinlingo V5 · Agent, Jira và MCP
 
 V5 bổ sung công cụ phát triển. Không cần cài Python vào container ứng dụng. Các vai trò là hướng dẫn cho client AI. Lệnh plan tạo workspace, không tự gọi model hoặc tự merge.
 

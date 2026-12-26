@@ -4,8 +4,8 @@
 |---|---|---|
 | Đối chiếu các phiên bản | V6.1 | Đối chiếu V1 và V2, Rà soát V3 và V4, Tái tạo môi trường V5, Xác nhận V5.1 và V6 |
 | Kho học liệu dùng chung | V6.1 | Nâng DB V6, Giữ đáp án theo phiên bản, Bảo vệ bản công khai, Kiểm tra gỡ nội dung |
-| CMS Lingo Studio | V6.1 | Tạo nháp song ngữ, Soạn lời thoại, Duyệt kịch bản, Khôi phục bản trước |
-| Lingo Media và học theo tập | V6.1 | Hiển thị kịch bản, Đọc phụ đề hai ngôn ngữ, Đi từ tập vào bài, Xuất TXT và VTT |
+| CMS Zinlingo Studio | V6.1 | Tạo nháp song ngữ, Soạn lời thoại, Duyệt kịch bản, Khôi phục bản trước |
+| Zinlingo Media và học theo tập | V6.1 | Hiển thị kịch bản, Đọc phụ đề hai ngôn ngữ, Đi từ tập vào bài, Xuất TXT và VTT |
 | Jira và quy trình phát hành | V6.1 | Kiểm tra cây Jira, Thử nhập Jira, Xuất bản GitHub, Chuẩn bị CI |
 | Tài khoản học viên | V7.0 | Xác thực email, Đặt lại mật khẩu, Liên kết Google, Đồng bộ học thử |
 | Trung tâm tám kỹ năng | V7.0 | Chọn kỹ năng, Tiếp tục gần nhất, Lọc khóa theo mục tiêu, Gợi ý mục tiêu ngày |
@@ -42,7 +42,7 @@
 | Độ tin cậy hệ thống | V11 | Phục hồi PostgreSQL, Kiểm thử tải, Cảnh báo hàng đợi, Rollback Kubernetes |
 | Quyền riêng tư và truy cập | V11 | Xóa dữ liệu cá nhân, Xuất dữ liệu cá nhân, Phân quyền biên tập, Kiểm tra nhật ký |
 | Ứng dụng di động và PWA | V12 | Cài PWA, Tải gói học, Đồng bộ lượt học, Kiểm tra khả năng tiếp cận |
-| Nhận diện Lingo và giao diện dùng chung | V6.2 | Dùng cùng nhận diện trên Web và Studio, Chuẩn hóa thẻ và tiêu đề, Kiểm tra ba chế độ màu, Điều hướng bằng bàn phím |
-| Khám phá Lingo trước đăng ký | V6.2 | Học thử ngay trên trang chủ, Thử sức với sáu câu, Khám phá nội dung, Đọc hướng dẫn và đăng ký |
+| Nhận diện Zinlingo và giao diện dùng chung | V6.2 | Dùng cùng nhận diện trên Web và Studio, Chuẩn hóa thẻ và tiêu đề, Kiểm tra ba chế độ màu, Điều hướng bằng bàn phím |
+| Khám phá Zinlingo trước đăng ký | V6.2 | Học thử ngay trên trang chủ, Thử sức với sáu câu, Khám phá nội dung, Đọc hướng dẫn và đăng ký |
 | Theo dõi và tiếp tục học | V6.2 | Tiếp tục đúng bài đang học, Đếm bài hoàn tất, Xem mục tiêu và lịch sử tuần, Ôn thẻ đến hạn |
 | Nghiệm thu V6.2 | V6.2 | Kiểm thử màn hình nhỏ, Kiểm thử phân tách phiên, Kiểm thử phục hồi lỗi, Kiểm tra tệp nhập Jira |

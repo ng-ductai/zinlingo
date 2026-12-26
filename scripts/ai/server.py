@@ -1,4 +1,4 @@
-"""Local read-only MCP tools for one Lingo checkout."""
+"""Local read-only MCP tools for one Zinlingo checkout."""
 from pathlib import Path
 import re, subprocess, sys
 from mcp.server.fastmcp import FastMCP

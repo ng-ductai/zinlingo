@@ -1,6 +1,6 @@
 apiVersion: 1
 providers:
-  - name: Lingo
+  - name: Zinlingo
     type: file
     options:
       path: /etc/dashboards

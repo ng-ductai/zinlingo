@@ -9,12 +9,12 @@ Nâng DB V6|Chạy migration trên bản sao có lượt học dở|18 bản đ�
 Giữ đáp án theo phiên bản|Tra editionId của lượt trước khi chấm|Đổi đáp án bản mới vẫn chấm lượt cũ theo bản gốc|Gửi bản cũ khi bắt đầu lượt mới
 Bảo vệ bản công khai|Ràng buộc duy nhất theo mã bài đang active|Hai lần xuất bản đồng thời chỉ một lần thành công|Gửi hai request cùng version
 Kiểm tra gỡ nội dung|Ngừng liệt kê bản đã gỡ và giữ ảnh chụp lượt cũ|Bài biến mất trên cả hai danh mục, lịch sử còn đọc được|Tiếp tục lượt trước khi gỡ
-6.1|studio|CMS Lingo Studio|Biên tập viên|admin|POST /admin/studio|Content, ContentEvent|library|High
+6.1|studio|CMS Zinlingo Studio|Biên tập viên|admin|POST /admin/studio|Content, ContentEvent|library|High
 Tạo nháp song ngữ|Gắn mã cố định, cấp độ, hai bộ đáp án và nguồn|Lưu được bản có một đáp án đúng mỗi nhóm|Hai lựa chọn giống nhau
 Soạn lời thoại|Thêm vai, mốc ms và hai ngôn ngữ cho từng dòng|Mốc đầu bằng 0, các dòng sau tăng dần|Gửi hai câu cùng mốc
 Duyệt kịch bản|Gửi duyệt, trả lại hoặc công bố bằng quyền admin|Từ chối đăng thẳng bản nháp, lưu người thao tác|Học viên gọi API phát hành
 Khôi phục bản trước|Nạp dữ liệu phiên bản cũ thành bản sửa|Sau khi duyệt tạo edition mới, bản cũ bất biến|Sửa trên tab đã lỗi thời
-6.1|media|Lingo Media và học theo tập|Học viên|frontend|GET /media|Edition|studio|High
+6.1|media|Zinlingo Media và học theo tập|Học viên|frontend|GET /media|Edition|studio|High
 Hiển thị kịch bản|Đọc dữ liệu công bố có cờ Media|Danh sách chỉ có bản đang hoạt động và không lộ quyền nguồn|Tắt cờ Media rồi xuất bản lại
 Đọc phụ đề hai ngôn ngữ|Bật tắt tiếng Việt theo từng phiên|Ẩn dịch vẫn giữ văn bản tiếng Anh và mốc giờ|Kiểm tra tập một câu trên màn nhỏ
 Đi từ tập vào bài|Chuyển mã tập đến Giáo trình và kiểm tra phiên|Chọn đúng bài hoặc tiếp tục lượt dở khi có tài khoản|Khách đăng nhập trước khi học
@@ -199,12 +199,12 @@ Cài PWA|Cấu hình manifest và trang dự phòng|Mở được bài đã ch�
 Tải gói học|Kiểm tra checksum và dung lượng khả dụng|Bản lỗi không ghi đè gói trước|Mất mạng khi đang tải
 Đồng bộ lượt học|Gắn ID ổn định và edition khi gửi lại|Không nhân đôi tiến độ trên hai máy|Bản bài đã được sửa trên server
 Kiểm tra khả năng tiếp cận|Thử 390px, trình đọc màn hình và bàn phím|Hoàn thành một bài không cần chuột|Cỡ chữ tăng gấp đôi
-6.2|design62|Nhận diện Lingo và giao diện dùng chung|Nhà thiết kế|frontend|UI|Không đổi|release|High
-Dùng cùng nhận diện trên Web và Studio|Dùng SVG của Logo trong gói UI|Tên Lingo đọc được và biểu tượng không lặp lời đọc|Tắt tải ảnh ngoài
+6.2|design62|Nhận diện Zinlingo và giao diện dùng chung|Nhà thiết kế|frontend|UI|Không đổi|release|High
+Dùng cùng nhận diện trên Web và Studio|Dùng SVG của Logo trong gói UI|Tên Zinlingo đọc được và biểu tượng không lặp lời đọc|Tắt tải ảnh ngoài
 Chuẩn hóa thẻ và tiêu đề|Áp dụng token display, surface-radius và space-section|Thẻ có cùng bo góc ở trang chủ và trang cá nhân|Phóng to 200%
 Kiểm tra ba chế độ màu|So sánh light, dark và system|Chữ trên nền mint và hộp thoại đều dễ đọc|Đổi giao diện khi đang làm bài
 Điều hướng bằng bàn phím|Kiểm tra focus-visible và thứ tự Tab|Dùng được nút chính và đóng hộp thoại bằng Escape|Chuyển ngôn ngữ giữa phiên
-6.2|landing62|Khám phá Lingo trước đăng ký|Khách truy cập|frontend|GET academy và POST academy/placement|Không đổi|design62|High
+6.2|landing62|Khám phá Zinlingo trước đăng ký|Khách truy cập|frontend|GET academy và POST academy/placement|Không đổi|design62|High
 Học thử ngay trên trang chủ|Mở phiên thẻ từ từ nút chính|Lật và tự đánh giá thẻ đầu tiên được|Kho từ tạm mất kết nối
 Thử sức với sáu câu|Gửi câu trả lời theo thứ tự và hiển thị gợi ý trình độ|Kết quả hiện số đúng và cấp độ kèm lưu ý|Nhấn liên tiếp ở câu cuối
 Khám phá nội dung|Liên kết khóa học, podcast và gói học|Mỗi nút mở đúng trang và về đầu trang|Quay về sau khi chọn chủ đề

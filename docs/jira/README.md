@@ -1,8 +1,10 @@
-# Nhập backlog Lingo V6.2
+# Nhập backlog Zinlingo V6.2
 
-Dự án đích dự kiến là LINGO trên ngductai.atlassian.net. Chưa gửi dữ liệu lên Jira. Không sửa LINGO-1 đến LINGO-3. CSV không có cột Work item key và không cập nhật ticket có sẵn. Các số 61001–61396 là tham chiếu tạm trong lần nhập.
+Tên hiển thị đề xuất là **Zinlingo**. Giữ nguyên Jira key **LINGO** trên ngductai.atlassian.net. Chưa gửi dữ liệu lên Jira. Không sửa LINGO-1 đến LINGO-3. CSV không có cột Work item key và không cập nhật ticket có sẵn. Các số 61001–61396 là tham chiếu tạm trong lần nhập.
 
 Nếu đã nhập đủ 360 mục V6.1, chỉ dùng import/06-ui-v62.csv. Kiểm tra bằng `project = LINGO AND labels = "lingo-v6-2"` trước khi nhập để tránh trùng. Các nhóm S41–S44 được nối cuối để giữ ID, có thể ưu tiên trước V7.
+
+Nếu đã nhập 396 mục, không nhập lại CSV. Đổi tên hiển thị trong Details, giữ Space key LINGO. Đối chiếu mã B trong Description với ticket thực tế trước khi cập nhật Summary và Description. Không dùng số tham chiếu CSV làm số ticket.
 
 ## Hai cách nhập loại trừ nhau
 

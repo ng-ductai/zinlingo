@@ -5,7 +5,7 @@
 - Tra được BillingService, không có .env trong index
 - Giữ đủ 79 ID cũ trong bảng đối chiếu và 18 bài mẫu
 
-Tham chiếu B61001 · Lingo V6.1 · S01 · architect
+Tham chiếu B61001 · Zinlingo V6.1 · S01 · architect
 Phụ thuộc nghiệp vụ Không có
 Vùng mã docs/adr
 Giao diện liên quan GET /ready
@@ -25,7 +25,7 @@ Ghi rõ nguồn SQLite nào chưa chuyển, không giả định đã nhập.
 Ca cần kiểm tra thêm
 Tạo hồ sơ trùng tên trên hai DB.
 
-Tham chiếu B61002 · Lingo V6.1 · S01 · qa
+Tham chiếu B61002 · Zinlingo V6.1 · S01 · qa
 Phụ thuộc nghiệp vụ Không có
 Vùng mã tests/integration
 Giao diện liên quan GET /ready
@@ -40,7 +40,7 @@ Hoàn tất khi có bằng chứng kiểm thử gắn với revision, đã rà s
 3. Tạo hồ sơ trùng tên trên hai DB. Đối chiếu quy tắc của B61002, ghi nhận sai lệch và kiểm tra dữ liệu của tài khoản khác không đổi.
 4. Đính kèm kết quả đã ẩn thông tin cá nhân.
 
-Tham chiếu B61003 · Lingo V6.1 · S01 · qa
+Tham chiếu B61003 · Zinlingo V6.1 · S01 · qa
 Phụ thuộc nghiệp vụ B61002
 Vùng mã tests/integration
 Giao diện liên quan GET /ready
@@ -60,7 +60,7 @@ Hai profile render được, chế độ off từ chối đơn.
 Ca cần kiểm tra thêm
 Duyệt đơn bằng tài khoản học viên.
 
-Tham chiếu B61004 · Lingo V6.1 · S01 · qa
+Tham chiếu B61004 · Zinlingo V6.1 · S01 · qa
 Phụ thuộc nghiệp vụ Không có
 Vùng mã tests/integration
 Giao diện liên quan GET /ready
@@ -75,7 +75,7 @@ Hoàn tất khi có bằng chứng kiểm thử gắn với revision, đã rà s
 3. Duyệt đơn bằng tài khoản học viên. Đối chiếu quy tắc của B61004, ghi nhận sai lệch và kiểm tra dữ liệu của tài khoản khác không đổi.
 4. Đính kèm kết quả đã ẩn thông tin cá nhân.
 
-Tham chiếu B61005 · Lingo V6.1 · S01 · qa
+Tham chiếu B61005 · Zinlingo V6.1 · S01 · qa
 Phụ thuộc nghiệp vụ B61004
 Vùng mã tests/integration
 Giao diện liên quan GET /ready
@@ -95,7 +95,7 @@ Tra được BillingService, không có .env trong index.
 Ca cần kiểm tra thêm
 Xóa cache rồi lập lại chỉ mục.
 
-Tham chiếu B61006 · Lingo V6.1 · S01 · qa
+Tham chiếu B61006 · Zinlingo V6.1 · S01 · qa
 Phụ thuộc nghiệp vụ Không có
 Vùng mã tests/integration
 Giao diện liên quan GET /ready
@@ -110,7 +110,7 @@ Hoàn tất khi có bằng chứng kiểm thử gắn với revision, đã rà s
 3. Xóa cache rồi lập lại chỉ mục. Đối chiếu quy tắc của B61006, ghi nhận sai lệch và kiểm tra dữ liệu của tài khoản khác không đổi.
 4. Đính kèm kết quả đã ẩn thông tin cá nhân.
 
-Tham chiếu B61007 · Lingo V6.1 · S01 · qa
+Tham chiếu B61007 · Zinlingo V6.1 · S01 · qa
 Phụ thuộc nghiệp vụ B61006
 Vùng mã tests/integration
 Giao diện liên quan GET /ready
@@ -130,7 +130,7 @@ Giữ đủ 79 ID cũ trong bảng đối chiếu và 18 bài mẫu.
 Ca cần kiểm tra thêm
 Mở lại một lượt học dở V6.
 
-Tham chiếu B61008 · Lingo V6.1 · S01 · qa
+Tham chiếu B61008 · Zinlingo V6.1 · S01 · qa
 Phụ thuộc nghiệp vụ Không có
 Vùng mã tests/integration
 Giao diện liên quan GET /ready
@@ -145,7 +145,7 @@ Hoàn tất khi có bằng chứng kiểm thử gắn với revision, đã rà s
 3. Mở lại một lượt học dở V6. Đối chiếu quy tắc của B61008, ghi nhận sai lệch và kiểm tra dữ liệu của tài khoản khác không đổi.
 4. Đính kèm kết quả đã ẩn thông tin cá nhân.
 
-Tham chiếu B61009 · Lingo V6.1 · S01 · qa
+Tham chiếu B61009 · Zinlingo V6.1 · S01 · qa
 Phụ thuộc nghiệp vụ B61008
 Vùng mã tests/integration
 Giao diện liên quan GET /ready

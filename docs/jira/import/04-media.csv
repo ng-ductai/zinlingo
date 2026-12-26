@@ -5,7 +5,7 @@
 - Hai bản không phát chồng nhau
 - Không tải lại được sau xóa
 
-Tham chiếu B61181 · Lingo V7.5 · S21 · architect
+Tham chiếu B61181 · Zinlingo V7.5 · S21 · architect
 Phụ thuộc nghiệp vụ B61118
 Vùng mã docs/adr
 Giao diện liên quan POST /recordings
@@ -25,7 +25,7 @@ Từ chối vẫn nghe được câu mẫu.
 Ca cần kiểm tra thêm
 Thiết bị thiếu micro.
 
-Tham chiếu B61182 · Lingo V7.5 · S21 · frontend
+Tham chiếu B61182 · Zinlingo V7.5 · S21 · frontend
 Phụ thuộc nghiệp vụ B61118
 Vùng mã apps/web/src/features
 Giao diện liên quan POST /recordings
@@ -40,7 +40,7 @@ Hoàn tất khi có bằng chứng kiểm thử gắn với revision, đã rà s
 3. Thiết bị thiếu micro. Đối chiếu quy tắc của B61182, ghi nhận sai lệch và kiểm tra dữ liệu của tài khoản khác không đổi.
 4. Đính kèm kết quả đã ẩn thông tin cá nhân.
 
-Tham chiếu B61183 · Lingo V7.5 · S21 · qa
+Tham chiếu B61183 · Zinlingo V7.5 · S21 · qa
 Phụ thuộc nghiệp vụ B61182
 Vùng mã tests/integration
 Giao diện liên quan POST /recordings
@@ -60,7 +60,7 @@ Tiêu chí nghiệm thu
 Ca cần kiểm tra thêm
 Đổi vai giữa bài.
 
-Tham chiếu B61184 · Lingo V7.5 · S21 · frontend
+Tham chiếu B61184 · Zinlingo V7.5 · S21 · frontend
 Phụ thuộc nghiệp vụ B61118
 Vùng mã apps/web/src/features
 Giao diện liên quan POST /recordings
@@ -75,7 +75,7 @@ Hoàn tất khi có bằng chứng kiểm thử gắn với revision, đã rà s
 3. Đổi vai giữa bài. Đối chiếu quy tắc của B61184, ghi nhận sai lệch và kiểm tra dữ liệu của tài khoản khác không đổi.
 4. Đính kèm kết quả đã ẩn thông tin cá nhân.
 
-Tham chiếu B61185 · Lingo V7.5 · S21 · qa
+Tham chiếu B61185 · Zinlingo V7.5 · S21 · qa
 Phụ thuộc nghiệp vụ B61184
 Vùng mã tests/integration
 Giao diện liên quan POST /recordings
@@ -95,7 +95,7 @@ Hai bản không phát chồng nhau.
 Ca cần kiểm tra thêm
 Rời trang khi đang thu.
 
-Tham chiếu B61186 · Lingo V7.5 · S21 · frontend
+Tham chiếu B61186 · Zinlingo V7.5 · S21 · frontend
 Phụ thuộc nghiệp vụ B61118
 Vùng mã apps/web/src/features
 Giao diện liên quan POST /recordings
@@ -110,7 +110,7 @@ Hoàn tất khi có bằng chứng kiểm thử gắn với revision, đã rà s
 3. Rời trang khi đang thu. Đối chiếu quy tắc của B61186, ghi nhận sai lệch và kiểm tra dữ liệu của tài khoản khác không đổi.
 4. Đính kèm kết quả đã ẩn thông tin cá nhân.
 
-Tham chiếu B61187 · Lingo V7.5 · S21 · qa
+Tham chiếu B61187 · Zinlingo V7.5 · S21 · qa
 Phụ thuộc nghiệp vụ B61186
 Vùng mã tests/integration
 Giao diện liên quan POST /recordings
@@ -130,7 +130,7 @@ Không tải lại được sau xóa.
 Ca cần kiểm tra thêm
 Yêu cầu xóa khi đang xử lý.
 
-Tham chiếu B61188 · Lingo V7.5 · S21 · frontend
+Tham chiếu B61188 · Zinlingo V7.5 · S21 · frontend
 Phụ thuộc nghiệp vụ B61118
 Vùng mã apps/web/src/features
 Giao diện liên quan POST /recordings
@@ -145,7 +145,7 @@ Hoàn tất khi có bằng chứng kiểm thử gắn với revision, đã rà s
 3. Yêu cầu xóa khi đang xử lý. Đối chiếu quy tắc của B61188, ghi nhận sai lệch và kiểm tra dữ liệu của tài khoản khác không đổi.
 4. Đính kèm kết quả đã ẩn thông tin cá nhân.
 
-Tham chiếu B61189 · Lingo V7.5 · S21 · qa
+Tham chiếu B61189 · Zinlingo V7.5 · S21 · qa
 Phụ thuộc nghiệp vụ B61188
 Vùng mã tests/integration
 Giao diện liên quan POST /recordings
@@ -160,7 +160,7 @@ Hoàn tất khi có bằng chứng kiểm thử gắn với revision, đã rà s
 - Không chấp nhận điểm client gửi
 - Chỉ hiện đáp án sau khi nộp
 
-Tham chiếu B61190 · Lingo V7.5 · S22 · architect
+Tham chiếu B61190 · Zinlingo V7.5 · S22 · architect
 Phụ thuộc nghiệp vụ B61109
 Vùng mã docs/adr
 Giao diện liên quan POST /exams/{id}/submit
@@ -180,7 +180,7 @@ Mở chú giải không làm mất vị trí đọc.
 Ca cần kiểm tra thêm
 Bài dài trên thiết bị nhỏ.
 
-Tham chiếu B61191 · Lingo V7.5 · S22 · backend
+Tham chiếu B61191 · Zinlingo V7.5 · S22 · backend
 Phụ thuộc nghiệp vụ B61109
 Vùng mã apps/api/src/modules
 Giao diện liên quan POST /exams/{id}/submit
@@ -195,7 +195,7 @@ Hoàn tất khi có bằng chứng kiểm thử gắn với revision, đã rà s
 3. Bài dài trên thiết bị nhỏ. Đối chiếu quy tắc của B61191, ghi nhận sai lệch và kiểm tra dữ liệu của tài khoản khác không đổi.
 4. Đính kèm kết quả đã ẩn thông tin cá nhân.
 
-Tham chiếu B61192 · Lingo V7.5 · S22 · qa
+Tham chiếu B61192 · Zinlingo V7.5 · S22 · qa
 Phụ thuộc nghiệp vụ B61191
 Vùng mã tests/integration
 Giao diện liên quan POST /exams/{id}/submit
@@ -215,7 +215,7 @@ Tiêu chí nghiệm thu
 Ca cần kiểm tra thêm
 Kho thiếu câu phù hợp.
 
-Tham chiếu B61193 · Lingo V7.5 · S22 · backend
+Tham chiếu B61193 · Zinlingo V7.5 · S22 · backend
 Phụ thuộc nghiệp vụ B61109
 Vùng mã apps/api/src/modules
 Giao diện liên quan POST /exams/{id}/submit
@@ -230,7 +230,7 @@ Hoàn tất khi có bằng chứng kiểm thử gắn với revision, đã rà s
 3. Kho thiếu câu phù hợp. Đối chiếu quy tắc của B61193, ghi nhận sai lệch và kiểm tra dữ liệu của tài khoản khác không đổi.
 4. Đính kèm kết quả đã ẩn thông tin cá nhân.
 
-Tham chiếu B61194 · Lingo V7.5 · S22 · qa
+Tham chiếu B61194 · Zinlingo V7.5 · S22 · qa
 Phụ thuộc nghiệp vụ B61193
 Vùng mã tests/integration
 Giao diện liên quan POST /exams/{id}/submit
@@ -250,7 +250,7 @@ Không chấp nhận điểm client gửi.
 Ca cần kiểm tra thêm
 Hai lần nộp đồng thời.
 
-Tham chiếu B61195 · Lingo V7.5 · S22 · backend
+Tham chiếu B61195 · Zinlingo V7.5 · S22 · backend
 Phụ thuộc nghiệp vụ B61109
 Vùng mã apps/api/src/modules
 Giao diện liên quan POST /exams/{id}/submit
@@ -265,7 +265,7 @@ Hoàn tất khi có bằng chứng kiểm thử gắn với revision, đã rà s
 3. Hai lần nộp đồng thời. Đối chiếu quy tắc của B61195, ghi nhận sai lệch và kiểm tra dữ liệu của tài khoản khác không đổi.
 4. Đính kèm kết quả đã ẩn thông tin cá nhân.
 
-Tham chiếu B61196 · Lingo V7.5 · S22 · qa
+Tham chiếu B61196 · Zinlingo V7.5 · S22 · qa
 Phụ thuộc nghiệp vụ B61195
 Vùng mã tests/integration
 Giao diện liên quan POST /exams/{id}/submit
@@ -285,7 +285,7 @@ Chỉ hiện đáp án sau khi nộp.
 Ca cần kiểm tra thêm
 Người khác truy cập kết quả.
 
-Tham chiếu B61197 · Lingo V7.5 · S22 · backend
+Tham chiếu B61197 · Zinlingo V7.5 · S22 · backend
 Phụ thuộc nghiệp vụ B61109
 Vùng mã apps/api/src/modules
 Giao diện liên quan POST /exams/{id}/submit
@@ -300,7 +300,7 @@ Hoàn tất khi có bằng chứng kiểm thử gắn với revision, đã rà s
 3. Người khác truy cập kết quả. Đối chiếu quy tắc của B61197, ghi nhận sai lệch và kiểm tra dữ liệu của tài khoản khác không đổi.
 4. Đính kèm kết quả đã ẩn thông tin cá nhân.
 
-Tham chiếu B61198 · Lingo V7.5 · S22 · qa
+Tham chiếu B61198 · Zinlingo V7.5 · S22 · qa
 Phụ thuộc nghiệp vụ B61197
 Vùng mã tests/integration
 Giao diện liên quan POST /exams/{id}/submit
@@ -315,7 +315,7 @@ Hoàn tất khi có bằng chứng kiểm thử gắn với revision, đã rà s
 - Chỉ có lỗi của đúng tài khoản
 - Vẫn tra được lịch sử cũ
 
-Tham chiếu B61199 · Lingo V7.6 · S23 · architect
+Tham chiếu B61199 · Zinlingo V7.6 · S23 · architect
 Phụ thuộc nghiệp vụ B61109
 Vùng mã docs/adr
 Giao diện liên quan GET /mistakes
@@ -335,7 +335,7 @@ Truy ngược được nguồn và câu sai.
 Ca cần kiểm tra thêm
 Gửi cùng một sự kiện hai lần.
 
-Tham chiếu B61200 · Lingo V7.6 · S23 · backend
+Tham chiếu B61200 · Zinlingo V7.6 · S23 · backend
 Phụ thuộc nghiệp vụ B61109
 Vùng mã apps/api/src/modules
 Giao diện liên quan GET /mistakes
@@ -350,7 +350,7 @@ Hoàn tất khi có bằng chứng kiểm thử gắn với revision, đã rà s
 3. Gửi cùng một sự kiện hai lần. Đối chiếu quy tắc của B61200, ghi nhận sai lệch và kiểm tra dữ liệu của tài khoản khác không đổi.
 4. Đính kèm kết quả đã ẩn thông tin cá nhân.
 
-Tham chiếu B61201 · Lingo V7.6 · S23 · qa
+Tham chiếu B61201 · Zinlingo V7.6 · S23 · qa
 Phụ thuộc nghiệp vụ B61200
 Vùng mã tests/integration
 Giao diện liên quan GET /mistakes
@@ -370,7 +370,7 @@ Hiển thị tần suất và lần gần nhất.
 Ca cần kiểm tra thêm
 Hai loại lỗi cùng từ.
 
-Tham chiếu B61202 · Lingo V7.6 · S23 · backend
+Tham chiếu B61202 · Zinlingo V7.6 · S23 · backend
 Phụ thuộc nghiệp vụ B61109
 Vùng mã apps/api/src/modules
 Giao diện liên quan GET /mistakes
@@ -385,7 +385,7 @@ Hoàn tất khi có bằng chứng kiểm thử gắn với revision, đã rà s
 3. Hai loại lỗi cùng từ. Đối chiếu quy tắc của B61202, ghi nhận sai lệch và kiểm tra dữ liệu của tài khoản khác không đổi.
 4. Đính kèm kết quả đã ẩn thông tin cá nhân.
 
-Tham chiếu B61203 · Lingo V7.6 · S23 · qa
+Tham chiếu B61203 · Zinlingo V7.6 · S23 · qa
 Phụ thuộc nghiệp vụ B61202
 Vùng mã tests/integration
 Giao diện liên quan GET /mistakes
@@ -405,7 +405,7 @@ Chỉ có lỗi của đúng tài khoản.
 Ca cần kiểm tra thêm
 Lỗi tham chiếu bài bị ẩn.
 
-Tham chiếu B61204 · Lingo V7.6 · S23 · backend
+Tham chiếu B61204 · Zinlingo V7.6 · S23 · backend
 Phụ thuộc nghiệp vụ B61109
 Vùng mã apps/api/src/modules
 Giao diện liên quan GET /mistakes
@@ -420,7 +420,7 @@ Hoàn tất khi có bằng chứng kiểm thử gắn với revision, đã rà s
 3. Lỗi tham chiếu bài bị ẩn. Đối chiếu quy tắc của B61204, ghi nhận sai lệch và kiểm tra dữ liệu của tài khoản khác không đổi.
 4. Đính kèm kết quả đã ẩn thông tin cá nhân.
 
-Tham chiếu B61205 · Lingo V7.6 · S23 · qa
+Tham chiếu B61205 · Zinlingo V7.6 · S23 · qa
 Phụ thuộc nghiệp vụ B61204
 Vùng mã tests/integration
 Giao diện liên quan GET /mistakes
@@ -440,7 +440,7 @@ Vẫn tra được lịch sử cũ.
 Ca cần kiểm tra thêm
 Đúng sau khi xem gợi ý.
 
-Tham chiếu B61206 · Lingo V7.6 · S23 · backend
+Tham chiếu B61206 · Zinlingo V7.6 · S23 · backend
 Phụ thuộc nghiệp vụ B61109
 Vùng mã apps/api/src/modules
 Giao diện liên quan GET /mistakes
@@ -455,7 +455,7 @@ Hoàn tất khi có bằng chứng kiểm thử gắn với revision, đã rà s
 3. Đúng sau khi xem gợi ý. Đối chiếu quy tắc của B61206, ghi nhận sai lệch và kiểm tra dữ liệu của tài khoản khác không đổi.
 4. Đính kèm kết quả đã ẩn thông tin cá nhân.
 
-Tham chiếu B61207 · Lingo V7.6 · S23 · qa
+Tham chiếu B61207 · Zinlingo V7.6 · S23 · qa
 Phụ thuộc nghiệp vụ B61206
 Vùng mã tests/integration
 Giao diện liên quan GET /mistakes
@@ -470,7 +470,7 @@ Hoàn tất khi có bằng chứng kiểm thử gắn với revision, đã rà s
 - Phần đã làm được giữ nguyên
 - Tổng thời lượng không tính thời gian nghỉ
 
-Tham chiếu B61208 · Lingo V7.6 · S24 · architect
+Tham chiếu B61208 · Zinlingo V7.6 · S24 · architect
 Phụ thuộc nghiệp vụ B61199, B61154
 Vùng mã docs/adr
 Giao diện liên quan GET /review/today
@@ -490,7 +490,7 @@ Không vượt ngân sách phút đã chọn.
 Ca cần kiểm tra thêm
 Chỉ có năm phút.
 
-Tham chiếu B61209 · Lingo V7.6 · S24 · backend
+Tham chiếu B61209 · Zinlingo V7.6 · S24 · backend
 Phụ thuộc nghiệp vụ B61199, B61154
 Vùng mã apps/api/src/modules
 Giao diện liên quan GET /review/today
@@ -505,7 +505,7 @@ Hoàn tất khi có bằng chứng kiểm thử gắn với revision, đã rà s
 3. Chỉ có năm phút. Đối chiếu quy tắc của B61209, ghi nhận sai lệch và kiểm tra dữ liệu của tài khoản khác không đổi.
 4. Đính kèm kết quả đã ẩn thông tin cá nhân.
 
-Tham chiếu B61210 · Lingo V7.6 · S24 · qa
+Tham chiếu B61210 · Zinlingo V7.6 · S24 · qa
 Phụ thuộc nghiệp vụ B61209
 Vùng mã tests/integration
 Giao diện liên quan GET /review/today
@@ -525,7 +525,7 @@ Mục đã hoàn thành không lặp trong cùng lịch.
 Ca cần kiểm tra thêm
 Hàng đợi quá hạn rất dài.
 
-Tham chiếu B61211 · Lingo V7.6 · S24 · backend
+Tham chiếu B61211 · Zinlingo V7.6 · S24 · backend
 Phụ thuộc nghiệp vụ B61199, B61154
 Vùng mã apps/api/src/modules
 Giao diện liên quan GET /review/today
@@ -540,7 +540,7 @@ Hoàn tất khi có bằng chứng kiểm thử gắn với revision, đã rà s
 3. Hàng đợi quá hạn rất dài. Đối chiếu quy tắc của B61211, ghi nhận sai lệch và kiểm tra dữ liệu của tài khoản khác không đổi.
 4. Đính kèm kết quả đã ẩn thông tin cá nhân.
 
-Tham chiếu B61212 · Lingo V7.6 · S24 · qa
+Tham chiếu B61212 · Zinlingo V7.6 · S24 · qa
 Phụ thuộc nghiệp vụ B61211
 Vùng mã tests/integration
 Giao diện liên quan GET /review/today
@@ -560,7 +560,7 @@ Phần đã làm được giữ nguyên.
 Ca cần kiểm tra thêm
 Giảm mục tiêu xuống dưới thời gian đã học.
 
-Tham chiếu B61213 · Lingo V7.6 · S24 · backend
+Tham chiếu B61213 · Zinlingo V7.6 · S24 · backend
 Phụ thuộc nghiệp vụ B61199, B61154
 Vùng mã apps/api/src/modules
 Giao diện liên quan GET /review/today
@@ -575,7 +575,7 @@ Hoàn tất khi có bằng chứng kiểm thử gắn với revision, đã rà s
 3. Giảm mục tiêu xuống dưới thời gian đã học. Đối chiếu quy tắc của B61213, ghi nhận sai lệch và kiểm tra dữ liệu của tài khoản khác không đổi.
 4. Đính kèm kết quả đã ẩn thông tin cá nhân.
 
-Tham chiếu B61214 · Lingo V7.6 · S24 · qa
+Tham chiếu B61214 · Zinlingo V7.6 · S24 · qa
 Phụ thuộc nghiệp vụ B61213
 Vùng mã tests/integration
 Giao diện liên quan GET /review/today
@@ -595,7 +595,7 @@ Tổng thời lượng không tính thời gian nghỉ.
 Ca cần kiểm tra thêm
 Đóng tab trước khi lưu.
 
-Tham chiếu B61215 · Lingo V7.6 · S24 · backend
+Tham chiếu B61215 · Zinlingo V7.6 · S24 · backend
 Phụ thuộc nghiệp vụ B61199, B61154
 Vùng mã apps/api/src/modules
 Giao diện liên quan GET /review/today
@@ -610,7 +610,7 @@ Hoàn tất khi có bằng chứng kiểm thử gắn với revision, đã rà s
 3. Đóng tab trước khi lưu. Đối chiếu quy tắc của B61215, ghi nhận sai lệch và kiểm tra dữ liệu của tài khoản khác không đổi.
 4. Đính kèm kết quả đã ẩn thông tin cá nhân.
 
-Tham chiếu B61216 · Lingo V7.6 · S24 · qa
+Tham chiếu B61216 · Zinlingo V7.6 · S24 · qa
 Phụ thuộc nghiệp vụ B61215
 Vùng mã tests/integration
 Giao diện liên quan GET /review/today
@@ -625,7 +625,7 @@ Hoàn tất khi có bằng chứng kiểm thử gắn với revision, đã rà s
 - Tắt tham gia loại tên khỏi kết quả công khai
 - Ngoài top vẫn thấy hạng bản thân
 
-Tham chiếu B61217 · Lingo V7.7 · S25 · architect
+Tham chiếu B61217 · Zinlingo V7.7 · S25 · architect
 Phụ thuộc nghiệp vụ B61208
 Vùng mã docs/adr
 Giao diện liên quan GET /leaderboards
@@ -645,7 +645,7 @@ Hai thiết bị học đồng thời không nhân đôi phút.
 Ca cần kiểm tra thêm
 Tab nền không hoạt động.
 
-Tham chiếu B61218 · Lingo V7.7 · S25 · backend
+Tham chiếu B61218 · Zinlingo V7.7 · S25 · backend
 Phụ thuộc nghiệp vụ B61208
 Vùng mã apps/api/src/modules
 Giao diện liên quan GET /leaderboards
@@ -660,7 +660,7 @@ Hoàn tất khi có bằng chứng kiểm thử gắn với revision, đã rà s
 3. Tab nền không hoạt động. Đối chiếu quy tắc của B61218, ghi nhận sai lệch và kiểm tra dữ liệu của tài khoản khác không đổi.
 4. Đính kèm kết quả đã ẩn thông tin cá nhân.
 
-Tham chiếu B61219 · Lingo V7.7 · S25 · qa
+Tham chiếu B61219 · Zinlingo V7.7 · S25 · qa
 Phụ thuộc nghiệp vụ B61218
 Vùng mã tests/integration
 Giao diện liên quan GET /leaderboards
@@ -680,7 +680,7 @@ Có thứ tự ổn định khi bằng điểm.
 Ca cần kiểm tra thêm
 Hai người có cùng thời lượng.
 
-Tham chiếu B61220 · Lingo V7.7 · S25 · backend
+Tham chiếu B61220 · Zinlingo V7.7 · S25 · backend
 Phụ thuộc nghiệp vụ B61208
 Vùng mã apps/api/src/modules
 Giao diện liên quan GET /leaderboards
@@ -695,7 +695,7 @@ Hoàn tất khi có bằng chứng kiểm thử gắn với revision, đã rà s
 3. Hai người có cùng thời lượng. Đối chiếu quy tắc của B61220, ghi nhận sai lệch và kiểm tra dữ liệu của tài khoản khác không đổi.
 4. Đính kèm kết quả đã ẩn thông tin cá nhân.
 
-Tham chiếu B61221 · Lingo V7.7 · S25 · qa
+Tham chiếu B61221 · Zinlingo V7.7 · S25 · qa
 Phụ thuộc nghiệp vụ B61220
 Vùng mã tests/integration
 Giao diện liên quan GET /leaderboards
@@ -715,7 +715,7 @@ Tắt tham gia loại tên khỏi kết quả công khai.
 Ca cần kiểm tra thêm
 Gọi trực tiếp dữ liệu đã cache.
 
-Tham chiếu B61222 · Lingo V7.7 · S25 · backend
+Tham chiếu B61222 · Zinlingo V7.7 · S25 · backend
 Phụ thuộc nghiệp vụ B61208
 Vùng mã apps/api/src/modules
 Giao diện liên quan GET /leaderboards
@@ -730,7 +730,7 @@ Hoàn tất khi có bằng chứng kiểm thử gắn với revision, đã rà s
 3. Gọi trực tiếp dữ liệu đã cache. Đối chiếu quy tắc của B61222, ghi nhận sai lệch và kiểm tra dữ liệu của tài khoản khác không đổi.
 4. Đính kèm kết quả đã ẩn thông tin cá nhân.
 
-Tham chiếu B61223 · Lingo V7.7 · S25 · qa
+Tham chiếu B61223 · Zinlingo V7.7 · S25 · qa
 Phụ thuộc nghiệp vụ B61222
 Vùng mã tests/integration
 Giao diện liên quan GET /leaderboards
@@ -750,7 +750,7 @@ Ngoài top vẫn thấy hạng bản thân.
 Ca cần kiểm tra thêm
 Học viên chưa tham gia.
 
-Tham chiếu B61224 · Lingo V7.7 · S25 · backend
+Tham chiếu B61224 · Zinlingo V7.7 · S25 · backend
 Phụ thuộc nghiệp vụ B61208
 Vùng mã apps/api/src/modules
 Giao diện liên quan GET /leaderboards
@@ -765,7 +765,7 @@ Hoàn tất khi có bằng chứng kiểm thử gắn với revision, đã rà s
 3. Học viên chưa tham gia. Đối chiếu quy tắc của B61224, ghi nhận sai lệch và kiểm tra dữ liệu của tài khoản khác không đổi.
 4. Đính kèm kết quả đã ẩn thông tin cá nhân.
 
-Tham chiếu B61225 · Lingo V7.7 · S25 · qa
+Tham chiếu B61225 · Zinlingo V7.7 · S25 · qa
 Phụ thuộc nghiệp vụ B61224
 Vùng mã tests/integration
 Giao diện liên quan GET /leaderboards
@@ -780,7 +780,7 @@ Hoàn tất khi có bằng chứng kiểm thử gắn với revision, đã rà s
 - Mỗi mốc chỉ cấp một lần
 - Sang tuần lưu lịch sử và đặt lại tiến độ
 
-Tham chiếu B61226 · Lingo V7.7 · S26 · architect
+Tham chiếu B61226 · Zinlingo V7.7 · S26 · architect
 Phụ thuộc nghiệp vụ B61217
 Vùng mã docs/adr
 Giao diện liên quan GET /rewards
@@ -800,7 +800,7 @@ Làm lại không nhận XP vô hạn.
 Ca cần kiểm tra thêm
 Hai phiên cùng hoàn thành.
 
-Tham chiếu B61227 · Lingo V7.7 · S26 · backend
+Tham chiếu B61227 · Zinlingo V7.7 · S26 · backend
 Phụ thuộc nghiệp vụ B61217
 Vùng mã apps/api/src/modules
 Giao diện liên quan GET /rewards
@@ -815,7 +815,7 @@ Hoàn tất khi có bằng chứng kiểm thử gắn với revision, đã rà s
 3. Hai phiên cùng hoàn thành. Đối chiếu quy tắc của B61227, ghi nhận sai lệch và kiểm tra dữ liệu của tài khoản khác không đổi.
 4. Đính kèm kết quả đã ẩn thông tin cá nhân.
 
-Tham chiếu B61228 · Lingo V7.7 · S26 · qa
+Tham chiếu B61228 · Zinlingo V7.7 · S26 · qa
 Phụ thuộc nghiệp vụ B61227
 Vùng mã tests/integration
 Giao diện liên quan GET /rewards
@@ -835,7 +835,7 @@ Không mất chuỗi khi đồng bộ muộn hợp lệ.
 Ca cần kiểm tra thêm
 Ngày cuối tháng.
 
-Tham chiếu B61229 · Lingo V7.7 · S26 · backend
+Tham chiếu B61229 · Zinlingo V7.7 · S26 · backend
 Phụ thuộc nghiệp vụ B61217
 Vùng mã apps/api/src/modules
 Giao diện liên quan GET /rewards
@@ -850,7 +850,7 @@ Hoàn tất khi có bằng chứng kiểm thử gắn với revision, đã rà s
 3. Ngày cuối tháng. Đối chiếu quy tắc của B61229, ghi nhận sai lệch và kiểm tra dữ liệu của tài khoản khác không đổi.
 4. Đính kèm kết quả đã ẩn thông tin cá nhân.
 
-Tham chiếu B61230 · Lingo V7.7 · S26 · qa
+Tham chiếu B61230 · Zinlingo V7.7 · S26 · qa
 Phụ thuộc nghiệp vụ B61229
 Vùng mã tests/integration
 Giao diện liên quan GET /rewards
@@ -870,7 +870,7 @@ Mỗi mốc chỉ cấp một lần.
 Ca cần kiểm tra thêm
 Sửa điều kiện sau khi cấp.
 
-Tham chiếu B61231 · Lingo V7.7 · S26 · backend
+Tham chiếu B61231 · Zinlingo V7.7 · S26 · backend
 Phụ thuộc nghiệp vụ B61217
 Vùng mã apps/api/src/modules
 Giao diện liên quan GET /rewards
@@ -885,7 +885,7 @@ Hoàn tất khi có bằng chứng kiểm thử gắn với revision, đã rà s
 3. Sửa điều kiện sau khi cấp. Đối chiếu quy tắc của B61231, ghi nhận sai lệch và kiểm tra dữ liệu của tài khoản khác không đổi.
 4. Đính kèm kết quả đã ẩn thông tin cá nhân.
 
-Tham chiếu B61232 · Lingo V7.7 · S26 · qa
+Tham chiếu B61232 · Zinlingo V7.7 · S26 · qa
 Phụ thuộc nghiệp vụ B61231
 Vùng mã tests/integration
 Giao diện liên quan GET /rewards
@@ -905,7 +905,7 @@ Sang tuần lưu lịch sử và đặt lại tiến độ.
 Ca cần kiểm tra thêm
 Người mới tham gia giữa tuần.
 
-Tham chiếu B61233 · Lingo V7.7 · S26 · backend
+Tham chiếu B61233 · Zinlingo V7.7 · S26 · backend
 Phụ thuộc nghiệp vụ B61217
 Vùng mã apps/api/src/modules
 Giao diện liên quan GET /rewards
@@ -920,7 +920,7 @@ Hoàn tất khi có bằng chứng kiểm thử gắn với revision, đã rà s
 3. Người mới tham gia giữa tuần. Đối chiếu quy tắc của B61233, ghi nhận sai lệch và kiểm tra dữ liệu của tài khoản khác không đổi.
 4. Đính kèm kết quả đã ẩn thông tin cá nhân.
 
-Tham chiếu B61234 · Lingo V7.7 · S26 · qa
+Tham chiếu B61234 · Zinlingo V7.7 · S26 · qa
 Phụ thuộc nghiệp vụ B61233
 Vùng mã tests/integration
 Giao diện liên quan GET /rewards
@@ -935,7 +935,7 @@ Hoàn tất khi có bằng chứng kiểm thử gắn với revision, đã rà s
 - Thiếu bản dịch hiển thị nhãn ngôn ngữ thật
 - Đồng bộ được trên thiết bị khác
 
-Tham chiếu B61235 · Lingo V7.8 · S27 · architect
+Tham chiếu B61235 · Zinlingo V7.8 · S27 · architect
 Phụ thuộc nghiệp vụ B61019
 Vùng mã docs/adr
 Giao diện liên quan POST /admin/articles
@@ -955,7 +955,7 @@ Xem trước giống trang công khai.
 Ca cần kiểm tra thêm
 Nội dung dán có mã nhúng lạ.
 
-Tham chiếu B61236 · Lingo V7.8 · S27 · admin
+Tham chiếu B61236 · Zinlingo V7.8 · S27 · admin
 Phụ thuộc nghiệp vụ B61019
 Vùng mã apps/admin/src/features
 Giao diện liên quan POST /admin/articles
@@ -970,7 +970,7 @@ Hoàn tất khi có bằng chứng kiểm thử gắn với revision, đã rà s
 3. Nội dung dán có mã nhúng lạ. Đối chiếu quy tắc của B61236, ghi nhận sai lệch và kiểm tra dữ liệu của tài khoản khác không đổi.
 4. Đính kèm kết quả đã ẩn thông tin cá nhân.
 
-Tham chiếu B61237 · Lingo V7.8 · S27 · qa
+Tham chiếu B61237 · Zinlingo V7.8 · S27 · qa
 Phụ thuộc nghiệp vụ B61236
 Vùng mã tests/integration
 Giao diện liên quan POST /admin/articles
@@ -990,7 +990,7 @@ Lời mời mở đúng chủ đề.
 Ca cần kiểm tra thêm
 Bài đích bị gỡ.
 
-Tham chiếu B61238 · Lingo V7.8 · S27 · admin
+Tham chiếu B61238 · Zinlingo V7.8 · S27 · admin
 Phụ thuộc nghiệp vụ B61019
 Vùng mã apps/admin/src/features
 Giao diện liên quan POST /admin/articles
@@ -1005,7 +1005,7 @@ Hoàn tất khi có bằng chứng kiểm thử gắn với revision, đã rà s
 3. Bài đích bị gỡ. Đối chiếu quy tắc của B61238, ghi nhận sai lệch và kiểm tra dữ liệu của tài khoản khác không đổi.
 4. Đính kèm kết quả đã ẩn thông tin cá nhân.
 
-Tham chiếu B61239 · Lingo V7.8 · S27 · qa
+Tham chiếu B61239 · Zinlingo V7.8 · S27 · qa
 Phụ thuộc nghiệp vụ B61238
 Vùng mã tests/integration
 Giao diện liên quan POST /admin/articles
@@ -1025,7 +1025,7 @@ Thiếu bản dịch hiển thị nhãn ngôn ngữ thật.
 Ca cần kiểm tra thêm
 Hai slug trùng nhau.
 
-Tham chiếu B61240 · Lingo V7.8 · S27 · admin
+Tham chiếu B61240 · Zinlingo V7.8 · S27 · admin
 Phụ thuộc nghiệp vụ B61019
 Vùng mã apps/admin/src/features
 Giao diện liên quan POST /admin/articles
@@ -1040,7 +1040,7 @@ Hoàn tất khi có bằng chứng kiểm thử gắn với revision, đã rà s
 3. Hai slug trùng nhau. Đối chiếu quy tắc của B61240, ghi nhận sai lệch và kiểm tra dữ liệu của tài khoản khác không đổi.
 4. Đính kèm kết quả đã ẩn thông tin cá nhân.
 
-Tham chiếu B61241 · Lingo V7.8 · S27 · qa
+Tham chiếu B61241 · Zinlingo V7.8 · S27 · qa
 Phụ thuộc nghiệp vụ B61240
 Vùng mã tests/integration
 Giao diện liên quan POST /admin/articles
@@ -1060,7 +1060,7 @@ Tiêu chí nghiệm thu
 Ca cần kiểm tra thêm
 Bài bị ẩn sau khi lưu.
 
-Tham chiếu B61242 · Lingo V7.8 · S27 · admin
+Tham chiếu B61242 · Zinlingo V7.8 · S27 · admin
 Phụ thuộc nghiệp vụ B61019
 Vùng mã apps/admin/src/features
 Giao diện liên quan POST /admin/articles
@@ -1075,7 +1075,7 @@ Hoàn tất khi có bằng chứng kiểm thử gắn với revision, đã rà s
 3. Bài bị ẩn sau khi lưu. Đối chiếu quy tắc của B61242, ghi nhận sai lệch và kiểm tra dữ liệu của tài khoản khác không đổi.
 4. Đính kèm kết quả đã ẩn thông tin cá nhân.
 
-Tham chiếu B61243 · Lingo V7.8 · S27 · qa
+Tham chiếu B61243 · Zinlingo V7.8 · S27 · qa
 Phụ thuộc nghiệp vụ B61242
 Vùng mã tests/integration
 Giao diện liên quan POST /admin/articles
@@ -1090,7 +1090,7 @@ Hoàn tất khi có bằng chứng kiểm thử gắn với revision, đã rà s
 - Tìm không dấu được tiêu đề tiếng Việt
 - URL cũ chỉ chuyển hướng một lần
 
-Tham chiếu B61244 · Lingo V7.8 · S28 · architect
+Tham chiếu B61244 · Zinlingo V7.8 · S28 · architect
 Phụ thuộc nghiệp vụ B61235
 Vùng mã docs/adr
 Giao diện liên quan GET /sitemap.xml
@@ -1110,7 +1110,7 @@ Không liệt kê bài nháp hoặc tài nguyên riêng.
 Ca cần kiểm tra thêm
 Gỡ bài sau khi tạo sitemap.
 
-Tham chiếu B61245 · Lingo V7.8 · S28 · frontend
+Tham chiếu B61245 · Zinlingo V7.8 · S28 · frontend
 Phụ thuộc nghiệp vụ B61235
 Vùng mã apps/web/src/features
 Giao diện liên quan GET /sitemap.xml
@@ -1125,7 +1125,7 @@ Hoàn tất khi có bằng chứng kiểm thử gắn với revision, đã rà s
 3. Gỡ bài sau khi tạo sitemap. Đối chiếu quy tắc của B61245, ghi nhận sai lệch và kiểm tra dữ liệu của tài khoản khác không đổi.
 4. Đính kèm kết quả đã ẩn thông tin cá nhân.
 
-Tham chiếu B61246 · Lingo V7.8 · S28 · qa
+Tham chiếu B61246 · Zinlingo V7.8 · S28 · qa
 Phụ thuộc nghiệp vụ B61245
 Vùng mã tests/integration
 Giao diện liên quan GET /sitemap.xml
@@ -1145,7 +1145,7 @@ Preview đúng đường dẫn chuẩn.
 Ca cần kiểm tra thêm
 Thiếu ảnh minh họa.
 
-Tham chiếu B61247 · Lingo V7.8 · S28 · frontend
+Tham chiếu B61247 · Zinlingo V7.8 · S28 · frontend
 Phụ thuộc nghiệp vụ B61235
 Vùng mã apps/web/src/features
 Giao diện liên quan GET /sitemap.xml
@@ -1160,7 +1160,7 @@ Hoàn tất khi có bằng chứng kiểm thử gắn với revision, đã rà s
 3. Thiếu ảnh minh họa. Đối chiếu quy tắc của B61247, ghi nhận sai lệch và kiểm tra dữ liệu của tài khoản khác không đổi.
 4. Đính kèm kết quả đã ẩn thông tin cá nhân.
 
-Tham chiếu B61248 · Lingo V7.8 · S28 · qa
+Tham chiếu B61248 · Zinlingo V7.8 · S28 · qa
 Phụ thuộc nghiệp vụ B61247
 Vùng mã tests/integration
 Giao diện liên quan GET /sitemap.xml
@@ -1180,7 +1180,7 @@ Tìm không dấu được tiêu đề tiếng Việt.
 Ca cần kiểm tra thêm
 Không có kết quả.
 
-Tham chiếu B61249 · Lingo V7.8 · S28 · frontend
+Tham chiếu B61249 · Zinlingo V7.8 · S28 · frontend
 Phụ thuộc nghiệp vụ B61235
 Vùng mã apps/web/src/features
 Giao diện liên quan GET /sitemap.xml
@@ -1195,7 +1195,7 @@ Hoàn tất khi có bằng chứng kiểm thử gắn với revision, đã rà s
 3. Không có kết quả. Đối chiếu quy tắc của B61249, ghi nhận sai lệch và kiểm tra dữ liệu của tài khoản khác không đổi.
 4. Đính kèm kết quả đã ẩn thông tin cá nhân.
 
-Tham chiếu B61250 · Lingo V7.8 · S28 · qa
+Tham chiếu B61250 · Zinlingo V7.8 · S28 · qa
 Phụ thuộc nghiệp vụ B61249
 Vùng mã tests/integration
 Giao diện liên quan GET /sitemap.xml
@@ -1215,7 +1215,7 @@ URL cũ chỉ chuyển hướng một lần.
 Ca cần kiểm tra thêm
 Hai lần đổi tên liên tiếp.
 
-Tham chiếu B61251 · Lingo V7.8 · S28 · frontend
+Tham chiếu B61251 · Zinlingo V7.8 · S28 · frontend
 Phụ thuộc nghiệp vụ B61235
 Vùng mã apps/web/src/features
 Giao diện liên quan GET /sitemap.xml
@@ -1230,7 +1230,7 @@ Hoàn tất khi có bằng chứng kiểm thử gắn với revision, đã rà s
 3. Hai lần đổi tên liên tiếp. Đối chiếu quy tắc của B61251, ghi nhận sai lệch và kiểm tra dữ liệu của tài khoản khác không đổi.
 4. Đính kèm kết quả đã ẩn thông tin cá nhân.
 
-Tham chiếu B61252 · Lingo V7.8 · S28 · qa
+Tham chiếu B61252 · Zinlingo V7.8 · S28 · qa
 Phụ thuộc nghiệp vụ B61251
 Vùng mã tests/integration
 Giao diện liên quan GET /sitemap.xml
@@ -1245,7 +1245,7 @@ Hoàn tất khi có bằng chứng kiểm thử gắn với revision, đã rà s
 - Phân biệt chưa học và chưa đồng bộ
 - Chỉ số theo nguồn không lộ tên người học
 
-Tham chiếu B61253 · Lingo V7.9 · S29 · architect
+Tham chiếu B61253 · Zinlingo V7.9 · S29 · architect
 Phụ thuộc nghiệp vụ B61208
 Vùng mã docs/adr
 Giao diện liên quan GET /insights
@@ -1265,7 +1265,7 @@ Xem được ngày trống và ngày đạt mục tiêu.
 Ca cần kiểm tra thêm
 Năm nhuận.
 
-Tham chiếu B61254 · Lingo V7.9 · S29 · frontend
+Tham chiếu B61254 · Zinlingo V7.9 · S29 · frontend
 Phụ thuộc nghiệp vụ B61208
 Vùng mã apps/web/src/features
 Giao diện liên quan GET /insights
@@ -1280,7 +1280,7 @@ Hoàn tất khi có bằng chứng kiểm thử gắn với revision, đã rà s
 3. Năm nhuận. Đối chiếu quy tắc của B61254, ghi nhận sai lệch và kiểm tra dữ liệu của tài khoản khác không đổi.
 4. Đính kèm kết quả đã ẩn thông tin cá nhân.
 
-Tham chiếu B61255 · Lingo V7.9 · S29 · qa
+Tham chiếu B61255 · Zinlingo V7.9 · S29 · qa
 Phụ thuộc nghiệp vụ B61254
 Vùng mã tests/integration
 Giao diện liên quan GET /insights
@@ -1300,7 +1300,7 @@ Chưa có dữ liệu không bị tính là điểm 0.
 Ca cần kiểm tra thêm
 Chỉ học một kỹ năng.
 
-Tham chiếu B61256 · Lingo V7.9 · S29 · frontend
+Tham chiếu B61256 · Zinlingo V7.9 · S29 · frontend
 Phụ thuộc nghiệp vụ B61208
 Vùng mã apps/web/src/features
 Giao diện liên quan GET /insights
@@ -1315,7 +1315,7 @@ Hoàn tất khi có bằng chứng kiểm thử gắn với revision, đã rà s
 3. Chỉ học một kỹ năng. Đối chiếu quy tắc của B61256, ghi nhận sai lệch và kiểm tra dữ liệu của tài khoản khác không đổi.
 4. Đính kèm kết quả đã ẩn thông tin cá nhân.
 
-Tham chiếu B61257 · Lingo V7.9 · S29 · qa
+Tham chiếu B61257 · Zinlingo V7.9 · S29 · qa
 Phụ thuộc nghiệp vụ B61256
 Vùng mã tests/integration
 Giao diện liên quan GET /insights
@@ -1335,7 +1335,7 @@ Phân biệt chưa học và chưa đồng bộ.
 Ca cần kiểm tra thêm
 Tuần trước không có lượt.
 
-Tham chiếu B61258 · Lingo V7.9 · S29 · frontend
+Tham chiếu B61258 · Zinlingo V7.9 · S29 · frontend
 Phụ thuộc nghiệp vụ B61208
 Vùng mã apps/web/src/features
 Giao diện liên quan GET /insights
@@ -1350,7 +1350,7 @@ Hoàn tất khi có bằng chứng kiểm thử gắn với revision, đã rà s
 3. Tuần trước không có lượt. Đối chiếu quy tắc của B61258, ghi nhận sai lệch và kiểm tra dữ liệu của tài khoản khác không đổi.
 4. Đính kèm kết quả đã ẩn thông tin cá nhân.
 
-Tham chiếu B61259 · Lingo V7.9 · S29 · qa
+Tham chiếu B61259 · Zinlingo V7.9 · S29 · qa
 Phụ thuộc nghiệp vụ B61258
 Vùng mã tests/integration
 Giao diện liên quan GET /insights
@@ -1370,7 +1370,7 @@ Chỉ số theo nguồn không lộ tên người học.
 Ca cần kiểm tra thêm
 Cùng người mở nhiều lần.
 
-Tham chiếu B61260 · Lingo V7.9 · S29 · frontend
+Tham chiếu B61260 · Zinlingo V7.9 · S29 · frontend
 Phụ thuộc nghiệp vụ B61208
 Vùng mã apps/web/src/features
 Giao diện liên quan GET /insights
@@ -1385,7 +1385,7 @@ Hoàn tất khi có bằng chứng kiểm thử gắn với revision, đã rà s
 3. Cùng người mở nhiều lần. Đối chiếu quy tắc của B61260, ghi nhận sai lệch và kiểm tra dữ liệu của tài khoản khác không đổi.
 4. Đính kèm kết quả đã ẩn thông tin cá nhân.
 
-Tham chiếu B61261 · Lingo V7.9 · S29 · qa
+Tham chiếu B61261 · Zinlingo V7.9 · S29 · qa
 Phụ thuộc nghiệp vụ B61260
 Vùng mã tests/integration
 Giao diện liên quan GET /insights
@@ -1400,7 +1400,7 @@ Hoàn tất khi có bằng chứng kiểm thử gắn với revision, đã rà s
 - Không gửi hai thư khi worker chạy lại
 - Job đang chờ kiểm tra lại trạng thái
 
-Tham chiếu B61262 · Lingo V7.9 · S30 · architect
+Tham chiếu B61262 · Zinlingo V7.9 · S30 · architect
 Phụ thuộc nghiệp vụ B61208
 Vùng mã docs/adr
 Giao diện liên quan PUT /notifications
@@ -1420,7 +1420,7 @@ Tôn trọng giờ yên lặng.
 Ca cần kiểm tra thêm
 Đổi múi giờ.
 
-Tham chiếu B61263 · Lingo V7.9 · S30 · worker
+Tham chiếu B61263 · Zinlingo V7.9 · S30 · worker
 Phụ thuộc nghiệp vụ B61208
 Vùng mã apps/worker
 Giao diện liên quan PUT /notifications
@@ -1435,7 +1435,7 @@ Hoàn tất khi có bằng chứng kiểm thử gắn với revision, đã rà s
 3. Đổi múi giờ. Đối chiếu quy tắc của B61263, ghi nhận sai lệch và kiểm tra dữ liệu của tài khoản khác không đổi.
 4. Đính kèm kết quả đã ẩn thông tin cá nhân.
 
-Tham chiếu B61264 · Lingo V7.9 · S30 · qa
+Tham chiếu B61264 · Zinlingo V7.9 · S30 · qa
 Phụ thuộc nghiệp vụ B61263
 Vùng mã tests/integration
 Giao diện liên quan PUT /notifications
@@ -1455,7 +1455,7 @@ Số chưa đọc khớp dữ liệu máy chủ.
 Ca cần kiểm tra thêm
 Mở hai thiết bị.
 
-Tham chiếu B61265 · Lingo V7.9 · S30 · worker
+Tham chiếu B61265 · Zinlingo V7.9 · S30 · worker
 Phụ thuộc nghiệp vụ B61208
 Vùng mã apps/worker
 Giao diện liên quan PUT /notifications
@@ -1470,7 +1470,7 @@ Hoàn tất khi có bằng chứng kiểm thử gắn với revision, đã rà s
 3. Mở hai thiết bị. Đối chiếu quy tắc của B61265, ghi nhận sai lệch và kiểm tra dữ liệu của tài khoản khác không đổi.
 4. Đính kèm kết quả đã ẩn thông tin cá nhân.
 
-Tham chiếu B61266 · Lingo V7.9 · S30 · qa
+Tham chiếu B61266 · Zinlingo V7.9 · S30 · qa
 Phụ thuộc nghiệp vụ B61265
 Vùng mã tests/integration
 Giao diện liên quan PUT /notifications
@@ -1490,7 +1490,7 @@ Không gửi hai thư khi worker chạy lại.
 Ca cần kiểm tra thêm
 Nhà cung cấp tạm lỗi.
 
-Tham chiếu B61267 · Lingo V7.9 · S30 · worker
+Tham chiếu B61267 · Zinlingo V7.9 · S30 · worker
 Phụ thuộc nghiệp vụ B61208
 Vùng mã apps/worker
 Giao diện liên quan PUT /notifications
@@ -1505,7 +1505,7 @@ Hoàn tất khi có bằng chứng kiểm thử gắn với revision, đã rà s
 3. Nhà cung cấp tạm lỗi. Đối chiếu quy tắc của B61267, ghi nhận sai lệch và kiểm tra dữ liệu của tài khoản khác không đổi.
 4. Đính kèm kết quả đã ẩn thông tin cá nhân.
 
-Tham chiếu B61268 · Lingo V7.9 · S30 · qa
+Tham chiếu B61268 · Zinlingo V7.9 · S30 · qa
 Phụ thuộc nghiệp vụ B61267
 Vùng mã tests/integration
 Giao diện liên quan PUT /notifications
@@ -1525,7 +1525,7 @@ Job đang chờ kiểm tra lại trạng thái.
 Ca cần kiểm tra thêm
 Hủy ngay trước giờ gửi.
 
-Tham chiếu B61269 · Lingo V7.9 · S30 · worker
+Tham chiếu B61269 · Zinlingo V7.9 · S30 · worker
 Phụ thuộc nghiệp vụ B61208
 Vùng mã apps/worker
 Giao diện liên quan PUT /notifications
@@ -1540,7 +1540,7 @@ Hoàn tất khi có bằng chứng kiểm thử gắn với revision, đã rà s
 3. Hủy ngay trước giờ gửi. Đối chiếu quy tắc của B61269, ghi nhận sai lệch và kiểm tra dữ liệu của tài khoản khác không đổi.
 4. Đính kèm kết quả đã ẩn thông tin cá nhân.
 
-Tham chiếu B61270 · Lingo V7.9 · S30 · qa
+Tham chiếu B61270 · Zinlingo V7.9 · S30 · qa
 Phụ thuộc nghiệp vụ B61269
 Vùng mã tests/integration
 Giao diện liên quan PUT /notifications
@@ -1555,7 +1555,7 @@ Hoàn tất khi có bằng chứng kiểm thử gắn với revision, đã rà s
 - Gọi lặp trả cùng job khi đang chạy
 - Phiên bản chưa duyệt không được gửi đi
 
-Tham chiếu B61271 · Lingo V7.9 · S31 · architect
+Tham chiếu B61271 · Zinlingo V7.9 · S31 · architect
 Phụ thuộc nghiệp vụ B61136
 Vùng mã docs/adr
 Giao diện liên quan POST /studio/renders
@@ -1575,7 +1575,7 @@ Khung 1920×1080 khớp thời lượng nguồn.
 Ca cần kiểm tra thêm
 Thiếu một đoạn hình.
 
-Tham chiếu B61272 · Lingo V7.9 · S31 · worker
+Tham chiếu B61272 · Zinlingo V7.9 · S31 · worker
 Phụ thuộc nghiệp vụ B61136
 Vùng mã apps/worker
 Giao diện liên quan POST /studio/renders
@@ -1590,7 +1590,7 @@ Hoàn tất khi có bằng chứng kiểm thử gắn với revision, đã rà s
 3. Thiếu một đoạn hình. Đối chiếu quy tắc của B61272, ghi nhận sai lệch và kiểm tra dữ liệu của tài khoản khác không đổi.
 4. Đính kèm kết quả đã ẩn thông tin cá nhân.
 
-Tham chiếu B61273 · Lingo V7.9 · S31 · qa
+Tham chiếu B61273 · Zinlingo V7.9 · S31 · qa
 Phụ thuộc nghiệp vụ B61272
 Vùng mã tests/integration
 Giao diện liên quan POST /studio/renders
@@ -1610,7 +1610,7 @@ Khung 1080×1920 không cắt chữ.
 Ca cần kiểm tra thêm
 Lời thoại song ngữ dài.
 
-Tham chiếu B61274 · Lingo V7.9 · S31 · worker
+Tham chiếu B61274 · Zinlingo V7.9 · S31 · worker
 Phụ thuộc nghiệp vụ B61136
 Vùng mã apps/worker
 Giao diện liên quan POST /studio/renders
@@ -1625,7 +1625,7 @@ Hoàn tất khi có bằng chứng kiểm thử gắn với revision, đã rà s
 3. Lời thoại song ngữ dài. Đối chiếu quy tắc của B61274, ghi nhận sai lệch và kiểm tra dữ liệu của tài khoản khác không đổi.
 4. Đính kèm kết quả đã ẩn thông tin cá nhân.
 
-Tham chiếu B61275 · Lingo V7.9 · S31 · qa
+Tham chiếu B61275 · Zinlingo V7.9 · S31 · qa
 Phụ thuộc nghiệp vụ B61274
 Vùng mã tests/integration
 Giao diện liên quan POST /studio/renders
@@ -1645,7 +1645,7 @@ Gọi lặp trả cùng job khi đang chạy.
 Ca cần kiểm tra thêm
 Worker bị ngắt giữa chừng.
 
-Tham chiếu B61276 · Lingo V7.9 · S31 · worker
+Tham chiếu B61276 · Zinlingo V7.9 · S31 · worker
 Phụ thuộc nghiệp vụ B61136
 Vùng mã apps/worker
 Giao diện liên quan POST /studio/renders
@@ -1660,7 +1660,7 @@ Hoàn tất khi có bằng chứng kiểm thử gắn với revision, đã rà s
 3. Worker bị ngắt giữa chừng. Đối chiếu quy tắc của B61276, ghi nhận sai lệch và kiểm tra dữ liệu của tài khoản khác không đổi.
 4. Đính kèm kết quả đã ẩn thông tin cá nhân.
 
-Tham chiếu B61277 · Lingo V7.9 · S31 · qa
+Tham chiếu B61277 · Zinlingo V7.9 · S31 · qa
 Phụ thuộc nghiệp vụ B61276
 Vùng mã tests/integration
 Giao diện liên quan POST /studio/renders
@@ -1680,7 +1680,7 @@ Phiên bản chưa duyệt không được gửi đi.
 Ca cần kiểm tra thêm
 Sửa kịch bản sau render.
 
-Tham chiếu B61278 · Lingo V7.9 · S31 · worker
+Tham chiếu B61278 · Zinlingo V7.9 · S31 · worker
 Phụ thuộc nghiệp vụ B61136
 Vùng mã apps/worker
 Giao diện liên quan POST /studio/renders
@@ -1695,7 +1695,7 @@ Hoàn tất khi có bằng chứng kiểm thử gắn với revision, đã rà s
 3. Sửa kịch bản sau render. Đối chiếu quy tắc của B61278, ghi nhận sai lệch và kiểm tra dữ liệu của tài khoản khác không đổi.
 4. Đính kèm kết quả đã ẩn thông tin cá nhân.
 
-Tham chiếu B61279 · Lingo V7.9 · S31 · qa
+Tham chiếu B61279 · Zinlingo V7.9 · S31 · qa
 Phụ thuộc nghiệp vụ B61278
 Vùng mã tests/integration
 Giao diện liên quan POST /studio/renders
@@ -1710,7 +1710,7 @@ Hoàn tất khi có bằng chứng kiểm thử gắn với revision, đã rà s
 - Chỉ đăng bản đã duyệt, ghi ID bên ngoài
 - Kênh lỗi có thể thử riêng, không đăng trùng kênh khác
 
-Tham chiếu B61280 · Lingo V7.9 · S32 · architect
+Tham chiếu B61280 · Zinlingo V7.9 · S32 · architect
 Phụ thuộc nghiệp vụ B61271
 Vùng mã docs/adr
 Giao diện liên quan POST /studio/publications
@@ -1730,7 +1730,7 @@ Chỉ hiển thị tên kênh đã kết nối.
 Ca cần kiểm tra thêm
 Quyền bị thu hồi.
 
-Tham chiếu B61281 · Lingo V7.9 · S32 · worker
+Tham chiếu B61281 · Zinlingo V7.9 · S32 · worker
 Phụ thuộc nghiệp vụ B61271
 Vùng mã apps/worker
 Giao diện liên quan POST /studio/publications
@@ -1745,7 +1745,7 @@ Hoàn tất khi có bằng chứng kiểm thử gắn với revision, đã rà s
 3. Quyền bị thu hồi. Đối chiếu quy tắc của B61281, ghi nhận sai lệch và kiểm tra dữ liệu của tài khoản khác không đổi.
 4. Đính kèm kết quả đã ẩn thông tin cá nhân.
 
-Tham chiếu B61282 · Lingo V7.9 · S32 · qa
+Tham chiếu B61282 · Zinlingo V7.9 · S32 · qa
 Phụ thuộc nghiệp vụ B61281
 Vùng mã tests/integration
 Giao diện liên quan POST /studio/publications
@@ -1765,7 +1765,7 @@ Xem trước giờ địa phương trước khi xác nhận.
 Ca cần kiểm tra thêm
 Chọn ngày quá khứ.
 
-Tham chiếu B61283 · Lingo V7.9 · S32 · worker
+Tham chiếu B61283 · Zinlingo V7.9 · S32 · worker
 Phụ thuộc nghiệp vụ B61271
 Vùng mã apps/worker
 Giao diện liên quan POST /studio/publications
@@ -1780,7 +1780,7 @@ Hoàn tất khi có bằng chứng kiểm thử gắn với revision, đã rà s
 3. Chọn ngày quá khứ. Đối chiếu quy tắc của B61283, ghi nhận sai lệch và kiểm tra dữ liệu của tài khoản khác không đổi.
 4. Đính kèm kết quả đã ẩn thông tin cá nhân.
 
-Tham chiếu B61284 · Lingo V7.9 · S32 · qa
+Tham chiếu B61284 · Zinlingo V7.9 · S32 · qa
 Phụ thuộc nghiệp vụ B61283
 Vùng mã tests/integration
 Giao diện liên quan POST /studio/publications
@@ -1800,7 +1800,7 @@ Chỉ đăng bản đã duyệt, ghi ID bên ngoài.
 Ca cần kiểm tra thêm
 Timeout sau khi nền tảng đã nhận.
 
-Tham chiếu B61285 · Lingo V7.9 · S32 · worker
+Tham chiếu B61285 · Zinlingo V7.9 · S32 · worker
 Phụ thuộc nghiệp vụ B61271
 Vùng mã apps/worker
 Giao diện liên quan POST /studio/publications
@@ -1815,7 +1815,7 @@ Hoàn tất khi có bằng chứng kiểm thử gắn với revision, đã rà s
 3. Timeout sau khi nền tảng đã nhận. Đối chiếu quy tắc của B61285, ghi nhận sai lệch và kiểm tra dữ liệu của tài khoản khác không đổi.
 4. Đính kèm kết quả đã ẩn thông tin cá nhân.
 
-Tham chiếu B61286 · Lingo V7.9 · S32 · qa
+Tham chiếu B61286 · Zinlingo V7.9 · S32 · qa
 Phụ thuộc nghiệp vụ B61285
 Vùng mã tests/integration
 Giao diện liên quan POST /studio/publications
@@ -1835,7 +1835,7 @@ Kênh lỗi có thể thử riêng, không đăng trùng kênh khác.
 Ca cần kiểm tra thêm
 Video bị ẩn ở kênh đích.
 
-Tham chiếu B61287 · Lingo V7.9 · S32 · worker
+Tham chiếu B61287 · Zinlingo V7.9 · S32 · worker
 Phụ thuộc nghiệp vụ B61271
 Vùng mã apps/worker
 Giao diện liên quan POST /studio/publications
@@ -1850,7 +1850,7 @@ Hoàn tất khi có bằng chứng kiểm thử gắn với revision, đã rà s
 3. Video bị ẩn ở kênh đích. Đối chiếu quy tắc của B61287, ghi nhận sai lệch và kiểm tra dữ liệu của tài khoản khác không đổi.
 4. Đính kèm kết quả đã ẩn thông tin cá nhân.
 
-Tham chiếu B61288 · Lingo V7.9 · S32 · qa
+Tham chiếu B61288 · Zinlingo V7.9 · S32 · qa
 Phụ thuộc nghiệp vụ B61287
 Vùng mã tests/integration
 Giao diện liên quan POST /studio/publications

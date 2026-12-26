@@ -6,8 +6,8 @@ Mỗi dòng là một nhóm dự kiến cho hai tuần, không phải cam kết 
 |---|---|---|---|---|
 | S01 | V6.1 | B61001 · Đối chiếu các phiên bản | 13 | Giữ đủ 79 ID cũ trong bảng đối chiếu và 18 bài mẫu |
 | S02 | V6.1 | B61010 · Kho học liệu dùng chung | 21 | Bài biến mất trên cả hai danh mục, lịch sử còn đọc được |
-| S03 | V6.1 | B61019 · CMS Lingo Studio | 16 | Sau khi duyệt tạo edition mới, bản cũ bất biến |
-| S04 | V6.1 | B61028 · Lingo Media và học theo tập | 16 | Tệp UTF-8 đúng thứ tự, dòng cuối có điểm kết thúc |
+| S03 | V6.1 | B61019 · CMS Zinlingo Studio | 16 | Sau khi duyệt tạo edition mới, bản cũ bất biến |
+| S04 | V6.1 | B61028 · Zinlingo Media và học theo tập | 16 | Tệp UTF-8 đúng thứ tự, dòng cuối có điểm kết thúc |
 | S05 | V6.1 | B61037 · Jira và quy trình phát hành | 13 | Lỗi migration hoặc sai quyền làm CI thất bại |
 | S06 | V7.0 | B61046 · Tài khoản học viên | 21 | Nhập hai lần không nhân đôi thẻ hoặc lượt học |
 | S07 | V7.0 | B61055 · Trung tâm tám kỹ năng | 16 | Đạt mục tiêu không hiển thị phút âm |
@@ -44,7 +44,7 @@ Mỗi dòng là một nhóm dự kiến cho hai tuần, không phải cam kết 
 | S38 | V11 | B61334 · Độ tin cậy hệ thống | 13 | Đọc được bài và tiến độ sau khôi phục |
 | S39 | V11 | B61343 · Quyền riêng tư và truy cập | 21 | Không có token trong log thử nghiệm |
 | S40 | V12 | B61352 · Ứng dụng di động và PWA | 16 | Hoàn thành một bài không cần chuột |
-| S41 | V6.2 | B61361 · Nhận diện Lingo và giao diện dùng chung | 16 | Dùng được nút chính và đóng hộp thoại bằng Escape |
-| S42 | V6.2 | B61370 · Khám phá Lingo trước đăng ký | 16 | Có giải thích về lưu tiến độ và mở được đăng ký |
+| S41 | V6.2 | B61361 · Nhận diện Zinlingo và giao diện dùng chung | 16 | Dùng được nút chính và đóng hộp thoại bằng Escape |
+| S42 | V6.2 | B61370 · Khám phá Zinlingo trước đăng ký | 16 | Có giải thích về lưu tiến độ và mở được đăng ký |
 | S43 | V6.2 | B61379 · Theo dõi và tiếp tục học | 16 | Số thẻ khớp dữ liệu người học và có thể mở phiên luyện |
 | S44 | V6.2 | B61388 · Nghiệm thu V6.2 | 13 | 396 ID duy nhất và lô cuối đủ 36 dòng dữ liệu |

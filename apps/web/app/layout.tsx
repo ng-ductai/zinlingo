@@ -1,8 +1,8 @@
 import './globals.css';
 import type { ReactNode } from 'react';
 export const metadata = {
-  title: 'Lingo · English every day',
-  description: 'Học tiếng Anh mỗi ngày với thẻ từ, luyện nghe và hội thoại.',
+  title: 'Zinlingo Learn · Học tự nhiên. Nói tự tin.',
+  description: 'Học tiếng Anh cùng Zinlingo mỗi ngày với thẻ từ, luyện nghe và hội thoại.',
 };
 export default function Layout({ children }: { children: ReactNode }) {
   return (

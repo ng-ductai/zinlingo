@@ -2,8 +2,8 @@
 
 - [Đối chiếu các phiên bản](../agents/modules/release.md) · qa
 - [Kho học liệu dùng chung](../agents/modules/library.md) · database
-- [CMS Lingo Studio](../agents/modules/studio.md) · admin
-- [Lingo Media và học theo tập](../agents/modules/media.md) · frontend
+- [CMS Zinlingo Studio](../agents/modules/studio.md) · admin
+- [Zinlingo Media và học theo tập](../agents/modules/media.md) · frontend
 - [Jira và quy trình phát hành](../agents/modules/delivery.md) · devops
 - [Tài khoản học viên](../agents/modules/identity.md) · backend
 - [Trung tâm tám kỹ năng](../agents/modules/hub.md) · frontend
@@ -40,7 +40,7 @@
 - [Độ tin cậy hệ thống](../agents/modules/operations.md) · devops
 - [Quyền riêng tư và truy cập](../agents/modules/privacy.md) · backend
 - [Ứng dụng di động và PWA](../agents/modules/mobile.md) · frontend
-- [Nhận diện Lingo và giao diện dùng chung](../agents/modules/design62.md) · frontend
-- [Khám phá Lingo trước đăng ký](../agents/modules/landing62.md) · frontend
+- [Nhận diện Zinlingo và giao diện dùng chung](../agents/modules/design62.md) · frontend
+- [Khám phá Zinlingo trước đăng ký](../agents/modules/landing62.md) · frontend
 - [Theo dõi và tiếp tục học](../agents/modules/dashboard62.md) · frontend
 - [Nghiệm thu V6.2](../agents/modules/qa62.md) · qa

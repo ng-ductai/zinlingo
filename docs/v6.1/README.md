@@ -1,4 +1,4 @@
-# Lingo 6.1 · Một bài, nhiều cách học
+# Zinlingo 6.1 · Một bài, nhiều cách học
 
 | Người đọc | Bắt đầu | Kết quả |
 |---|---|---|
