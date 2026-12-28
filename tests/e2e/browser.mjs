@@ -19,7 +19,7 @@ try {
     await click(/Tốt/);
     await page.keyboard.press('Escape');
     await click(/^VI$/);
-    await page.getByText('Daily routines', { exact: true }).waitFor();
+    await page.getByRole('button', { name: /Daily routines/ }).waitFor();
     await click(/Quick quiz/);
     await page.getByRole('dialog').locator('fieldset button').first().click();
     await page.getByRole('button', { name: /Next/ }).click();
