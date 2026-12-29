@@ -1,3 +1,4 @@
+import { Courses } from './Courses';
 import React, { useState } from 'react';
 import { useAcademy } from './useAcademy';
 import { levels, Lesson, Run } from '../../../../../packages/contracts/academy';
@@ -291,7 +292,7 @@ export function Academy({ user, lang, login, speak, focus, clear }: Props) {
                 <B primary onClick={back}>
                   {t.back}
                 </B>{' '}
-                <B onClick={() => a.start(l)}>{t.again}</B>
+                <B onClick={() => a.start(l, c.courseId)}>{t.again}</B>
               </>
             ) : (
               <B
@@ -453,6 +454,7 @@ export function Academy({ user, lang, login, speak, focus, clear }: Props) {
               <B onClick={() => a.show('history')}>{t.history}</B>
             )}
           </div>
+          {user && <Courses user={user} lang={lang} lessons={lessons} start={a.start} />}
           <div className="ac-levels">
             {levels.map((level, i) => {
               const list = lessons.filter((l) => l.level === level),

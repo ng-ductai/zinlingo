@@ -1,3 +1,4 @@
+import { allowStep } from './courses.service';
 import { Injectable, BadRequestException, ConflictException } from '@nestjs/common';
 import { dayKey } from '../../../../../packages/utils/study';
 import { z } from 'zod';
@@ -56,8 +57,9 @@ export class AcademyService {
     return place(input);
   }
   answer(userId: string, data: unknown) {
-    const { lesson, id, index, answer, seconds, edition } = z
+    const { courseId, lesson, id, index, answer, seconds, edition } = z
       .object({
+        courseId: z.string().uuid().optional(),
         lesson: z.string().max(48),
         edition: z.string().max(80).optional(),
         id: z.string().uuid(),
@@ -70,8 +72,14 @@ export class AcademyService {
     return this.db.$transaction(async (tx) => {
       await tx.$queryRaw`SELECT "id" FROM "User" WHERE "id"=${userId} FOR UPDATE`;
       const old = await tx.lessonRun.findUnique({ where: { id } });
-      if (old && (old.userId !== userId || old.lesson !== lesson))
+      if (
+        old &&
+        (old.userId !== userId ||
+          old.lesson !== lesson ||
+          (old.courseId ?? null) !== (courseId ?? null))
+      )
         throw new ConflictException();
+      if (courseId) await allowStep(tx, userId, courseId, lesson);
       const answers = (old?.answers ?? []) as Mark[];
       if (answers[index]?.answer === answer) return old;
       if (answers.length !== index) throw new ConflictException();
@@ -102,7 +110,7 @@ export class AcademyService {
       return old
         ? tx.lessonRun.update({ where: { id }, data: change })
         : tx.lessonRun.create({
-            data: { id, userId, lesson, editionId: source.id, ...change },
+            data: { id, userId, courseId, lesson, editionId: source.id, ...change },
           });
     });
   }

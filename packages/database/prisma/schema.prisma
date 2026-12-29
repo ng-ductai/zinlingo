@@ -10,6 +10,7 @@ enum Role {
  ADMIN
 }
 model User {
+ enrollments Enrollment[]
  profileData LearnerProfile?
  lessonRuns LessonRun[]
  purchases Purchase[]
@@ -187,6 +188,7 @@ model LearnerProfile {
  minutes Int
 }
 model LessonRun {
+ courseId String?
  editionId String
  edition Edition @relation(fields:[editionId], references:[id])
  id String @id
@@ -230,4 +232,25 @@ model ContentEvent {
  version Int
  at DateTime @default(now())
  @@index([key,at])
+}
+
+model Course {
+ id String @id @default(uuid())
+ locale String
+ slug String
+ title String
+ revision Int @default(1)
+ chapters Json
+ enrollments Enrollment[]
+ @@unique([locale,slug])
+}
+model Enrollment {
+ courseId String
+ course Course @relation(fields:[courseId],references:[id])
+ userId String
+ user User @relation(fields:[userId],references:[id],onDelete:Cascade)
+ revision Int
+ chapters Json
+ exemptions String[] @default([])
+ @@id([userId,courseId])
 }
