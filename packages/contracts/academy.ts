@@ -16,6 +16,7 @@ export type Question = { gap: string; words: string[] };
 export type Catalog = { lessons: Lesson[]; test: Question[] };
 export type Mark = { answer: string; correct: boolean; expected: string };
 export type Run = {
+  courseId?: string | null;
   snapshot?: Lesson;
   id: string;
   lesson: string;

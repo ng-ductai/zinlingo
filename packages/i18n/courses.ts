@@ -1,0 +1,26 @@
+export const courseText = {
+  vi: {
+    heading: 'Khóa học',
+    join: 'Đăng ký học',
+    locked: 'Cần hoàn thành',
+    empty: 'Chưa có bài học',
+    error: 'Không tải được khóa học. Vui lòng tải lại.',
+    missing: 'Bài tạm ngừng',
+    all: 'Tất cả khóa học',
+    retry: 'Học lại',
+    learn: 'Học bài',
+    unavailable: 'Không tìm thấy khóa học',
+  },
+  en: {
+    heading: 'Courses',
+    join: 'Enroll',
+    locked: 'Complete first',
+    empty: 'No lessons yet',
+    error: 'Could not load courses. Please refresh.',
+    missing: 'Lesson unavailable',
+    all: 'All courses',
+    retry: 'Replay',
+    learn: 'Study',
+    unavailable: 'Course not found',
+  },
+};
