@@ -1,3 +1,6 @@
+import { CoursesController } from './courses.controller';
+import { CoursesService } from './courses.service';
+import { IdentityModule } from '../identity/identity.module';
 import { Module, Controller, Body, Get, Post, Put, Req, UseGuards } from '@nestjs/common';
 import { AuthGuard } from '@nestjs/passport';
 import { StorageModule } from '../../infrastructure/storage.module';
@@ -30,8 +33,8 @@ class AcademyController {
   }
 }
 @Module({
-  imports: [StorageModule],
-  controllers: [AcademyController],
-  providers: [AcademyService],
+  imports: [StorageModule, IdentityModule],
+  controllers: [AcademyController, CoursesController],
+  providers: [AcademyService, CoursesService],
 })
 export class AcademyModule {}

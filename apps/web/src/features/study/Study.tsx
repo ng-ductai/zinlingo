@@ -147,6 +147,12 @@ export function Study() {
   React.useEffect(() => {
     window.scrollTo(0, 0);
   }, [tab, topic]);
+  React.useEffect(() => {
+    if (new URLSearchParams(location.search).has('course')) {
+      setTab(2);
+      setTopic(-1);
+    }
+  }, []);
   const vi = prefs.language === 'vi';
   function go(n: number, id = '') {
     selectLesson(id);

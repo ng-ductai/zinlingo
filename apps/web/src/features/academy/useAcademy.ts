@@ -27,6 +27,7 @@ export function useAcademy(user: string) {
     [q, search] = useState('');
   const [current, set] = useState<{
     lesson: Lesson;
+    courseId?: string;
     id: string;
     index: number;
     feedback?: Run;
@@ -37,10 +38,13 @@ export function useAcademy(user: string) {
     profile = book.data?.profile;
   const past = (l: Lesson) => runs.filter((r) => r.lesson === l.id);
   const progress = (l: Lesson) => Math.max(0, ...past(l).map((r) => r.steps));
-  const pending = (l: Lesson) => past(l).find((r) => r.steps < 3);
-  function start(lesson: Lesson) {
-    const old = pending(lesson);
+  const pending = (l: Lesson) => past(l).find((r) => !r.courseId && r.steps < 3);
+  function start(lesson: Lesson, courseId?: string) {
+    const old = past(lesson).find(
+      (r) => (r.courseId ?? undefined) === courseId && r.steps < 3
+    );
     set({
+      courseId,
       lesson: old?.snapshot || lesson,
       started: Date.now(),
       id: old?.id || crypto.randomUUID(),
@@ -82,6 +86,7 @@ export function useAcademy(user: string) {
           300,
           Math.max(1, Math.round((Date.now() - current.started) / 1000))
         ),
+        courseId: current.courseId,
         lesson: lesson.id,
         edition: lesson.edition,
         id,

@@ -1,3 +1,4 @@
+import { Courses } from '../studio/Courses';
 import { Studio } from '../studio/Studio';
 import { Billing } from '../billing/Billing';
 import React, { useState } from 'react';
@@ -113,6 +114,7 @@ export function Admin() {
               <summary style={{ cursor: 'pointer', padding: 16, fontWeight: 700 }}>
                 Zinlingo Studio · Học liệu và Media
               </summary>
+              <Courses />
               <Studio />
             </details>
             <Billing />
