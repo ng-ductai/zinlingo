@@ -2,6 +2,7 @@ export const levels = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'] as const;
 export type Learner = { name: string; level: string; goal: string; minutes: number };
 export type Lesson = {
   edition?: string;
+  segments?: import('./studio').Segment[];
   id: string;
   level: string;
   title: string;

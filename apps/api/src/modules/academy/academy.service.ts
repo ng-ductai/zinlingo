@@ -1,3 +1,5 @@
+import { align } from './align';
+import { tokens } from '../../../../../packages/contracts/dictation';
 import { allowStep } from './courses.service';
 import { Injectable, BadRequestException, ConflictException } from '@nestjs/common';
 import { dayKey } from '../../../../../packages/utils/study';
@@ -16,7 +18,27 @@ export class AcademyService {
       include: { content: { select: { level: true } } },
       orderBy: { key: 'asc' },
     });
-    return rows.map((e) => asLesson(e, e.content.level));
+    return rows.map((e) => ({
+      ...asLesson(e, e.content.level),
+      segments: (e.data as Draft).segments,
+    }));
+  }
+  async grade(body: unknown) {
+    const { edition, index, answer } = z
+      .object({
+        edition: z.string().max(80),
+        index: z.number().int().min(0).max(59),
+        answer: z.string().max(600),
+      })
+      .strict()
+      .parse(body);
+    const item = await this.db.edition.findFirst({
+      where: { id: edition, active: true },
+    });
+    if (!item) throw new ConflictException();
+    const sentence = (item.data as Draft).segments[index];
+    if (!sentence || !tokens(sentence.en).length) throw new BadRequestException();
+    return align(tokens(sentence.en), tokens(answer));
   }
   async book(userId: string) {
     const [profile, runs] = await this.db.$transaction([

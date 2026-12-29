@@ -63,6 +63,50 @@ try {
       '33'
     );
     await fit();
+    await click('Nghe chép chính tả');
+    const slots = page.locator('.dt-slots input');
+    await slots.first().click();
+    await slots.first().dispatchEvent('keydown', { key: ' ', isComposing: true });
+    assert(await slots.first().evaluate((el) => el === document.activeElement));
+    await page.keyboard.type('Good ');
+    assert(await slots.nth(1).evaluate((el) => el === document.activeElement));
+    await page.keyboard.press('Backspace');
+    assert(await slots.first().evaluate((el) => el === document.activeElement));
+    await page.keyboard.type(' morning');
+    await click('Độ dài');
+    await click('Từng từ');
+    await click('Thử thách');
+    const text = page.locator('.dictation textarea');
+    assert.equal(await text.inputValue(), 'Good morning');
+    await page.evaluate(() => {
+      const events = [];
+      window.dictationEvents = events;
+      window.speechSynthesis.cancel = () => events.push('stop');
+      window.speechSynthesis.speak = (utterance) => events.push(utterance.text);
+    });
+    await click('▷ Nghe lại');
+    await click('▷ Nghe lại');
+    assert.deepEqual(await page.evaluate(() => window.dictationEvents), [
+      'stop',
+      'Good morning, Anna.',
+      'stop',
+      'Good morning, Anna.',
+    ]);
+    assert.equal(await text.inputValue(), 'Good morning');
+    await click('☆ Đánh dấu khó');
+    await click('Câu sau →');
+    await click('← Câu trước');
+    assert.equal(await text.inputValue(), 'Good morning');
+    await text.fill('Good Anna');
+    await click('Chấm bài');
+    await page.locator('.dt-token').getByText('Thiếu', { exact: true }).waitFor();
+    await click('Màu từ loại');
+    await page.locator('.dt-token').getByText('/ɡʊd/', { exact: true }).waitFor();
+    await fit();
+    await click('★ Câu khó');
+    assert.equal(await page.locator('.dictation option').count(), 1);
+    await click('★ Đánh dấu khó');
+    await page.getByText('Chưa có câu phù hợp.').waitFor();
     assert.deepEqual(errs, []);
     console.log(width, 'PASS');
     await page.close();

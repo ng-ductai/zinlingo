@@ -32,9 +32,16 @@ class AcademyController {
     return this.service.answer(r.user.id, body);
   }
 }
+@Controller('api/v1/grading')
+class GradingController {
+  constructor(private service: AcademyService) {}
+  @Post('attempts') grade(@Body() body: unknown) {
+    return this.service.grade(body);
+  }
+}
 @Module({
   imports: [StorageModule, IdentityModule],
-  controllers: [AcademyController, CoursesController],
+  controllers: [AcademyController, CoursesController, GradingController],
   providers: [AcademyService, CoursesService],
 })
 export class AcademyModule {}
