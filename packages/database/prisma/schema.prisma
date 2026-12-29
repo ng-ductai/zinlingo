@@ -10,6 +10,7 @@ enum Role {
  ADMIN
 }
 model User {
+ contextCards ContextCard[]
  enrollments Enrollment[]
  profileData LearnerProfile?
  lessonRuns LessonRun[]
@@ -253,4 +254,30 @@ model Enrollment {
  chapters Json
  exemptions String[] @default([])
  @@id([userId,courseId])
+}
+
+model ContextCard {
+ id String @id @default(uuid())
+ userId String
+ user User @relation(fields:[userId],references:[id],onDelete:Cascade)
+ edition String
+ segment Int
+ en String
+ vi String
+ example String
+ due DateTime @default(now())
+ memory String?
+ revision Int @default(0)
+ reviews ContextReview[]
+ @@unique([userId,edition,segment,en])
+ @@index([userId,due])
+}
+model ContextReview {
+ cardId String
+ card ContextCard @relation(fields:[cardId],references:[id],onDelete:Cascade)
+ revision Int
+ rating Int
+ due DateTime
+ createdAt DateTime @default(now())
+ @@id([cardId,revision])
 }

@@ -1,3 +1,5 @@
+import { ContextController } from './presentation/context.controller';
+import { ContextService } from './application/context.service';
 import { StudyService } from './application/study.service';
 import { StudyController } from './presentation/study.controller';
 import { RecordPort } from './application/record.port';
@@ -9,9 +11,10 @@ import { StorageModule } from '../../infrastructure/storage.module';
 import { IdentityModule } from '../identity/identity.module';
 @Module({
   imports: [StorageModule, IdentityModule],
-  controllers: [StudyController],
+  controllers: [StudyController, ContextController],
   providers: [
     StudyService,
+    ContextService,
     FsrsScheduler,
     { provide: RecordPort, useClass: PrismaRecordAdapter },
   ],
