@@ -17,6 +17,16 @@ async function call(path, status, cookie = '', data, method = data ? 'POST' : 'G
 const credentials = { username: 'u_' + randomUUID().slice(0, 8), password: randomUUID() };
 const { data: catalog } = await call('academy', 200);
 assert.equal(catalog.lessons.length, 18);
+const sample = catalog.lessons.find((l) => l.id === 'A1-1');
+const body = { edition: sample.edition, index: 0, answer: 'good Anna' };
+const grade = await call('grading/attempts', 201, '', body);
+assert.deepEqual(
+  grade.data.corrections.map((c) => c.kind),
+  ['match', 'missing', 'match']
+);
+await call('grading/attempts', 409, '', { ...body, edition: 'invalid' });
+await call('grading/attempts', 400, '', { ...body, index: 99 });
+await call('grading/attempts', 400, '', { ...body, answer: 'x'.repeat(601) });
 await call('academy/me', 401);
 const { cookie: a } = await call('register', 201, '', credentials);
 const { cookie: b } = await call('register', 201, '', {

@@ -1,3 +1,5 @@
+import { Dictation } from './Dictation';
+import { dictation } from '../../../../../packages/i18n/dictation';
 import { Courses } from './Courses';
 import React, { useState } from 'react';
 import { useAcademy } from './useAcademy';
@@ -350,6 +352,9 @@ export function Academy({ user, lang, login, speak, focus, clear }: Props) {
   return (
     <fieldset disabled={a.busy} className="academy">
       <div className="row ac-tabs">
+        <B aria-pressed={a.view === 'dictation'} onClick={() => a.show('dictation')}>
+          {dictation[lang].title}
+        </B>
         {(['path', 'free', 'history', 'profile'] as const).map((k) => (
           <B
             key={k}
@@ -366,7 +371,9 @@ export function Academy({ user, lang, login, speak, focus, clear }: Props) {
           </B>
         ))}
       </div>
-      {a.view === 'profile' ? (
+      {a.view === 'dictation' ? (
+        <Dictation key={user} user={user} lessons={lessons} lang={lang} speak={speak} />
+      ) : a.view === 'profile' ? (
         settings()
       ) : a.view === 'history' ? (
         <section className="box">
