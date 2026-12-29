@@ -68,7 +68,21 @@ async function run() {
   await waive(true);
   assert.deepEqual((await read(a)).locked, []);
   await waive(false);
+  // An unfinished free-practice run must not block the same course lesson.
+  const practiceId = randomUUID();
+  const first = await db.edition.findFirstOrThrow({
+    where: { key: 'A1-1', active: true },
+  });
+  await academy.answer(a.id, {
+    id: practiceId,
+    lesson: first.key,
+    index: 0,
+    answer: first.data.meaning,
+  });
   await answer(a, 'A1-1');
+  const practice = await db.lessonRun.findUniqueOrThrow({ where: { id: practiceId } });
+  assert.equal(practice.steps, 1);
+  assert.equal(practice.courseId, null);
   await answer(a, 'A1-2');
   const updated = structuredClone(c);
   updated.chapters.reverse();
