@@ -1,3 +1,4 @@
+import { usePreferences } from '../settings/Preferences';
 import { Lookup } from '../study/ContextCards';
 import React, { useEffect, useRef, useState } from 'react';
 import { useMutation } from '@tanstack/react-query';
@@ -8,10 +9,11 @@ import { dictation } from '../../../../../packages/i18n/dictation';
 import { gloss } from '../../../../../packages/i18n/english-glosses';
 import { Button as B } from '../../../../../packages/ui';
 type Props = {
+  stop: () => void;
   user: string;
   lang: 'vi' | 'en';
   lessons: Lesson[];
-  speak: (s: string) => void;
+  speak: (s: string, repeat?: boolean) => void;
 };
 const palette = [
   '#245488',
@@ -46,13 +48,17 @@ function useBookmarks(user: string) {
   }
   return { saved, toggle, temporary };
 }
-export function Dictation({ user, lang, lessons, speak }: Props) {
+export function Dictation({ user, lang, lessons, speak, stop }: Props) {
+  const { prefs, settings } = usePreferences();
   const t = dictation[lang],
     { saved, toggle, temporary } = useBookmarks(user);
   const [only, filter] = useState(false),
     [selected, select] = useState(''),
-    [mode, change] = useState(0),
-    [color, paint] = useState(true);
+    [modeChoice, change] = useState<number>(),
+    [colorChoice, paint] = useState<boolean>();
+  const frozen = (key: 'difficulty' | 'colors') => settings.data?.locked.includes(key);
+  const color = frozen('colors') ? prefs.colors : (colorChoice ?? prefs.colors);
+  const mode = frozen('difficulty') ? prefs.difficulty : (modeChoice ?? prefs.difficulty);
   const [drafts, save] = useState<Record<string, string[]>>({});
   const lines = lessons
     .flatMap((l) =>
@@ -75,7 +81,7 @@ export function Dictation({ user, lang, lessons, speak }: Props) {
     mutationFn: (body: { edition: string; index: number; answer: string }) =>
       api<Grade>('grading/attempts', body),
   });
-  useEffect(() => () => window.speechSynthesis?.cancel(), [line?.id]);
+  useEffect(() => () => stop(), [line?.id]);
   const reset = () => {
     grade.reset();
   };
@@ -156,13 +162,14 @@ export function Dictation({ user, lang, lessons, speak }: Props) {
           {t.line} {pos + 1} / {lines.length}
         </small>
         <progress max={lines.length} value={pos + 1} aria-label={t.line} />
-        <B primary onClick={() => speak(line.en)}>
+        <B primary onClick={() => speak(line.en, true)}>
           ▷ {t.play}
         </B>
         <div className="row" role="group" aria-label={t.mode}>
           {t.modes.map((m, i) => (
             <B
               key={i}
+              disabled={frozen('difficulty')}
               aria-pressed={mode === i}
               onClick={() => {
                 change(i);
@@ -289,7 +296,11 @@ export function Dictation({ user, lang, lessons, speak }: Props) {
             </h3>
             <p>{line.en}</p>
             <p>{line.vi}</p>
-            <B aria-pressed={color} onClick={() => paint(!color)}>
+            <B
+              disabled={frozen('colors')}
+              aria-pressed={color}
+              onClick={() => paint(!color)}
+            >
               {t.colors}
             </B>
             <div className="dt-slots">
@@ -313,7 +324,7 @@ export function Dictation({ user, lang, lessons, speak }: Props) {
                         {info ? (
                           <>
                             <small>{t.pos[info[0]]}</small>
-                            <span>/{info[1]}/</span>
+                            {prefs.ipa && <span>/{info[1]}/</span>}
                             <span lang="vi">{info[2]}</span>
                             <Lookup
                               key={line.id + expected}

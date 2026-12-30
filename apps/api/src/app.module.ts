@@ -1,3 +1,4 @@
+import { SettingsModule } from './modules/settings/settings.module';
 import { StudioModule } from './modules/studio/studio.module';
 import { AcademyModule } from './modules/academy/academy.module';
 import { HealthService } from './common/health.service';
@@ -12,6 +13,7 @@ import { BillingModule } from './modules/billing/billing.module';
 import { Health } from './common/health.controller';
 @Module({
   imports: [
+    SettingsModule,
     StorageModule,
     IdentityModule,
     AcademyModule,
