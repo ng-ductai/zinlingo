@@ -1,3 +1,4 @@
+import { Homework } from './Homework';
 import { usePreferences } from '../settings/Preferences';
 import { Dictation } from './Dictation';
 import { dictation } from '../../../../../packages/i18n/dictation';
@@ -473,6 +474,15 @@ export function Academy({ user, lang, login, speak, stop, focus, clear }: Props)
               <B onClick={() => a.show('history')}>{t.history}</B>
             )}
           </div>
+          {user && (
+            <Homework
+              user={user}
+              lang={lang}
+              lessons={lessons}
+              runs={a.runs}
+              start={a.start}
+            />
+          )}
           {user && <Courses user={user} lang={lang} lessons={lessons} start={a.start} />}
           <div className="ac-levels">
             {levels.map((level, i) => {

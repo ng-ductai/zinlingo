@@ -1,3 +1,4 @@
+import { Classrooms } from './Classrooms';
 import React, { useState } from 'react';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { api } from '../../../../../packages/api-client';
@@ -17,6 +18,7 @@ export function Access({ view }: { view: AccessView }) {
       api('access/' + path, body),
     onSettled: async () => {
       await client.invalidateQueries({ queryKey: ['access'] });
+      await client.invalidateQueries({ queryKey: ['classrooms'] });
       await client.invalidateQueries({ queryKey: ['configAudit'] });
     },
   });
@@ -116,6 +118,7 @@ export function Access({ view }: { view: AccessView }) {
                 <button disabled={save.isPending}>Áp dụng</button>
               </form>
             )}
+            {b.role !== 'STUDENT' && <Classrooms branch={b} />}
           </details>
         );
       })}

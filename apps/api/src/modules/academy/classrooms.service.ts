@@ -1,0 +1,179 @@
+import { ConflictException, ForbiddenException, Injectable } from '@nestjs/common';
+import { z } from 'zod';
+import type { Actor } from '../identity/auth';
+import { Repository } from '../../infrastructure/repository';
+import type { Room } from '../../../../../packages/contracts/classrooms';
+type Principal = Actor['user'];
+const id = z.string().uuid(),
+  name = z.string().trim().min(1).max(80);
+const command = z.discriminatedUnion('action', [
+  z.object({ action: z.literal('create'), branchId: id, name }).strict(),
+  z.object({ action: z.literal('teacher'), classroomId: id, username: name }).strict(),
+  z
+    .object({
+      action: z.literal('seat'),
+      classroomId: id,
+      username: name,
+      active: z.boolean(),
+    })
+    .strict(),
+  z.object({ action: z.literal('assign'), classroomId: id, editionId: name }).strict(),
+  z.object({ action: z.literal('submit'), classroomId: id, editionId: name }).strict(),
+]);
+@Injectable()
+export class ClassroomsService {
+  constructor(private db: Repository) {}
+  async list(actor: Principal): Promise<Room[]> {
+    const userId = actor.id;
+    return this.db.$transaction(
+      async (tx) => {
+        const grants = await tx.branchRole.findMany({ where: { userId } });
+        const ids = (role: string) =>
+          grants.filter((g) => g.role === role).map((g) => g.branchId);
+        const rows = await tx.classroom.findMany({
+          where:
+            actor.role === 'ADMIN'
+              ? {}
+              : {
+                  OR: [
+                    { branchId: { in: ids('BRANCH_MANAGER') } },
+                    { branchId: { in: ids('TEACHER') }, teacherId: userId },
+                    {
+                      branchId: { in: ids('STUDENT') },
+                      seats: { some: { userId, active: true } },
+                    },
+                  ],
+                },
+          orderBy: { name: 'asc' },
+          include: {
+            branch: { select: { name: true } },
+            teacher: { select: { username: true } },
+            homework: { include: { edition: { select: { key: true, active: true } } } },
+            seats: {
+              where: { active: true },
+              include: {
+                user: { select: { username: true } },
+                submissions: { select: { editionId: true, score: true } },
+              },
+            },
+          },
+        });
+        return rows.map((r) => {
+          const student = actor.role !== 'ADMIN' && ids('STUDENT').includes(r.branchId);
+          return {
+            id: r.id,
+            branchId: r.branchId,
+            branch: r.branch.name,
+            name: r.name,
+            teacher: r.teacher?.username ?? null,
+            student,
+            work: r.homework.map((h) => ({
+              editionId: h.editionId,
+              lesson: h.edition.key,
+              active: h.edition.active,
+            })),
+            roster: r.seats
+              .filter((s) => !student || s.userId === userId)
+              .map((s) => ({ username: s.user.username, results: s.submissions })),
+          };
+        });
+      },
+      { isolationLevel: 'RepeatableRead' }
+    );
+  }
+  change(actor: Principal, body: unknown) {
+    const c = command.parse(body);
+    return this.db.$transaction(async (tx) => {
+      const userId = actor.id;
+      const branchId =
+        c.action === 'create'
+          ? c.branchId
+          : (await tx.classroom.findUnique({ where: { id: c.classroomId } }))?.branchId;
+      if (!branchId) throw new ForbiddenException();
+      // Serialize roster updates with branch role changes, then read current grants.
+      await tx.$queryRaw`SELECT "id" FROM "Branch" WHERE "id" = ${branchId} FOR UPDATE`;
+      const role =
+        actor.role === 'ADMIN'
+          ? 'ADMIN'
+          : (
+              await tx.branchRole.findUnique({
+                where: { branchId_userId: { branchId, userId } },
+              })
+            )?.role;
+      const manager = role === 'ADMIN' || role === 'BRANCH_MANAGER';
+      if (c.action === 'create') {
+        if (!manager) throw new ForbiddenException();
+        return tx.classroom.upsert({
+          where: { branchId_name: { branchId, name: c.name } },
+          create: { branchId, name: c.name },
+          update: {},
+          select: { id: true },
+        });
+      }
+      const { classroomId } = c;
+      if (c.action === 'seat' || c.action === 'teacher') {
+        if (!manager) throw new ForbiddenException();
+        const target = await tx.branchRole.findFirst({
+          where: {
+            branchId,
+            user: { username: c.username },
+            role: c.action === 'seat' ? 'STUDENT' : 'TEACHER',
+          },
+        });
+        if (!target) throw new ForbiddenException();
+        if (c.action === 'teacher')
+          await tx.classroom.update({
+            where: { id: classroomId },
+            data: { teacherId: target.userId },
+          });
+        else {
+          const key = { classroomId, userId: target.userId };
+          await tx.seat.upsert({
+            where: { classroomId_userId: key },
+            create: { ...key, active: c.active },
+            update: { active: c.active },
+          });
+        }
+        return { ok: true };
+      }
+      const { editionId } = c;
+      const key = { classroomId, editionId };
+      if (c.action === 'assign') {
+        if (
+          !manager &&
+          !(
+            role === 'TEACHER' &&
+            (await tx.classroom.count({ where: { id: classroomId, teacherId: userId } }))
+          )
+        )
+          throw new ForbiddenException();
+        if (!(await tx.edition.count({ where: { id: editionId, active: true } })))
+          throw new ConflictException();
+        await tx.homework.upsert({
+          where: { classroomId_editionId: key },
+          create: key,
+          update: {},
+        });
+        return { ok: true };
+      }
+      if (
+        role !== 'STUDENT' ||
+        !(await tx.seat.count({ where: { classroomId, userId, active: true } }))
+      )
+        throw new ForbiddenException();
+      if (!(await tx.homework.count({ where: key }))) throw new ConflictException();
+      const run = await tx.lessonRun.findFirst({
+        where: { userId, editionId, steps: 3 },
+        orderBy: { score: 'desc' },
+        select: { score: true },
+      });
+      if (!run) throw new ConflictException();
+      await tx.submission.upsert({
+        where: { classroomId_userId_editionId: { ...key, userId } },
+        create: { ...key, userId, score: run.score },
+        update: { score: run.score },
+      });
+      return run;
+    });
+  }
+}

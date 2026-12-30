@@ -1,3 +1,5 @@
+import { ClassroomsController } from './classrooms.controller';
+import { ClassroomsService } from './classrooms.service';
 import { CoursesController } from './courses.controller';
 import { CoursesService } from './courses.service';
 import { IdentityModule } from '../identity/identity.module';
@@ -47,7 +49,12 @@ class GradingController {
 }
 @Module({
   imports: [SettingsModule, StorageModule, IdentityModule],
-  controllers: [AcademyController, CoursesController, GradingController],
-  providers: [AcademyService, CoursesService],
+  controllers: [
+    ClassroomsController,
+    AcademyController,
+    CoursesController,
+    GradingController,
+  ],
+  providers: [ClassroomsService, AcademyService, CoursesService],
 })
 export class AcademyModule {}

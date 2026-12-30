@@ -124,6 +124,16 @@ export class AccessService {
         where = grant(userId);
       const old = (await tx.branchRole.findUnique({ where }))?.role ?? null;
       if (!editable(authority, old, role)) throw new ForbiddenException();
+      if (old === 'TEACHER')
+        await tx.classroom.updateMany({
+          where: { branchId, teacherId: userId },
+          data: { teacherId: null },
+        });
+      if (old === 'STUDENT')
+        await tx.seat.updateMany({
+          where: { userId, classroom: { branchId } },
+          data: { active: false },
+        });
       if (role === null) await tx.branchRole.delete({ where });
       else
         await tx.branchRole.upsert({

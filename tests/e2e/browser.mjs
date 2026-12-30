@@ -73,6 +73,13 @@ try {
   const role = branch.getByRole('combobox', { name: 'Vai trò', exact: true });
   await role.selectOption('BRANCH_MANAGER');
   assert.equal(await role.inputValue(), 'BRANCH_MANAGER');
+  await branch.getByPlaceholder('Tên lớp').fill('Morning');
+  await branch.getByRole('button', { name: 'Tạo lớp', exact: true }).click();
+  await branch.getByRole('heading', { name: /Morning · 0 học viên/ }).waitFor();
+  const choice = branch.getByRole('combobox', { name: 'Giao bài', exact: true });
+  await choice.selectOption({ index: 1 });
+  await branch.getByRole('button', { name: 'Giao bài', exact: true }).click();
+  await branch.getByText(/Kết quả · 0\/0/).waitFor();
 } finally {
   await browser.close();
 }
