@@ -1,4 +1,5 @@
 'use client';
+import { ContextCards } from './ContextCards';
 import { Welcome, Explore } from './Home';
 import { Media } from '../media/Media';
 import { Academy } from '../academy/Academy';
@@ -220,8 +221,8 @@ export function Study() {
                     prefs.theme === 'system'
                       ? 'dark'
                       : prefs.theme === 'dark'
-                      ? 'light'
-                      : 'system',
+                        ? 'light'
+                        : 'system',
                 })
               }
             >
@@ -376,6 +377,13 @@ export function Study() {
           />
         ) : (
           <>
+            {tab === 1 && me.data?.username && (
+              <ContextCards
+                key={me.data.username}
+                user={me.data.username}
+                lang={prefs.language}
+              />
+            )}
             {tab === 1 ? (
               <div className="row">
                 <Button primary onClick={() => start('review', due)}>

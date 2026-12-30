@@ -11,3 +11,5 @@
 - Agent hỗ trợ lập trình đọc AGENTS.md và hướng dẫn gần mã nguồn nhất. Xem .agents/skills và .agents/workflows. Không có tác nhân AI chạy nền hay gia sư AI.
 - Free, Premium và Pro dùng giá mẫu. Trước khi mở bán cần tích hợp nhà cung cấp, xác minh webhook, đối soát giao dịch, xử lý hoàn tiền thật và kiểm thử khôi phục.
 - Chạy pnpm check, pnpm boundaries, pnpm test, pnpm test:billing và pnpm build trước khi phát hành. Xem docs/runbooks/billing.md trước khi nâng DB cũ.
+
+- V6.5 · Sprint 3 — [Context cards and FSRS](context-v6.5.md)

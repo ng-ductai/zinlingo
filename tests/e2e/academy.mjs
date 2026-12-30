@@ -103,10 +103,33 @@ try {
     await click('Màu từ loại');
     await page.locator('.dt-token').getByText('/ɡʊd/', { exact: true }).waitFor();
     await fit();
+    await page
+      .locator('.dt-token')
+      .filter({ hasText: 'buổi sáng' })
+      .locator('summary')
+      .click();
+    await click('Thêm thẻ');
+    await page.getByText('Đã thêm vào Ôn tập').waitFor();
+    await fit();
     await click('★ Câu khó');
     assert.equal(await page.locator('.dictation option').count(), 1);
     await click('★ Đánh dấu khó');
     await page.getByText('Chưa có câu phù hợp.').waitFor();
+    await page
+      .locator('nav')
+      .getByRole('button', { name: 'Ôn tập', exact: true })
+      .click();
+    const deck = page.getByRole('region', { name: 'Thẻ từ bài nghe' });
+    await deck.getByText('morning', { exact: true }).waitFor();
+    assert.doesNotMatch(await deck.textContent(), /buổi sáng|Anna/);
+    await deck.locator('select').selectOption('vi');
+    await deck.getByText('buổi sáng', { exact: true }).waitFor();
+    assert.doesNotMatch(await deck.textContent(), /morning|Anna/);
+    await click('Lật thẻ');
+    await deck.getByText('Good morning, Anna.').waitFor();
+    await fit();
+    await deck.getByRole('button', { name: 'Nhớ', exact: true }).click();
+    await deck.getByText(/Lần ôn tiếp theo/).waitFor();
     assert.deepEqual(errs, []);
     console.log(width, 'PASS');
     await page.close();
