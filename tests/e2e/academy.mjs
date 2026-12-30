@@ -130,6 +130,18 @@ try {
     await fit();
     await deck.getByRole('button', { name: 'Nhớ', exact: true }).click();
     await deck.getByText(/Lần ôn tiếp theo/).waitFor();
+    await click('Cài đặt');
+    const rate = page.getByRole('combobox', { name: 'Tốc độ đọc' });
+    await rate.selectOption({ label: '1.25×' });
+    await page.getByRole('dialog').getByText('Đã lưu', { exact: true }).waitFor();
+    await fit();
+    await page.reload({ waitUntil: 'domcontentloaded' });
+    await click('Cài đặt');
+    await rate.waitFor();
+    assert.equal(await rate.inputValue(), '1.25');
+    await click('Khôi phục mặc định');
+    await page.getByRole('dialog').getByText('Đã lưu', { exact: true }).waitFor();
+    assert.equal(await rate.inputValue(), '');
     assert.deepEqual(errs, []);
     console.log(width, 'PASS');
     await page.close();

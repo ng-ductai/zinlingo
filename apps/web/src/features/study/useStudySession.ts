@@ -1,3 +1,4 @@
+import { usePreferences } from '../settings/Preferences';
 import React, { useEffect, useState, useRef } from 'react';
 import { useTranslations } from 'next-intl';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
@@ -12,18 +13,8 @@ type Panel = Mode | 'login' | 'register' | 'detail' | 'done' | 'empty' | 'profil
 export function useStudySession() {
   const t = useTranslations(),
     client = useQueryClient();
-  const { prefs, change, guest, record, save } = useStudy();
-  const me = useQuery({
-    queryKey: ['me'],
-    queryFn: async () => {
-      try {
-        return await api<Profile>('me');
-      } catch (e) {
-        if ((e as Error).message === '401') return null;
-        throw e;
-      }
-    },
-  });
+  const { guest, record, save } = useStudy();
+  const { prefs, settings, me, change } = usePreferences();
   const bank = useQuery({
     queryKey: ['words'],
     queryFn: () => api<Word[]>('words'),
@@ -73,20 +64,37 @@ export function useStudySession() {
             (topic < 0 || topic === w.topic) &&
             (w.en + ' ' + w.vi).toLocaleLowerCase().includes(q.toLowerCase().trim())
         );
-  const stop = () => window.speechSynthesis?.cancel();
-  function speak(text: string) {
+  const playback = useRef(0);
+  const pause = useRef<number | undefined>(undefined);
+  const stop = () => {
+    playback.current++;
+    window.clearTimeout(pause.current);
+    window.speechSynthesis?.cancel();
+  };
+  useEffect(() => () => stop(), [me.data?.username]);
+  function speak(text: string, repeat = false) {
     if (!window.speechSynthesis) {
       warn(t('voice'));
       return;
     }
     stop();
-    const u = new SpeechSynthesisUtterance(text);
-    u.lang = prefs.voice;
-    u.rate = 0.85;
-    u.onerror = (e) => {
-      if (!['interrupted', 'canceled'].includes(e.error)) warn(t('voice'));
-    };
-    window.speechSynthesis.speak(u);
+    const id = playback.current;
+    let remaining = repeat ? prefs.repeats : 1;
+    function play() {
+      if (playback.current !== id) return;
+      const u = new SpeechSynthesisUtterance(text);
+      u.onend = () => {
+        if (playback.current === id && --remaining > 0)
+          pause.current = window.setTimeout(play, prefs.pause * 1000);
+      };
+      u.lang = prefs.voice;
+      u.rate = prefs.rate;
+      u.onerror = (e) => {
+        if (!['interrupted', 'canceled'].includes(e.error)) warn(t('voice'));
+      };
+      window.speechSynthesis.speak(u);
+    }
+    play();
   }
   function close() {
     if (!busy) {
@@ -166,6 +174,8 @@ export function useStudySession() {
     t,
     client,
     prefs,
+    settings,
+    stop,
     change,
     me,
     bank,

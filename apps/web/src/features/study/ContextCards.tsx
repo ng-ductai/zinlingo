@@ -1,3 +1,4 @@
+import { usePreferences } from '../settings/Preferences';
 import React, { useState } from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { api } from '../../../../../packages/api-client';
@@ -67,11 +68,14 @@ function useDeck(user: string) {
 export function ContextCards({ user, lang }: Props) {
   const { deck, grade } = useDeck(user),
     t = context[lang];
-  const [reverse, setReverse] = useState(false),
+  const { prefs, settings } = usePreferences();
+  const locked = settings.data?.locked.includes('reverse');
+  const [direction, setReverse] = useState<boolean>(),
     [open, flip] = useState('');
+  const reverse = locked ? prefs.reverse : (direction ?? prefs.reverse);
   const card = deck.data?.cards[0],
     next = deck.data?.next;
-  const token = card && card.id + '-' + card.revision;
+  const token = card && card.id + '-' + card.revision + '-' + reverse;
   const error = deck.error || grade.error;
   return (
     <section className="box stack" aria-label={t.title}>
@@ -79,7 +83,7 @@ export function ContextCards({ user, lang }: Props) {
         <h2>{t.title}</h2>
         <select
           aria-label={t.direction}
-          disabled={grade.isPending}
+          disabled={grade.isPending || locked}
           value={reverse ? 'vi' : 'en'}
           onChange={(e) => {
             setReverse(e.target.value === 'vi');

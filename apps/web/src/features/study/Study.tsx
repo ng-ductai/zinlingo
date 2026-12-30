@@ -1,4 +1,5 @@
 'use client';
+import { SettingsPanel } from '../../../../../packages/ui/SettingsPanel';
 import { ContextCards } from './ContextCards';
 import { Welcome, Explore } from './Home';
 import { Media } from '../media/Media';
@@ -24,11 +25,14 @@ const icons = [
   'M14 2L4 14h7l-1 8 10-12h-7z',
 ];
 export function Study() {
+  const [config, setConfig] = React.useState(false);
   const [focus, selectLesson] = React.useState('');
   const {
     t,
     client,
     prefs,
+    settings,
+    stop,
     change,
     me,
     bank,
@@ -154,6 +158,8 @@ export function Study() {
       setTopic(-1);
     }
   }, []);
+  const disabled = (k: keyof typeof prefs) =>
+    !!me.data && (!settings.data || settings.pending || settings.data.locked.includes(k));
   const vi = prefs.language === 'vi';
   function go(n: number, id = '') {
     selectLesson(id);
@@ -196,6 +202,7 @@ export function Study() {
             <Button
               aria-pressed={prefs.ipa}
               className={prefs.ipa ? 'active' : ''}
+              disabled={disabled('ipa')}
               onClick={() => change({ ipa: !prefs.ipa })}
             >
               IPA
@@ -203,18 +210,22 @@ export function Study() {
             <select
               aria-label="Accent"
               value={prefs.voice}
-              onChange={(e) => change({ voice: e.target.value })}
+              disabled={disabled('voice')}
+              onChange={(e) => change({ voice: e.target.value as typeof prefs.voice })}
             >
               <option value="en-US">US</option>
               <option value="en-GB">UK</option>
+              <option value="en-AU">AU</option>
             </select>
             <Button
+              disabled={disabled('language')}
               onClick={() => change({ language: prefs.language === 'vi' ? 'en' : 'vi' })}
             >
               {prefs.language.toUpperCase()}
             </Button>
             <Button
               aria-label="Theme"
+              disabled={disabled('theme')}
               onClick={() =>
                 change({
                   theme:
@@ -228,12 +239,32 @@ export function Study() {
             >
               {prefs.theme === 'dark' ? '☾' : prefs.theme === 'light' ? '☀' : '◐'}
             </Button>
+            {me.data && (
+              <Button onClick={() => setConfig(true)}>
+                {vi ? 'Cài đặt' : 'Settings'}
+              </Button>
+            )}
             <Button primary onClick={() => open(me.data ? 'profile' : 'login')}>
               {me.data?.username || t('login')}
             </Button>
           </div>
         </section>
       </header>
+      {config && me.data && (
+        <Modal
+          close={() => setConfig(false)}
+          label={vi ? 'Đóng cài đặt' : 'Close settings'}
+        >
+          <SettingsPanel state={settings} lang={prefs.language} />
+        </Modal>
+      )}
+      {!config && me.data && settings.error && (
+        <aside role="alert">
+          <Button onClick={settings.reload}>
+            {vi ? 'Tải lại cài đặt' : 'Reload settings'}
+          </Button>
+        </aside>
+      )}
       <main>
         {(bank.isError || me.isError) && (
           <aside>
@@ -314,7 +345,10 @@ export function Study() {
                   <select
                     aria-label={t('auto')}
                     value={prefs.interval}
-                    onChange={(e) => change({ interval: +e.target.value })}
+                    disabled={disabled('interval')}
+                    onChange={(e) =>
+                      change({ interval: +e.target.value as typeof prefs.interval })
+                    }
                   >
                     {[15, 30, 60, 120].map((n) => (
                       <option value={n} key={n}>
@@ -367,6 +401,7 @@ export function Study() {
           </>
         ) : tab === 2 && topic < 0 ? (
           <Academy
+            stop={stop}
             focus={focus}
             clear={() => selectLesson('')}
             key={me.data?.username || 'guest'}

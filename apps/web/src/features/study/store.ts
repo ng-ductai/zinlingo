@@ -2,13 +2,7 @@ import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
 import { dayKey, schedule } from '../../../../../packages/utils/study';
 import type { Profile, Result, Card } from '../../../../../packages/contracts';
-type Settings = {
-  language: 'vi' | 'en';
-  voice: string;
-  ipa: boolean;
-  theme: string;
-  interval: number;
-};
+import { defaults, type Preferences as Settings } from '../../../../../packages/settings';
 type State = {
   prefs: Settings;
   guest: Profile;
@@ -26,13 +20,7 @@ const blank = (wordId: string): Card => ({
 export const useStudy = create<State>()(
   persist(
     (set) => ({
-      prefs: {
-        language: 'vi',
-        voice: 'en-US',
-        ipa: true,
-        theme: 'system',
-        interval: 60,
-      },
+      prefs: defaults,
       change: (p) => set((s) => ({ prefs: { ...s.prefs, ...p } })),
       guest: { username: '', role: 'STUDENT', days: [], cards: [] },
       seen: {},

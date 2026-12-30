@@ -10,6 +10,8 @@ enum Role {
  ADMIN
 }
 model User {
+ preferences UserPreferences?
+ memberships Membership[]
  contextCards ContextCard[]
  enrollments Enrollment[]
  profileData LearnerProfile?
@@ -280,4 +282,32 @@ model ContextReview {
  due DateTime
  createdAt DateTime @default(now())
  @@id([cardId,revision])
+}
+
+model UserPreferences {
+ userId String @id
+ user User @relation(fields:[userId],references:[id],onDelete:Cascade)
+ values Json
+ version Int @default(0)
+}
+model PlatformSettings {
+ id Int @id
+ values Json
+ locked String[] @default([])
+ version Int @default(0)
+}
+model Organization {
+ id String @id @default(uuid())
+ name String
+ values Json @default("{}")
+ locked String[] @default([])
+ members Membership[]
+}
+model Membership {
+ organizationId String
+ userId String
+ user User @relation(fields:[userId],references:[id],onDelete:Cascade)
+ organization Organization @relation(fields:[organizationId],references:[id],onDelete:Cascade)
+ @@id([organizationId,userId])
+ @@index([userId])
 }
