@@ -78,3 +78,36 @@ await call('login', 201, '', { ...credentials, password: next });
 console.log(
   'PASS placement, profile, resume, isolation, retry, replay, password and sessions'
 );
+
+// Sprint 3. Canonical source, private cards and idempotent review.
+{
+  const source = { edition: sample.edition, segment: 0, word: 'morning' };
+  const add = 'notebook/words',
+    due = 'cards/due',
+    review = 'cards/review';
+  await call(add, 401, '', source);
+  await call(due, 401);
+  await call(add, 400, a, { ...source, word: 'bank' });
+  await call(add, 400, a, { ...source, vi: 'forged' });
+  const { data: card } = await call(add, 201, a, source);
+  assert.equal(card.vi, 'buổi sáng');
+  assert.equal(card.example, sample.segments[0].en);
+  assert.equal((await call(due, 200, b)).data.cards.length, 0);
+  assert.deepEqual((await call(due, 200, a)).data.cards, [card]);
+  const input = { cardId: card.id, revision: 0, rating: 2 };
+  await call(review, 404, b, input);
+  await call(review, 400, a, { ...input, rating: 4 });
+  await call(review, 400, a, { ...input, now: '2000-01-01' });
+  const [first, retry] = await Promise.all([
+    call(review, 201, a, input),
+    call(review, 201, a, input),
+  ]);
+  assert.deepEqual(first.data, retry.data);
+  await call(review, 409, a, { ...input, rating: 3 });
+  await call(review, 409, a, { ...input, revision: 1 });
+  const { data: saved } = await call(add, 201, a, source);
+  assert.equal(saved.revision, 1);
+  assert.equal(saved.due, first.data.due);
+  assert.deepEqual((await call(due, 200, a)).data, { cards: [], next: saved.due });
+  console.log('Context deck, ownership, duplicate review and scheduling passed');
+}

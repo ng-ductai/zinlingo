@@ -1,3 +1,4 @@
+import { Lookup } from '../study/ContextCards';
 import React, { useEffect, useRef, useState } from 'react';
 import { useMutation } from '@tanstack/react-query';
 import { api } from '../../../../../packages/api-client';
@@ -314,6 +315,18 @@ export function Dictation({ user, lang, lessons, speak }: Props) {
                             <small>{t.pos[info[0]]}</small>
                             <span>/{info[1]}/</span>
                             <span lang="vi">{info[2]}</span>
+                            <Lookup
+                              key={line.id + expected}
+                              user={user}
+                              lang={lang}
+                              source={{
+                                edition: line.edition!,
+                                segment: line.index,
+                                word: expected,
+                              }}
+                              meaning={info[2]}
+                              example={line.en}
+                            />
                           </>
                         ) : (
                           <small>{t.unknown}</small>

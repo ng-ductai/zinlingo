@@ -91,6 +91,15 @@ export function gloss(
   sentence: string
 ): [number, string, string] | undefined {
   const k = word.toLowerCase();
+  if (k === 'bank') {
+    if (
+      /\b(river|stream|water)\s+bank\b|bank of (the |a )?(river|stream)\b/i.test(sentence)
+    )
+      return [0, 'bæŋk', 'bờ sông'];
+    if (/\b(money|account|loan|deposit|cash|withdraw|savings|credit)\b/i.test(sentence))
+      return [0, 'bæŋk', 'ngân hàng'];
+    return undefined;
+  }
   if (k === 'have' && /have started/i.test(sentence)) return [8, 'hæv', 'đã'];
   if (k === 'to' && /to wait/i.test(sentence)) return [9, 'tə', 'dấu hiệu nguyên mẫu'];
   return Object.hasOwn(entries, k) ? entries[k] : undefined;
