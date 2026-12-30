@@ -13,7 +13,7 @@ exit /b 0
 # POWERSHELL_START
 $ErrorActionPreference='Stop'
 $ProgressPreference='SilentlyContinue'
-$sha='807181ecffd5d75e3731c9747e9d6a66305d190e'
+$sha='a41ede2148ef440059dfcc78ba922c4bb85088d4'
 $root=Join-Path $env:LOCALAPPDATA 'Zinlingo\6.13.1'
 $src=Join-Path $root 'app'
 $project='zinlingo6131'
@@ -92,7 +92,10 @@ try {
   }
   $env:BILLING_MODE='off'
   if (!$env:ZIN_PORT) { $env:ZIN_PORT='80' }
-  if ($env:ZIN_PORT -notmatch '^[1-9][0-9]{0,4}
+  if ($env:ZIN_PORT -notmatch '^[1-9][0-9]{0,4}$' -or [int]$env:ZIN_PORT -gt 65535) { throw 'Invalid ZIN_PORT' }
+  $portal="http://dev.zinlingo.localhost:$env:ZIN_PORT/"
+  $fallback="http://127.0.0.1:$env:ZIN_PORT/"
+  Invoke-ZinCompose config --quiet
   Write-Host '[3/5] Khoi dong ung dung va monitoring. Lan dau co the mat nhieu phut...'
   Invoke-ZinCompose up -d --build
   Write-Host '[4/5] Cho web, API va trang quan tri...'
@@ -120,41 +123,6 @@ try {
   catch { $portal=$fallback }
   Write-Host "Portal      $portal"
   Start-Process $portal
-  $choice=Read-Host 'Nhap S roi Enter de dung va giu du lieu. Enter de tiep tuc chay'
-  if ($choice -eq 'S') { Invoke-ZinCompose stop }
-} catch {
-  Write-Host $_.Exception.Message -ForegroundColor Red
-  Write-Host "Thu muc: $root"
-  exit 1
-} finally { if ($lock) { $lock.Dispose() } }
- -or [int]$env:ZIN_PORT -gt 65535) { throw 'Invalid ZIN_PORT' }
-  $portal="http://dev.zinlingo.localhost:$env:ZIN_PORT/"
-  $fallback="http://127.0.0.1:$env:ZIN_PORT/"
-  Invoke-ZinCompose config --quiet
-  Write-Host '[3/5] Khoi dong ung dung va monitoring. Lan dau co the mat nhieu phut...'
-  Invoke-ZinCompose up -d --build
-  Write-Host '[4/5] Cho web, API va trang quan tri...'
-  $limit=(Get-Date).AddMinutes(4)
-  $urls=@('http://localhost:4000/health','http://localhost:3000/api/words','http://localhost:3000/','http://localhost:3001/')
-  do {
-    $pending=@(foreach ($url in $urls) {
-      try { Invoke-WebRequest -UseBasicParsing -Uri $url -TimeoutSec 5 | Out-Null } catch { $url }
-    })
-    if (!$pending.Count) { break }
-    Start-Sleep 3
-  } while ((Get-Date) -lt $limit)
-  if ($pending.Count) { Invoke-ZinCompose ps -a; throw "Chua san sang: $pending" }
-  Write-Host '[5/5] Zinlingo da san sang!' -ForegroundColor Green
-  $running=@(Invoke-ZinCompose ps --services --status running)
-  $missing=@(Invoke-ZinCompose config --services | Where-Object { $_ -ne 'init' -and $_ -notin $running })
-  if ($missing.Count) { Write-Warning "Dich vu chua chay: $missing" }
-  Write-Host "Learn       http://localhost:3000"
-  Write-Host "Admin       http://localhost:3001    user: admin"
-  Write-Host "Grafana     http://localhost:3002"
-  Write-Host "Prometheus  http://localhost:9090"
-  Write-Host "MinIO       http://localhost:9001"
-  Write-Host "ADMIN_PASSWORD nam trong $envFile (khong chia se file nay)"
-  Start-Process 'http://localhost:3000/'
   $choice=Read-Host 'Nhap S roi Enter de dung va giu du lieu. Enter de tiep tuc chay'
   if ($choice -eq 'S') { Invoke-ZinCompose stop }
 } catch {

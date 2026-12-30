@@ -23,6 +23,10 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 24
+      - name: Validate desktop launchers
+        run: |
+          bash -n scripts/Zinlingo-6.13.1-macOS.command
+          pwsh -NoProfile -File scripts/check-launcher.ps1
       - run: node scripts/release.mjs check
       - run: node --test tests/unit/*.test.mjs
       - run: node scripts/boundaries.mjs

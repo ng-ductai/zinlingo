@@ -2,7 +2,7 @@
 set -euo pipefail
 umask 077
 export PATH="/Applications/Docker.app/Contents/Resources/bin:/usr/local/bin:/opt/homebrew/bin:$HOME/.docker/bin:$PATH"
-sha=807181ecffd5d75e3731c9747e9d6a66305d190e
+sha=a41ede2148ef440059dfcc78ba922c4bb85088d4
 root="$HOME/Library/Application Support/Zinlingo/6.13.1"
 mkdir -p "$root"
 cd "$root"
