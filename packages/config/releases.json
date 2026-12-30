@@ -1,5 +1,15 @@
 [
   {
+    "version": "6.13.1",
+    "title": "Local Developer Portal",
+    "jira": 10004,
+    "issues": [
+      "LINGO-419",
+      "LINGO-420",
+      "LINGO-421"
+    ]
+  },
+  {
     "version": "6.13.0",
     "title": "Branch Directory & Account Controls",
     "jira": 10003,

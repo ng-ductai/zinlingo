@@ -1,0 +1,20 @@
+# Local only. Use with compose.yaml and --profile monitoring.
+services:
+  api:
+    environment:
+      ORIGINS: "${ORIGINS:-http://localhost:3000,http://localhost:3001},http://zinlingo.localhost,http://learn.zinlingo.localhost,http://admin.zinlingo.localhost,http://api.zinlingo.localhost,http://zinlingo.localhost:${ZIN_PORT:-80},http://learn.zinlingo.localhost:${ZIN_PORT:-80},http://admin.zinlingo.localhost:${ZIN_PORT:-80},http://api.zinlingo.localhost:${ZIN_PORT:-80}"
+  portal:
+    image: node:24-alpine
+    user: node
+    read_only: true
+    working_dir: /portal
+    command: ["node","server.mjs"]
+    volumes:
+      - ./infrastructure/local:/portal:ro
+      - ./apps/web/public/version.json:/version.json:ro
+  local-edge:
+    image: nginx:alpine
+    depends_on: [portal, gateway, admin, api]
+    ports: ["127.0.0.1:${ZIN_PORT:-80}:80"]
+    volumes:
+      - ./infrastructure/local/edge.conf:/etc/nginx/conf.d/default.conf:ro

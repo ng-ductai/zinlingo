@@ -28,7 +28,7 @@ jobs:
       - run: node scripts/boundaries.mjs
       - run: node scripts/setup.mjs
       - run: docker compose --profile monitoring config -q
-      - run: BILLING_MODE=sandbox docker compose up -d --build
+      - run: BILLING_MODE=sandbox ZIN_PORT=18080 docker compose -f compose.yaml -f compose.dev.yaml up -d --build
       - run: |
           curl -fsS --retry 20 --retry-all-errors --max-time 5 --retry-delay 3 http://localhost:3000/api/words >/dev/null
           node --env-file=.env tests/integration/platform.mjs
@@ -41,5 +41,11 @@ jobs:
           /tmp/browser/node_modules/.bin/playwright install --with-deps chromium
           node --env-file=.env /tmp/browser/browser.mjs
           node /tmp/browser/academy.mjs
+      - name: Check local reverse proxy and portal
+        env:
+          ZIN_PORT: "18080"
+        run: |
+          curl --retry 15 --retry-all-errors --retry-delay 2 -fsS http://127.0.0.1:18080/ >/dev/null
+          node tests/integration/local-portal.mjs
       - if: always()
-        run: docker compose down -v
+        run: docker compose -f compose.yaml -f compose.dev.yaml down -v
