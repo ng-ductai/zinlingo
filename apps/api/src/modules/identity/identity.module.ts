@@ -1,3 +1,4 @@
+import { AccessService, AccessController } from './access';
 import { Module } from '@nestjs/common';
 import { JwtModule } from '@nestjs/jwt';
 import { PassportModule } from '@nestjs/passport';
@@ -11,8 +12,8 @@ import { StorageModule } from '../../infrastructure/storage.module';
     PassportModule,
     JwtModule.register({ secret: secret(), signOptions: { expiresIn: '7d' } }),
   ],
-  controllers: [AuthController],
-  providers: [SessionStrategy, AuthService, AdminGuard],
+  controllers: [AccessController, AuthController],
+  providers: [AccessService, SessionStrategy, AuthService, AdminGuard],
   exports: [AdminGuard, PassportModule],
 })
 export class IdentityModule {}

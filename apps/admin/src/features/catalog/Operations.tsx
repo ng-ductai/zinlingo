@@ -129,6 +129,7 @@ function History() {
           }}
         >
           <option value="">Tất cả</option>
+          <option value="access">Phân quyền</option>
           <option value="controls">Tính năng và thông báo</option>
           <option value="settings">Mặc định và khóa</option>
         </select>
@@ -151,15 +152,18 @@ function History() {
                 <details key={entry.id}>
                   <summary style={{ cursor: 'pointer' }}>
                     #{entry.id} ·{' '}
-                    {entry.action === 'controls'
-                      ? 'Tính năng và thông báo'
-                      : 'Mặc định và khóa'}{' '}
+                    {entry.action === 'access'
+                      ? 'Phân quyền'
+                      : entry.action === 'controls'
+                        ? 'Tính năng và thông báo'
+                        : 'Mặc định và khóa'}{' '}
                     · {new Date(entry.createdAt).toLocaleString('vi-VN')}
                   </summary>
-                  <p>Admin · {entry.actorId}</p>
+                  <p>Người thực hiện · {entry.actorId}</p>
                   {Object.keys(entry.after)
                     .filter(
                       (k) =>
+                        entry.action === 'access' ||
                         JSON.stringify(entry.before[k]) !== JSON.stringify(entry.after[k])
                     )
                     .map((k) => (

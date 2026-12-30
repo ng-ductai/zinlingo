@@ -67,7 +67,7 @@ export class ControlsService {
   async history(query: unknown) {
     const { action, before } = z
       .object({
-        action: z.enum(['controls', 'settings']).optional(),
+        action: z.enum(['controls', 'settings', 'access']).optional(),
         before: z
           .string()
           .regex(/^[1-9]\d{0,9}$/)

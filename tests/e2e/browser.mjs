@@ -64,6 +64,12 @@ try {
   await admin.reload();
   await admin.getByText(/Quản trị tính năng ·/).click();
   assert.equal(await media.isChecked(), true);
+  const org = 'QA-' + Date.now();
+  await admin.getByLabel('Tên tổ chức', { exact: true }).fill(org);
+  await admin.getByLabel('Tên chi nhánh', { exact: true }).fill('Central');
+  await admin.getByRole('button', { name: 'Tạo chi nhánh', exact: true }).click();
+  await admin.getByText(org + ' / Central · Quản trị hệ thống', { exact: true }).click();
+  await admin.getByLabel('Vai trò', { exact: true }).waitFor();
 } finally {
   await browser.close();
 }

@@ -17,3 +17,5 @@
 - V6.6 · [Settings Center, User Preferences và Multi-tenant](settings-v6.6.md)
 
 - V6.7 · [Feature Flags, Admin Configuration và Audit Logs](operations-v6.7.md)
+
+- [V6.8 · LINGO-408 · Phân quyền chi nhánh](access-v6.8.md)
