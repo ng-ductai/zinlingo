@@ -1,0 +1,68 @@
+[
+  {
+    "version": "6.11.0",
+    "title": "Version Management & Release Automation",
+    "jira": 10001,
+    "issues": [
+      "LINGO-411"
+    ]
+  },
+  {
+    "version": "6.10.0",
+    "title": "Learning Analytics & Reports",
+    "jira": 10000,
+    "issues": [
+      "LINGO-410"
+    ]
+  },
+  {
+    "version": "6.9.0",
+    "title": "Classroom & Student Management",
+    "issues": [
+      "LINGO-409"
+    ]
+  },
+  {
+    "version": "6.8.0",
+    "title": "Branch RBAC",
+    "issues": [
+      "LINGO-408"
+    ]
+  },
+  {
+    "version": "6.7.0",
+    "title": "Feature Flags, Admin Configuration & Audit Logs",
+    "issues": [
+      "LINGO-404",
+      "LINGO-405",
+      "LINGO-406",
+      "LINGO-407"
+    ]
+  },
+  {
+    "version": "6.6.0",
+    "title": "Settings Center",
+    "issues": [
+      "LINGO-400",
+      "LINGO-401",
+      "LINGO-402",
+      "LINGO-403"
+    ]
+  },
+  {
+    "version": "6.5.0",
+    "title": "Thẻ ôn theo ngữ cảnh"
+  },
+  {
+    "version": "6.4.0",
+    "title": "Nghe chép chính tả"
+  },
+  {
+    "version": "6.3.0",
+    "title": "Lộ trình khóa học"
+  },
+  {
+    "version": "6.2.0",
+    "title": "Zinlingo Learn, Media & Studio"
+  }
+]
