@@ -1,4 +1,5 @@
 'use client';
+import { usePreferences } from '../settings/Preferences';
 import { SettingsPanel } from '../../../../../packages/ui/SettingsPanel';
 import { ContextCards } from './ContextCards';
 import { Welcome, Explore } from './Home';
@@ -25,6 +26,7 @@ const icons = [
   'M14 2L4 14h7l-1 8 10-12h-7z',
 ];
 export function Study() {
+  const { config: runtime, cards } = usePreferences();
   const [config, setConfig] = React.useState(false);
   const [focus, selectLesson] = React.useState('');
   const {
@@ -183,20 +185,22 @@ export function Study() {
         <section className="row">
           <Logo />
           <nav>
-            {tabs.map((key, n) => (
-              <Button
-                key={key}
-                className={tab === n ? 'active' : ''}
-                onClick={() => {
-                  selectLesson('');
-                  setTab(n);
-                  setTopic(-1);
-                  search('');
-                }}
-              >
-                {!n && !me.data ? (vi ? 'Trang chủ' : 'Home') : t(key)}
-              </Button>
-            ))}
+            {tabs.map((key, n) =>
+              n === 5 && !runtime?.media ? null : (
+                <Button
+                  key={key}
+                  className={tab === n ? 'active' : ''}
+                  onClick={() => {
+                    selectLesson('');
+                    setTab(n);
+                    setTopic(-1);
+                    search('');
+                  }}
+                >
+                  {!n && !me.data ? (vi ? 'Trang chủ' : 'Home') : t(key)}
+                </Button>
+              )
+            )}
           </nav>
           <div className="row tools">
             <Button
@@ -266,6 +270,16 @@ export function Study() {
         </aside>
       )}
       <main>
+        {runtime && (runtime[prefs.language] || runtime.support) && (
+          <aside style={{ overflowWrap: 'anywhere' }}>
+            {runtime[prefs.language]}{' '}
+            {runtime.support && (
+              <a href={'mailto:' + runtime.support}>
+                {vi ? 'Liên hệ hỗ trợ' : 'Contact support'}
+              </a>
+            )}
+          </aside>
+        )}
         {(bank.isError || me.isError) && (
           <aside>
             {me.data ? t('error') : t('fallback')}{' '}
@@ -280,7 +294,9 @@ export function Study() {
             </strong>
           </div>
         )}
-        {tab === 5 ? (
+        {tab === 5 && !runtime?.media ? (
+          <p>{vi ? 'Media tạm dừng' : 'Media unavailable'}</p>
+        ) : tab === 5 ? (
           <Media
             lang={prefs.language}
             speak={speak}
@@ -412,7 +428,7 @@ export function Study() {
           />
         ) : (
           <>
-            {tab === 1 && me.data?.username && (
+            {tab === 1 && cards && me.data?.username && (
               <ContextCards
                 key={me.data.username}
                 user={me.data.username}

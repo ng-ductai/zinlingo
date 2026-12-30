@@ -23,6 +23,7 @@ export function useSettings(user: string, admin = false) {
     onSuccess: async (data) => {
       await client.cancelQueries({ queryKey });
       client.setQueryData(queryKey, data);
+      if (admin) void client.invalidateQueries({ queryKey: ['configAudit'] });
     },
   });
   const data = query.data;

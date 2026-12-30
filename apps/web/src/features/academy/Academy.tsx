@@ -1,3 +1,4 @@
+import { usePreferences } from '../settings/Preferences';
 import { Dictation } from './Dictation';
 import { dictation } from '../../../../../packages/i18n/dictation';
 import { Courses } from './Courses';
@@ -18,6 +19,7 @@ type Props = {
   stop: () => void;
 };
 export function Academy({ user, lang, login, speak, stop, focus, clear }: Props) {
+  const { config } = usePreferences();
   const a = useAcademy(user),
     t = academy[lang],
     { current: c, profile: p } = a;
@@ -353,9 +355,11 @@ export function Academy({ user, lang, login, speak, stop, focus, clear }: Props)
   return (
     <fieldset disabled={a.busy} className="academy">
       <div className="row ac-tabs">
-        <B aria-pressed={a.view === 'dictation'} onClick={() => a.show('dictation')}>
-          {dictation[lang].title}
-        </B>
+        {config?.dictation && (
+          <B aria-pressed={a.view === 'dictation'} onClick={() => a.show('dictation')}>
+            {dictation[lang].title}
+          </B>
+        )}
         {(['path', 'free', 'history', 'profile'] as const).map((k) => (
           <B
             key={k}
@@ -372,7 +376,7 @@ export function Academy({ user, lang, login, speak, stop, focus, clear }: Props)
           </B>
         ))}
       </div>
-      {a.view === 'dictation' ? (
+      {config?.dictation && a.view === 'dictation' ? (
         <Dictation
           stop={stop}
           key={user}

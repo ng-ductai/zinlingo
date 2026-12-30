@@ -1,0 +1,16 @@
+BEGIN;
+CREATE TABLE "RuntimeConfig" (
+ id INTEGER PRIMARY KEY CHECK(id=1),
+ media BOOLEAN NOT NULL DEFAULT TRUE, dictation BOOLEAN NOT NULL DEFAULT TRUE,
+ cards TEXT[] NOT NULL DEFAULT ARRAY['free','premium','pro']::TEXT[],
+ vi TEXT NOT NULL DEFAULT '', en TEXT NOT NULL DEFAULT '', support TEXT NOT NULL DEFAULT '',
+ version INTEGER NOT NULL DEFAULT 0
+);
+INSERT INTO "RuntimeConfig"(id) VALUES (1);
+CREATE TABLE "ConfigAudit" (
+ id SERIAL PRIMARY KEY, "actorId" TEXT NOT NULL, action TEXT NOT NULL,
+ "before" JSONB NOT NULL, "after" JSONB NOT NULL,
+ "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+CREATE INDEX "ConfigAudit_action_id_idx" ON "ConfigAudit"(action,id);
+COMMIT;

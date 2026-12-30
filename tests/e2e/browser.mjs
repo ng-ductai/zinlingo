@@ -25,9 +25,7 @@ try {
     await page.getByRole('button', { name: /Next/ }).click();
     await page.keyboard.press('Escape');
     assert.equal(
-      await page.evaluate(
-        () => document.documentElement.scrollWidth <= innerWidth
-      ),
+      await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth),
       true
     );
     assert.deepEqual(errors, []);
@@ -39,6 +37,33 @@ try {
   await admin.getByLabel('Mật khẩu').fill(process.env.ADMIN_PASSWORD);
   await admin.getByRole('button', { name: 'Đăng nhập' }).click();
   await admin.getByText('Kho từ vựng').waitFor();
+  await admin.getByText(/Quản trị tính năng ·/).click();
+  await admin.getByRole('heading', { name: 'Nhật ký cấu hình' }).waitFor();
+  const media = admin.getByRole('checkbox', { name: 'Zinlingo Media', exact: true });
+  await media.uncheck();
+  const save = admin.getByRole('button', { name: 'Lưu cấu hình', exact: true });
+  const commit = async () => {
+    const response = admin.waitForResponse(
+      (r) => r.url().endsWith('/admin/controls') && r.request().method() === 'PUT'
+    );
+    await save.click();
+    const result = await response;
+    assert.equal(result.status(), 200);
+    const { version } = await result.json();
+    await admin
+      .getByText('Phạm vi toàn hệ thống · Phiên bản ' + version, { exact: true })
+      .waitFor();
+  };
+  await commit();
+  await admin
+    .getByText(/Tính năng và thông báo ·/)
+    .first()
+    .waitFor();
+  await media.check();
+  await commit();
+  await admin.reload();
+  await admin.getByText(/Quản trị tính năng ·/).click();
+  assert.equal(await media.isChecked(), true);
 } finally {
   await browser.close();
 }
