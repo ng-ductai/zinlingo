@@ -1,3 +1,4 @@
+import { version } from '../../../packages/config/version';
 import { createServer } from 'node:http';
 import { startEvents } from './events';
 import { redis } from '../../../packages/config/redis';
@@ -29,18 +30,18 @@ const worker = new Worker(
     concurrency: 1,
   }
 );
-worker.on('completed', (job) =>
-  log('worker', { event: 'export', job: job.id })
-);
+worker.on('completed', (job) => log('worker', { event: 'export', job: job.id }));
 worker.on('failed', (job, e) =>
   log('worker', { event: 'failed', job: job?.id, error: e.name })
 );
-worker.on('error', (e) =>
-  log('worker', { event: 'worker.error', error: e.name })
-);
+worker.on('error', (e) => log('worker', { event: 'worker.error', error: e.name }));
 const events = startEvents(db);
 let closing = false;
 const probe = createServer(async (req, res) => {
+  if (req.url === '/version') {
+    res.setHeader('Content-Type', 'application/json');
+    return res.end(JSON.stringify({ version }));
+  }
   if (req.url === '/live') return res.end('ok');
   if (req.url !== '/ready') {
     res.statusCode = 404;

@@ -1,23 +1,40 @@
-# Đối chiếu phiên bản Zinlingo
+# LINGO-411 · Quản lý phiên bản Zinlingo
 
-| Thành phần | Cách xác định |
-| --- | --- |
-| Mã nguồn | Nhánh tính năng qua PR vào develop, sau đó PR vào main. Tag vMAJOR.MINOR.PATCH và GitHub Release trỏ tới commit đã kiểm tra trên main. |
-| API | Đường dẫn /api/v1 xác định thế hệ giao diện. Số này độc lập với số phiên bản sản phẩm. |
-| Bài học | Edition có key và version duy nhất theo cặp. LessonRun và Homework giữ editionId để đối chiếu phiên bản đã học hoặc được giao. |
-| Cơ sở dữ liệu | Các migration có thứ tự trong packages/database/prisma/migrations. Đối chiếu bằng prisma migrate status với schema tương ứng trên môi trường cần kiểm tra. Giữ nguyên migration đã áp dụng. |
-| Triển khai | Workflow Build release images chạy thủ công từ main, gắn SHA vào ảnh web, admin, api và worker. Đối chiếu SHA với tag và kiểm tra digest thực tế từng dịch vụ. |
+## Kiểm tra bản đang chạy
 
-## Ví dụ kiểm tra
+Web và admin hiển thị phiên bản đã đóng gói ở cuối trang. Admin có lịch sử phiên bản. Mỗi giao diện đọc /version.json của chính nó khi mở trang, quay lại tab và sau mỗi 5 phút khi tab đang hiển thị. Nếu có bản mới hơn, người dùng tự chọn thời điểm tải lại để tránh mất bài đang làm. Các bản web trước 6.11 chưa có cơ chế này.
 
-Chạy trong checkout đã cập nhật tag.
+GET /api/v1/version và Swagger dùng cùng số phiên bản sản phẩm. Worker trả GET /version trên cổng probe nội bộ 4001. API v1 là thế hệ giao diện. Bài học vẫn gắn Edition và editionId, còn database dùng Prisma migrations. Đối chiếu SHA của tag bằng git rev-parse 'v6.10.0^{commit}' rồi kiểm tra digest thật của từng image đang chạy.
+
+## Chuẩn bị bản tiếp theo
+
+Nguồn chính là packages/config/releases.json theo thứ tự mới nhất trước. Dòng đầu là bản đang phát triển hoặc đã phát hành. Kiểm tra trạng thái công bố trên GitHub Releases. Đọc CHANGELOG.md để xem tiêu đề và liên kết Jira.
+
+1. Tạo Jira Release trên LINGO, gắn Fix versions cho ticket, lấy số ID trong URL. Trên nhánh tính năng đã commit, chạy git fetch origin --tags. Thay các giá trị minh họa dưới đây bằng tiêu đề, ID và mã ticket thật.
+2. Chạy lệnh chuẩn bị một lần. Chế độ auto đọc các commit ngoài merge kể từ tag hiện tại. BREAKING CHANGE hoặc dấu ! trước dấu hai chấm của loại commit tăng major, feat tăng minor, còn lại tăng patch. Có thể chỉ định major, minor hoặc patch thay cho auto.
+3. Kiểm tra thay đổi trước khi commit. Lệnh sinh đồng thời changelog, package gốc, bốn ứng dụng, hai tệp version.json và Helm. CI chặn sai lệch. Sau đó mở PR vào develop và PR từ develop sang main.
 
 ~~~sh
-git rev-parse 'v6.9.0^{commit}'
-git describe --tags --always --dirty
-pnpm exec prisma migrate status --schema packages/database/prisma/schema.prisma
+node scripts/release.mjs prepare auto 'Tên bản mới' 12345 LINGO-999
+node scripts/release.mjs check
+node scripts/release.mjs notes
+git diff
 ~~~
 
-Lệnh thứ nhất cho commit phát hành. Lệnh thứ hai mô tả mã đang mở. Lệnh cuối dùng kết nối database của môi trường hiện tại. Không đưa thông tin kết nối vào log chia sẻ.
+## Công bố
 
-Chart Helm tại thời điểm rà soát V6.10 vẫn ghi 6.1.0 ở version, appVersion và giá trị tag mặc định. Khi triển khai cần kiểm tra ảnh đã được xây dựng, dùng tag SHA đã xác minh và ghi lại digest. GitHub Release không tự cập nhật cụm. Chưa có màn hình hiển thị phiên bản đang chạy. Khi quay lui cần kiểm tra tương thích schema trước khi đổi ảnh.
+Chọn Release Zinlingo trong GitHub Actions trên main. Mặc định chỉ xem trước. Bật publish để tạo GitHub Release với ghi chú tự sinh và liên kết Jira. Hoặc từ checkout main sạch, chạy node scripts/publish.mjs để xem trước và thêm --publish khi công bố. Cả hai cách kiểm tra SHA main, hai workflow push và tag trùng. Công bố qua token nội bộ Actions có thể không tạo lượt CI mới trên tag. Kiểm tra SHA tag khớp commit đã qua CI.
+
+Sau khi xác minh tag, gắn URL GitHub Release vào Related work của Jira, kiểm tra ticket Done rồi chuyển phiên bản Jira sang Released. Bước này dùng tài khoản Jira của người vận hành. Repo không lưu thông tin xác thực Jira.
+
+## Đóng gói và quay lui
+
+Build release images chạy riêng trên main khi tag đúng SHA, đẩy cả tag SHA và số phiên bản. Helm production mặc định lấy số phiên bản, dev dùng local và dev. Xác minh image đã tồn tại trước khi nâng cấp, ưu tiên ghi đè tag bằng SHA đã kiểm tra. GitHub Release không triển khai production.
+
+Dùng helm history để chọn revision superseded từng chạy thành công trước revision đang chạy. Ví dụ xem trước trên context staging, namespace lingo, revision 3.
+
+~~~sh
+sh scripts/rollback.sh staging lingo 3
+~~~
+
+Chỉ thêm --apply khi đã xác nhận context, image, sao lưu và tương thích schema. Kiểm tra lại probe, phiên bản và smoke test. Script không hoàn tác database. Với GitOps, revert cấu hình trong Git theo docs/runbooks/kubernetes.md. Nếu cần quay lui từ 6.11 về 6.10, bản cũ chưa có endpoint phiên bản và chưa đồng bộ số Helm. Dùng digest đã xác minh thay vì suy đoán từ chart cũ.

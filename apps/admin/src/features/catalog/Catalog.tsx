@@ -1,3 +1,4 @@
+import { BuildInfo } from '../../../../../packages/ui/BuildInfo';
 import { Access, type AccessView } from './Access';
 import { Operations } from './Operations';
 import { Defaults } from './Defaults';
@@ -214,6 +215,7 @@ export function Admin() {
           </>
         )}
       </main>
+      <BuildInfo admin />
     </>
   );
 }

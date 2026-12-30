@@ -1,4 +1,5 @@
 'use client';
+import { BuildInfo } from '../../../../../packages/ui/BuildInfo';
 import { usePreferences } from '../settings/Preferences';
 import { SettingsPanel } from '../../../../../packages/ui/SettingsPanel';
 import { ContextCards } from './ContextCards';
@@ -472,6 +473,7 @@ export function Study() {
         )}
         {!panel && error && <aside role="alert">{error}</aside>}
       </main>
+      <BuildInfo lang={prefs.language} />
       {panel && (
         <Modal close={close} label={t('close')}>
           <fieldset disabled={busy}>

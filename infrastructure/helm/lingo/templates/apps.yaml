@@ -20,6 +20,7 @@ spec:
     metadata:
       labels:
         app: {{ $id }}
+        app.kubernetes.io/version: {{ $.Chart.AppVersion | quote }}
         app.kubernetes.io/instance: {{ $.Release.Name }}
         app.kubernetes.io/component: {{ $name }}
     spec:

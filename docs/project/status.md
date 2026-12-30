@@ -23,4 +23,5 @@
 - [V6.9 · LINGO-409 · Lớp học và kết quả](classrooms-v6.9.md)
 
 - [V6.10 · LINGO-410 · Báo cáo học tập](analytics-v6.10.md)
-- [Đối chiếu phiên bản](versioning.md)
+
+- [V6.11 · LINGO-411 · Quản lý phiên bản, phát hành và rollback](versioning.md)

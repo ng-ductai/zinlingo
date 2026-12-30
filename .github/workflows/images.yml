@@ -24,7 +24,12 @@ jobs:
           REGISTRY: ghcr.io/ng-ductai
           TAG: ${{ github.sha }}
         run: |
+          version=$(node -p "require('./packages/config/releases.json')[0].version")
+          git fetch origin "refs/tags/v$version:refs/tags/v$version"
+          test "$(git rev-parse "v$version^{commit}")" = "$TAG"
           sh scripts/images.sh
           for app in web api admin worker; do
             docker push "$REGISTRY/lingo-$app:$TAG"
+            docker tag "$REGISTRY/lingo-$app:$TAG" "$REGISTRY/lingo-$app:$version"
+            docker push "$REGISTRY/lingo-$app:$version"
           done

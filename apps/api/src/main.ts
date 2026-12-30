@@ -1,3 +1,4 @@
+import { version } from '../../../packages/config/version';
 import 'reflect-metadata';
 import { trace } from '@opentelemetry/api';
 import { log } from '../../../packages/config/log';
@@ -51,7 +52,7 @@ async function main() {
     app,
     SwaggerModule.createDocument(
       app,
-      new DocumentBuilder().setTitle('Zinlingo API').setVersion('6.2').build()
+      new DocumentBuilder().setTitle('Zinlingo API').setVersion(version).build()
     )
   );
   await app.listen(Number(process.env.PORT || 4000), process.env.HOST || '0.0.0.0');
