@@ -104,7 +104,7 @@ export function Access({ view }: { view: AccessView }) {
                 </label>
                 <label>
                   Vai trò
-                  <select name="role">
+                  <select name="role" aria-label="Vai trò">
                     {options.map((o) => (
                       <option key={o} value={o}>
                         {labels[o]}
