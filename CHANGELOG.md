@@ -1,5 +1,9 @@
 # Zinlingo
 
+## [v6.13.1](https://github.com/ng-ductai/zinlingo/releases/tag/v6.13.1)
+
+Local Developer Portal · [Jira Release](https://ngductai.atlassian.net/projects/LINGO/versions/10004/tab/release-report-all-issues) · [LINGO-419](https://ngductai.atlassian.net/browse/LINGO-419) · [LINGO-420](https://ngductai.atlassian.net/browse/LINGO-420) · [LINGO-421](https://ngductai.atlassian.net/browse/LINGO-421)
+
 ## [v6.13.0](https://github.com/ng-ductai/zinlingo/releases/tag/v6.13.0)
 
 Branch Directory & Account Controls · [Jira Release](https://ngductai.atlassian.net/projects/LINGO/versions/10003/tab/release-report-all-issues) · [LINGO-413](https://ngductai.atlassian.net/browse/LINGO-413) · [LINGO-414](https://ngductai.atlassian.net/browse/LINGO-414) · [LINGO-415](https://ngductai.atlassian.net/browse/LINGO-415)

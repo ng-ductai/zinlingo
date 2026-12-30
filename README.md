@@ -2,7 +2,56 @@
 
 **Học tự nhiên. Nói tự tin.** · Learn naturally. Speak confidently.
 
-## Chạy Zinlingo v6.13.0 trên máy cá nhân
+## Chạy Zinlingo v6.13.1 trên Windows và macOS
+
+Cài [Docker Desktop](https://www.docker.com/products/docker-desktop/) và chọn Linux containers. Dừng bản cũ trước vì các cổng dùng chung. Lần đầu cần Internet để tải [bản mã nguồn cố định](https://github.com/ng-ductai/zinlingo/commit/807181ecffd5d75e3731c9747e9d6a66305d190e) và build Docker. Không cần Git hay Node.js trên máy.
+
+- **Windows** · [Mở launcher](scripts/Zinlingo-6.13.1-Windows.cmd), chọn **Download raw file**, giữ đuôi `.cmd` và nhấp đúp. Thư mục dữ liệu cấu hình là `%LOCALAPPDATA%\Zinlingo\6.13.1`.
+- **macOS** · [Mở launcher](scripts/Zinlingo-6.13.1-macOS.command), chọn **Download raw file**. Nếu tải qua trình duyệt, trong Terminal chạy `chmod +x "$HOME/Downloads/Zinlingo-6.13.1-macOS.command"` một lần. Sau đó nhấp đúp trong Finder. Thư mục cấu hình là `~/Library/Application Support/Zinlingo/6.13.1`. Nếu macOS chặn tệp, kiểm tra nguồn trước khi cấp phép theo cài đặt của máy.
+
+Cả hai launcher mở [Developer Portal](http://dev.zinlingo.localhost) khi ứng dụng sẵn sàng. Dùng tài khoản `admin` và giá trị `ADMIN_PASSWORD` trong file `.env` riêng của bản cài. Nhấn **Enter** để giữ ứng dụng chạy hoặc **S + Enter** để dừng. Nhấp đúp lại để khởi động. Project Compose `zinlingo6131` có dữ liệu riêng, không tự sao chép DB 6.13.0. Không chạy đồng thời hai phiên bản.
+
+| Dịch vụ | Tên miền local | Cổng trực tiếp |
+| --- | --- | --- |
+| Portal | http://dev.zinlingo.localhost | http://127.0.0.1 |
+| Learn, Media | http://learn.zinlingo.localhost hoặc http://zinlingo.localhost | http://localhost:3000 |
+| Admin, Studio | http://admin.zinlingo.localhost | http://localhost:3001 |
+| API | http://api.zinlingo.localhost/docs | http://localhost:4000/docs |
+| Grafana | http://grafana.zinlingo.localhost | http://localhost:3002 |
+| Prometheus và MinIO | Truy cập bằng cổng trực tiếp | http://localhost:9090 và http://localhost:9001 |
+
+Portal cập nhật mỗi 15 giây. Kiểm tra Learn và Admin qua version.json, API và worker qua health/readiness, MinIO qua endpoint live và các dịch vụ giám sát qua endpoint riêng. Nếu trình duyệt không phân giải tên miền, dùng 127.0.0.1 để chuyển sang liên kết cổng trực tiếp. Cookie đăng nhập tách theo tên miền. OAuth và email thật cần cấu hình riêng. Xem [hướng dẫn danh tính](docs/project/identity-v6.12.md).
+
+### Cổng dự phòng và vận hành
+
+Nếu cổng 80 bận, chạy launcher từ thư mục tải xuống với biến `ZIN_PORT`. Ví dụ dùng 8080 rồi mở http://127.0.0.1:8080 hoặc http://dev.zinlingo.localhost:8080. Dùng cùng biến khi chạy lại.
+
+```powershell
+$env:ZIN_PORT="8080"
+.\Zinlingo-6.13.1-Windows.cmd
+```
+
+```sh
+ZIN_PORT=8080 ./Zinlingo-6.13.1-macOS.command
+```
+
+Để dừng sau khi đóng cửa sổ, mở Terminal hoặc PowerShell trong thư mục con `app` của bản cài rồi chạy:
+
+```sh
+docker compose -p zinlingo6131 --env-file ../.env -f compose.local.yaml -f compose.dev.yaml --profile monitoring stop
+```
+
+**Từ source checkout** có file .env đã chuẩn bị theo hướng dẫn bên dưới, chạy tại gốc repo:
+
+```sh
+docker compose -f compose.yaml -f compose.dev.yaml --profile monitoring up -d --build
+docker compose -f compose.yaml -f compose.dev.yaml --profile monitoring ps -a
+node tests/integration/local-portal.mjs
+```
+
+`compose.dev.yaml` chỉ dùng cho máy cá nhân. Bỏ file này nếu chỉ muốn các cổng cũ. Không đưa proxy local lên production. Danh sách host được phép nằm ở `infrastructure/local/edge.conf`, origin và cổng cấu hình trong Compose. Không dùng `down -v` nếu cần giữ dữ liệu.
+
+## Bản cũ v6.13.0 trên máy cá nhân
 
 Cả hai cách dưới đây dùng [cùng bản mã nguồn](https://github.com/ng-ductai/zinlingo/commit/ac7091ad3d566f77cd96be6b874ac11907843d6a) và bật cả giám sát. Lần đầu cần Internet để tải mã nguồn, image và các gói phụ thuộc. Cài [Docker Desktop](https://www.docker.com/products/docker-desktop/) trước khi bắt đầu.
 
