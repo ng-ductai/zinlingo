@@ -1,3 +1,9 @@
+# Zinlingo v6.12 · Sprint 4
+
+[Phạm vi và kiểm thử](identity-v6.12.md) · [Roadmap](roadmap-v7.md). Bản phát hành gần nhất trên main là v6.11.0.
+
+## Ghi chú lịch sử
+
 # Zinlingo V6.2
 
 - Đọc docs/v6.1/README.md. Studio quản lý Content, phiên bản Edition và lịch sử thao tác. API Academy đọc Edition, chấm theo editionId. Media dùng cùng ID. Không chỉnh trực tiếp SQL migration đã áp dụng.

@@ -1,4 +1,6 @@
 'use client';
+import { AccountActions, Recovery } from './Identity';
+import { identity } from '../../../../../packages/i18n/identity';
 import { BuildInfo } from '../../../../../packages/ui/BuildInfo';
 import { usePreferences } from '../settings/Preferences';
 import { SettingsPanel } from '../../../../../packages/ui/SettingsPanel';
@@ -163,6 +165,7 @@ export function Study() {
   }, []);
   const disabled = (k: keyof typeof prefs) =>
     !!me.data && (!settings.data || settings.pending || settings.data.locked.includes(k));
+  const [forgot, setForgot] = React.useState(false);
   const vi = prefs.language === 'vi';
   function go(n: number, id = '') {
     selectLesson(id);
@@ -474,12 +477,14 @@ export function Study() {
         {!panel && error && <aside role="alert">{error}</aside>}
       </main>
       <BuildInfo lang={prefs.language} />
+      <Recovery lang={prefs.language} forgot={forgot} close={() => setForgot(false)} />
       {panel && (
         <Modal close={close} label={t('close')}>
           <fieldset disabled={busy}>
             {panel === 'profile' ? (
               <>
                 <h2>{p.username}</h2>
+                <AccountActions lang={prefs.language} profile />
                 <Button
                   onClick={() => {
                     open(null);
@@ -520,7 +525,7 @@ export function Study() {
               >
                 <h2>{t(panel)}</h2>
                 <label>
-                  {t('username')}
+                  {panel === 'login' ? identity[prefs.language].login : t('username')}
                   <input name="username" autoComplete="username" required />
                 </label>
                 <label>
@@ -540,6 +545,15 @@ export function Study() {
                 <Button primary type="submit">
                   {t(panel)}
                 </Button>
+                {panel === 'login' && (
+                  <AccountActions
+                    lang={prefs.language}
+                    forgot={() => {
+                      open(null);
+                      setForgot(true);
+                    }}
+                  />
+                )}
                 <Button
                   onClick={() => {
                     warn('');
