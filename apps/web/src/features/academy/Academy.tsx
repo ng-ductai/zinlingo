@@ -14,9 +14,10 @@ type Props = {
   user: string;
   lang: 'vi' | 'en';
   login: () => void;
-  speak: (s: string) => void;
+  speak: (s: string, repeat?: boolean) => void;
+  stop: () => void;
 };
-export function Academy({ user, lang, login, speak, focus, clear }: Props) {
+export function Academy({ user, lang, login, speak, stop, focus, clear }: Props) {
   const a = useAcademy(user),
     t = academy[lang],
     { current: c, profile: p } = a;
@@ -372,7 +373,14 @@ export function Academy({ user, lang, login, speak, focus, clear }: Props) {
         ))}
       </div>
       {a.view === 'dictation' ? (
-        <Dictation key={user} user={user} lessons={lessons} lang={lang} speak={speak} />
+        <Dictation
+          stop={stop}
+          key={user}
+          user={user}
+          lessons={lessons}
+          lang={lang}
+          speak={speak}
+        />
       ) : a.view === 'profile' ? (
         settings()
       ) : a.view === 'history' ? (

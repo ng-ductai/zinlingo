@@ -97,3 +97,76 @@ assert.equal(
 console.log(
   'PASS RBAC, validation, workflow, stale edits, projections, archive, pinned history'
 );
+
+// LINGO-400..403. Exercise policy changes only on the disposable test platform.
+{
+  const personal = 'settings/me',
+    platform = 'admin/settings';
+  const read = async (path, cookie) => (await call(path, 200, cookie)).data;
+  const put = async (path, cookie, body, status = 200) =>
+    (await call(path, status, cookie, body, 'PUT')).data;
+  await call(personal, 401);
+  await call(platform, 403, a);
+  await put(platform, a, { values: {}, locked: [], version: 0 }, 403);
+  await call(personal + '?organization=not-a-member', 403, a);
+  const second = (await call('login', 201, '', credentials)).cookie;
+  const other = (
+    await call('register', 201, '', {
+      ...credentials,
+      username: 's_' + randomUUID().slice(0, 8),
+    })
+  ).cookie;
+  const initial = await read(platform, admin);
+  assert.deepEqual(initial.values, {});
+  await put(personal, a, { values: { rate: 2 }, version: 0, userId: 'other' }, 400);
+  await put(personal, a, { values: { role: 'ADMIN' }, version: 0 }, 400);
+  await put(personal, a, { values: { rate: 9 }, version: 0 }, 400);
+  const saved = await put(personal, a, {
+    values: { ipa: false, rate: 1.25 },
+    version: 0,
+  });
+  assert.deepEqual(await read(personal, second), saved);
+  await put(personal, second, { values: {}, version: 0 }, 409);
+  assert.equal((await read(personal, other)).effective.rate, 0.85);
+  const policy = await put(platform, admin, {
+    version: initial.version,
+    values: { rate: 1, theme: 'dark' },
+    locked: ['rate'],
+  });
+  try {
+    const actual = await read(personal, a);
+    assert.equal(actual.effective.rate, 1);
+    assert.equal(actual.effective.ipa, false);
+    assert.equal(actual.effective.theme, 'dark');
+    await put(personal, a, { version: saved.version, values: { rate: 2 } }, 403);
+    await put(platform, admin, { values: {}, locked: [], version: initial.version }, 409);
+    const reset = await put(personal, a, { version: saved.version, values: {} });
+    assert.equal(reset.effective.ipa, true);
+  } finally {
+    await put(platform, admin, {
+      version: policy.version,
+      values: initial.values,
+      locked: initial.locked,
+    });
+  }
+  assert.equal((await read(personal, a)).effective.theme, 'system');
+  const current = await read(personal, a);
+  assert.equal(current.effective.rate, 1.25);
+  const replies = await Promise.all(
+    [1, 2].map((rate) =>
+      fetch(base + personal, {
+        method: 'PUT',
+        headers: {
+          cookie: a,
+          origin: 'http://localhost:3000',
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({ version: current.version, values: { rate } }),
+      })
+    )
+  );
+  assert.deepEqual(replies.map((r) => r.status).sort(), [200, 409]);
+  console.log(
+    'PASS settings ownership, two sessions, inheritance, locks, conflicts and reset'
+  );
+}

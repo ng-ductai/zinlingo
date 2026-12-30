@@ -13,3 +13,5 @@
 - Chạy pnpm check, pnpm boundaries, pnpm test, pnpm test:billing và pnpm build trước khi phát hành. Xem docs/runbooks/billing.md trước khi nâng DB cũ.
 
 - V6.5 · Sprint 3 — [Context cards and FSRS](context-v6.5.md)
+
+- V6.6 · [Settings Center, User Preferences và Multi-tenant](settings-v6.6.md)
