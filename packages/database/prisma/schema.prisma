@@ -311,3 +311,23 @@ model Membership {
  @@id([organizationId,userId])
  @@index([userId])
 }
+
+model RuntimeConfig {
+ id Int @id
+ media Boolean @default(true)
+ dictation Boolean @default(true)
+ cards String[] @default(["free","premium","pro"])
+ vi String @default("")
+ en String @default("")
+ support String @default("")
+ version Int @default(0)
+}
+model ConfigAudit {
+ id Int @id @default(autoincrement())
+ actorId String
+ action String
+ before Json
+ after Json
+ createdAt DateTime @default(now())
+ @@index([action,id])
+}

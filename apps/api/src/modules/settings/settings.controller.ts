@@ -15,7 +15,10 @@ export class SettingsController {
   @Get('admin/settings') @UseGuards(AdminGuard) defaults() {
     return this.settings.platform();
   }
-  @Put('admin/settings') @UseGuards(AdminGuard) set(@Body() body: unknown) {
-    return this.settings.platform(body ?? null);
+  @Put('admin/settings') @UseGuards(AdminGuard) set(
+    @Req() r: Actor,
+    @Body() body: unknown
+  ) {
+    return this.settings.platform(r.user.id, body ?? null);
   }
 }

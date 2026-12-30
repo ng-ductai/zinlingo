@@ -1,3 +1,4 @@
+import { Operations } from './Operations';
 import { Defaults } from './Defaults';
 import { Courses } from '../studio/Courses';
 import { Studio } from '../studio/Studio';
@@ -119,6 +120,7 @@ export function Admin() {
               <Studio />
             </details>
             <Defaults />
+            <Operations />
             <Billing />
             {job && (
               <aside>

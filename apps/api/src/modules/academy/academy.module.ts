@@ -3,6 +3,8 @@ import { CoursesService } from './courses.service';
 import { IdentityModule } from '../identity/identity.module';
 import { Module, Controller, Body, Get, Post, Put, Req, UseGuards } from '@nestjs/common';
 import { AuthGuard } from '@nestjs/passport';
+import { ControlsService } from '../settings/controls.service';
+import { SettingsModule } from '../settings/settings.module';
 import { StorageModule } from '../../infrastructure/storage.module';
 import type { Actor } from '../identity/auth';
 import { test } from './catalog';
@@ -34,13 +36,17 @@ class AcademyController {
 }
 @Controller('api/v1/grading')
 class GradingController {
-  constructor(private service: AcademyService) {}
-  @Post('attempts') grade(@Body() body: unknown) {
+  constructor(
+    private service: AcademyService,
+    private controls: ControlsService
+  ) {}
+  @Post('attempts') async grade(@Body() body: unknown) {
+    await this.controls.requireFeature('dictation');
     return this.service.grade(body);
   }
 }
 @Module({
-  imports: [StorageModule, IdentityModule],
+  imports: [SettingsModule, StorageModule, IdentityModule],
   controllers: [AcademyController, CoursesController, GradingController],
   providers: [AcademyService, CoursesService],
 })

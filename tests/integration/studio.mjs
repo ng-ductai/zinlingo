@@ -170,3 +170,67 @@ console.log(
     'PASS settings ownership, two sessions, inheritance, locks, conflicts and reset'
   );
 }
+
+// LINGO-404..407. Isolated CI database only.
+{
+  const path = 'admin/controls',
+    audit = 'admin/audit';
+  const get = async (endpoint) => (await call(endpoint, 200, admin)).data;
+  for (const endpoint of [path, audit]) {
+    await call(endpoint, 401);
+    await call(endpoint, 403, a);
+  }
+  await call('features/me', 401);
+  const original = await get(path);
+  const change = {
+    ...original,
+    cards: ['premium', 'pro'],
+    media: false,
+    dictation: false,
+    vi: 'Đang bảo trì',
+    en: 'Maintenance',
+  };
+  const put = (body, status = 200) => call(path, status, admin, body, 'PUT');
+  await call(path, 403, a, change, 'PUT');
+  await put({ ...change, secret: 'not-allowed' }, 400);
+  await put({ ...change, cards: ['enterprise'] }, 400);
+  await put({ ...change, support: 'invalid' }, 400);
+  await call(audit + '?before=-1', 400, admin);
+  const settingsLog = await get(audit + '?action=settings');
+  assert.equal(settingsLog.items[0].action, 'settings');
+  const first = (await put(change)).data;
+  try {
+    await put(original, 409);
+    const publicView = (await call('configuration', 200)).data;
+    assert.deepEqual(publicView, {
+      media: false,
+      dictation: false,
+      vi: change.vi,
+      en: change.en,
+      support: original.support,
+    });
+    assert.equal((await call('features/me', 200, a)).data.cards, false);
+    await call('media', 403);
+    await call('grading/attempts', 403, '', {});
+    await call('notebook/words', 403, a, {});
+    await call('cards/due', 403, a);
+    await call('cards/review', 403, a, {});
+    const log = await get(audit + '?action=controls');
+    const event = log.items[0];
+    assert.deepEqual(event.before, original);
+    assert.deepEqual(event.after, first);
+    assert.ok(event.actorId && event.createdAt);
+    assert.ok(
+      (await get(audit + '?before=' + event.id)).items.every((x) => x.id < event.id)
+    );
+  } finally {
+    await put({ ...original, version: first.version });
+  }
+  assert.equal((await call('features/me', 200, a)).data.cards, true);
+  await call('media', 200);
+  const recent = (await get(audit + '?action=controls')).items;
+  assert.deepEqual(recent[0].before, recent[1].after);
+  console.log(
+    'PASS configuration, public projection, feature enforcement, version conflicts and audit'
+  );
+}
