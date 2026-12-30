@@ -1,5 +1,15 @@
 [
   {
+    "version": "6.12.0",
+    "title": "Learner Identity & Account Recovery",
+    "jira": 10002,
+    "issues": [
+      "LINGO-68",
+      "LINGO-69",
+      "LINGO-70"
+    ]
+  },
+  {
     "version": "6.11.0",
     "title": "Version Management & Release Automation",
     "jira": 10001,

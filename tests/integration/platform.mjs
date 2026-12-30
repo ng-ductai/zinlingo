@@ -32,6 +32,17 @@ await request('me', 401);
 const { cookie } = await request('register', 201, credentials);
 assert.ok(cookie);
 await request('register', 409, credentials);
+await request('v1/identity/status', 401);
+await request('v1/identity/revoke-others', 401, {});
+const second = await request('v1/login', 201, credentials);
+assert.equal(
+  (await request('v1/identity/status', 200, undefined, cookie)).data.sessions,
+  2
+);
+assert.equal((await request('v1/identity/revoke-others', 201, {}, cookie)).data.count, 1);
+await request('v1/me', 401, undefined, second.cookie);
+await request('v1/me', 200, undefined, cookie);
+await request('v1/identity/confirm', 403, { purpose: 'verify', token: 'x'.repeat(43) });
 await request('login', 401, { ...credentials, password: 'invalid-value' });
 await request('admin/overview', 403, undefined, cookie);
 await request('results', 400, { mode: 'review', wordId, seconds: 5 }, cookie);
@@ -91,15 +102,12 @@ await request(
   admin.cookie,
   'PUT'
 );
-assert.ok(
-  !(await request('words', 200)).data.some((w) => w.id === created.data.id)
-);
+assert.ok(!(await request('words', 200)).data.some((w) => w.id === created.data.id));
 const job = await request('admin/export', 201, {}, admin.cookie);
 let state;
 for (let n = 0; n < 40; n++) {
-  state = (
-    await request('admin/export/' + job.data.id, 200, undefined, admin.cookie)
-  ).data;
+  state = (await request('admin/export/' + job.data.id, 200, undefined, admin.cookie))
+    .data;
   if (state.state === 'completed') break;
   await sleep(1000);
 }
@@ -108,8 +116,7 @@ console.log('API, RBAC, progress, export OK');
 
 let activity = [];
 for (let i = 0; i < 20; i++) {
-  activity = (await request('v1/admin/activity', 200, undefined, admin.cookie))
-    .data;
+  activity = (await request('v1/admin/activity', 200, undefined, admin.cookie)).data;
   if (
     activity.some((a) => a.mode === 'review') &&
     activity.some((a) => a.mode === 'quiz')

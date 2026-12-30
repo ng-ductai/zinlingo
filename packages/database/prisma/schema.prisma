@@ -10,6 +10,9 @@ enum Role {
  ADMIN
 }
 model User {
+ verifiedEmail String? @unique
+ googleSubject String? @unique
+ challenges IdentityChallenge[]
  teaching Classroom[]
  seats Seat[]
  branchRoles BranchRole[]
@@ -396,4 +399,14 @@ model Submission {
  score Int
  submittedAt DateTime @default(now())
  @@id([classroomId,userId,editionId])
+}
+
+model IdentityChallenge {
+ digest String @id
+ userId String
+ user User @relation(fields:[userId], references:[id], onDelete:Cascade)
+ purpose String
+ email String
+ expires DateTime
+ @@unique([userId,purpose])
 }
