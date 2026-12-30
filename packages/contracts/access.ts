@@ -22,6 +22,16 @@ export type AccessView = {
     organization: string;
     role: string;
     version: number;
+    directory?: boolean;
+    showStatus?: boolean;
+    policies?: { name: string; showStatus: boolean }[];
     members: { username: string; role: string }[];
   }[];
+};
+
+export type DirectoryEntry = {
+  username: string;
+  role: string;
+  locked?: boolean;
+  policyName?: string | null;
 };

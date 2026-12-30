@@ -1,3 +1,4 @@
+import { Directory } from './Directory';
 import { Classrooms } from './Classrooms';
 import React, { useState } from 'react';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
@@ -69,6 +70,7 @@ export function Access({ view }: { view: AccessView }) {
             <summary>
               {b.organization} / {b.name} · {labels[b.role]}
             </summary>
+            {b.directory && <Directory branch={b} admin={view.admin} />}
             {b.members.map((m) => (
               <p key={m.username}>
                 {m.username} · {labels[m.role]}

@@ -13,5 +13,5 @@
     "vite": "^7.2.0",
     "write-excel-file": "4.1.24"
   },
-  "version": "6.12.0"
+  "version": "6.13.0"
 }
