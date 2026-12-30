@@ -15,11 +15,13 @@ export function editable(actor: string, old: string | null, next: string | null)
 }
 export type AccessView = {
   admin: boolean;
-  organizations: { id: string; name: string }[];
+  organizations: { id: string; name: string; timezone: string; version: number }[];
   branches: {
     id: string;
     name: string;
     organization: string;
+    timezone: string;
+    suspended: boolean;
     role: string;
     version: number;
     directory?: boolean;

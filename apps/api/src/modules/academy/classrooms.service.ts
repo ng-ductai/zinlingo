@@ -32,8 +32,7 @@ export class ClassroomsService {
         const ids = (role: string) =>
           grants.filter((g) => g.role === role).map((g) => g.branchId);
         const rows = await tx.classroom.findMany({
-          where:
-            actor.role === 'ADMIN'
+          where: { branch: { suspended: false }, AND: actor.role === 'ADMIN'
               ? {}
               : {
                   OR: [
@@ -44,7 +43,7 @@ export class ClassroomsService {
                       seats: { some: { userId, active: true } },
                     },
                   ],
-                },
+                } },
           orderBy: { name: 'asc' },
           include: {
             branch: { select: { name: true } },
@@ -91,7 +90,7 @@ export class ClassroomsService {
         });
         const row = await tx.classroom.findFirst({
           where: {
-            id: classroomId,
+            id: classroomId, branch: { suspended: false },
             ...(actor.role === 'ADMIN'
               ? {}
               : {
@@ -154,7 +153,9 @@ export class ClassroomsService {
           : (await tx.classroom.findUnique({ where: { id: c.classroomId } }))?.branchId;
       if (!branchId) throw new ForbiddenException();
       // Serialize roster updates with branch role changes, then read current grants.
-      await tx.$queryRaw`SELECT "id" FROM "Branch" WHERE "id" = ${branchId} FOR UPDATE`;
+      const active = await tx.$queryRaw<{ id: string }[]>`SELECT "id" FROM "Branch"
+        WHERE "id" = ${branchId} AND NOT "suspended" FOR UPDATE`;
+      if (!active.length) throw new ForbiddenException();
       const role =
         actor.role === 'ADMIN'
           ? 'ADMIN'

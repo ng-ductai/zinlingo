@@ -1,0 +1,6 @@
+ALTER TABLE "Organization"
+  ADD COLUMN "timezone" TEXT NOT NULL DEFAULT 'Asia/Ho_Chi_Minh',
+  ADD COLUMN "version" INTEGER NOT NULL DEFAULT 0;
+ALTER TABLE "Branch"
+  ADD COLUMN "timezone" TEXT NOT NULL DEFAULT 'Asia/Ho_Chi_Minh',
+  ADD COLUMN "suspended" BOOLEAN NOT NULL DEFAULT false;

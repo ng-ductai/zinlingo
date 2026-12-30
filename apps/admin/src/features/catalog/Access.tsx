@@ -1,3 +1,4 @@
+import { Profile } from './Profile';
 import { Directory } from './Directory';
 import { Classrooms } from './Classrooms';
 import React, { useState } from 'react';
@@ -23,6 +24,7 @@ export function Access({ view }: { view: AccessView }) {
       await client.invalidateQueries({ queryKey: ['configAudit'] });
     },
   });
+  const update = (body: object) => save.mutate({ path: 'profile', body });
   return (
     <section className="box stack">
       <h2>Phân quyền chi nhánh</h2>
@@ -62,6 +64,12 @@ export function Access({ view }: { view: AccessView }) {
           <button disabled={save.isPending}>Tạo chi nhánh</button>
         </form>
       )}
+      {view.admin && view.organizations.map(o => (
+        <details key={o.id}>
+          <summary>{o.name} · {o.timezone}</summary>
+          <Profile record={o} busy={save.isPending} save={update} />
+        </details>
+      ))}
       {!view.branches.length && <p>Chưa có chi nhánh trong phạm vi của bạn.</p>}
       {view.branches.map((b) => {
         const options = assignable(b.role);
@@ -70,6 +78,8 @@ export function Access({ view }: { view: AccessView }) {
             <summary>
               {b.organization} / {b.name} · {labels[b.role]}
             </summary>
+            {view.admin && <Profile record={b} busy={save.isPending} save={update} />}
+            {!b.suspended && <>
             {b.directory && <Directory branch={b} admin={view.admin} />}
             {b.members.map((m) => (
               <p key={m.username}>
@@ -121,6 +131,7 @@ export function Access({ view }: { view: AccessView }) {
               </form>
             )}
             {b.role !== 'STUDENT' && <Classrooms branch={b} />}
+            </>}
           </details>
         );
       })}

@@ -305,6 +305,8 @@ model PlatformSettings {
  version Int @default(0)
 }
 model Organization {
+ timezone String @default("Asia/Ho_Chi_Minh")
+ version Int @default(0)
  branches Branch[]
  id String @id @default(uuid())
  name String
@@ -342,6 +344,8 @@ model ConfigAudit {
 }
 
 model Branch {
+ timezone String @default("Asia/Ho_Chi_Minh")
+ suspended Boolean @default(false)
  policies BranchPolicy[]
  classrooms Classroom[]
  id String @id @default(uuid())

@@ -106,6 +106,16 @@ try {
     admin.waitForEvent('download'),
     branch.getByRole('button', { name: 'Xuất Excel cả lớp' }).click(),
   ]);
+  admin.once('dialog', dialog => dialog.accept());
+  await branch.getByRole('button', { name: 'Tạm ngưng chi nhánh' }).click();
+  await branch.getByRole('button', { name: 'Kích hoạt lại' }).waitFor();
+  assert.equal(await branch.getByPlaceholder('Tên lớp').count(), 0);
+  await branch.getByRole('button', { name: 'Kích hoạt lại' }).click();
+  await branch.getByRole('heading', { name: /Morning · 0 học viên/ }).waitFor();
+  await branch.getByLabel('Đổi tên chi nhánh').fill('North');
+  await branch.getByLabel('Múi giờ IANA').fill('Asia/Bangkok');
+  await branch.getByRole('button', { name: 'Lưu hồ sơ' }).click();
+  await admin.getByText(org + ' / North · Quản trị hệ thống', { exact: true }).waitFor();
   assert.match(file.suggestedFilename(), /^Zinlingo-Morning-.*\.xlsx$/);
   const bytes = await (await import('node:fs/promises')).readFile(await file.path());
   assert.equal(bytes.subarray(0, 2).toString(), 'PK');
