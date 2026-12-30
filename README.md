@@ -1,5 +1,6 @@
 # Zinlingo
 
+[Hướng dẫn agent v6.14](docs/agents.md) · [Trạng thái mã nguồn](docs/project/status.md) · Launcher bên dưới dành riêng cho v6.13.1.
 **Học tự nhiên. Nói tự tin.** · Learn naturally. Speak confidently.
 
 ## Chạy Zinlingo v6.13.1 trên Windows và macOS

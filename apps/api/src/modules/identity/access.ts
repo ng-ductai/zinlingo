@@ -2,18 +2,12 @@ import {
   Injectable,
   ForbiddenException,
   ConflictException,
-  Controller,
-  UseGuards,
-  Get,
-  Post,
-  Req,
-  Body,
 } from '@nestjs/common';
-import { AuthGuard } from '@nestjs/passport';
 import { z } from 'zod';
 import { Repository } from '../../infrastructure/repository';
-import { AdminGuard, type Actor } from './auth';
+import { type Actor } from './auth';
 import {
+  directoryPageSize,
   editable,
   roles,
   type DirectoryEntry, type AccessView,
@@ -88,7 +82,7 @@ export class AccessService {
       const rows = await tx.branchRole.findMany({
         where: { branchId, user: { username: { contains: search, mode: 'insensitive' }, locked } },
         select: { role: true, policyName: true, user: { select: { username: true, locked: true } } },
-        orderBy: { user: { username: 'asc' } }, take: 25, skip: offset,
+        orderBy: { user: { username: 'asc' } }, take: directoryPageSize, skip: offset,
       });
       return rows.map(m => ({
         username: m.user.username, role: m.role,
@@ -243,28 +237,5 @@ export class AccessService {
       });
       return { version: version + 1 };
     });
-  }
-}
-@Controller('api/v1/access')
-@UseGuards(AuthGuard('jwt'))
-export class AccessController {
-  constructor(private access: AccessService) {}
-  @Get() view(@Req() r: Actor) {
-    return this.access.view(r.user);
-  }
-  @Post('directory') directory(@Req() r: Actor, @Body() body: unknown) {
-    return this.access.directory(r.user, body);
-  }
-  @Post('configure') @UseGuards(AdminGuard) configure(@Req() r: Actor, @Body() body: unknown) {
-    return this.access.configure(r.user, body);
-  }
-  @Post('branches') @UseGuards(AdminGuard) create(
-    @Req() r: Actor,
-    @Body() body: unknown
-  ) {
-    return this.access.create(r.user, body);
-  }
-  @Post('roles') change(@Req() r: Actor, @Body() body: unknown) {
-    return this.access.assign(r.user, body);
   }
 }

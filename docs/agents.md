@@ -58,3 +58,26 @@ python scripts/ai/agent.py review HEAD^
 Dùng bench cho đầu vào tĩnh. Không suy ra tổng chi phí từ kích thước packet. Để so sánh, chạy cùng ticket trên cùng revision, model và tiêu chí, cộng mọi lượt bao gồm retry rồi so kết quả test. Ghi số liệu thật từ runtime bằng python scripts/ai/usage.py ROLE MODEL INPUT OUTPUT. File .ai-local/usage.jsonl chỉ lưu vai trò, model, số token và lựa chọn xuất. Không tự đọc dữ liệu tài khoản.
 
 Tùy chọn Langfuse cần pip install 'langfuse>=3,<5', đặt LANGFUSE_BASE_URL, LANGFUSE_PUBLIC_KEY và LANGFUSE_SECRET_KEY trong môi trường rồi thêm --langfuse. Chỉ bật khi được phép gửi số liệu. Dùng model nhỏ cho phân loại, model mạnh cho migration và review thanh toán nếu client hỗ trợ. Repo không tự thay đổi model.
+
+## v6.14 · Working across machines
+
+Use Python 3.11+ from the repository root. On Windows use py -3 if python is unavailable.
+
+```sh
+python scripts/ai/agent.py mcp codex local
+python scripts/ai/agent.py bench backend
+python scripts/ai/agent.py context backend
+python scripts/ai/agent.py graph
+python scripts/ai/agent.py handoff origin/main
+python scripts/ai/test_agent.py
+```
+
+Choose local for repository work, jira for issue lookups, or full for all configured servers (default for compatibility). Regenerate and review the local client configuration before loading it. This does not disable globally installed servers.
+
+ZIN_CONTEXT_TOKENS accepts 1–6000 per role. Start with 6000. Inspect stderr for omitted paths, especially instructions. Bench compares encoded input with all tracked app and package sources. Compare the same role at two commits using the same tokenizer. This excludes tool responses, chat and output. No model billing data is collected.
+
+Graphify skips identical source snapshots. On changes it copies only modified files, removes deleted files and rebuilds the graph. Remove .ai-local/graph.sha256 to force refresh after a tool upgrade.
+
+The main push workflow saves .ai-local/handoff.json as an artifact named for the commit. A fresh checkout can recreate it using HEAD^ as the default base. The report covers committed paths only. Check dirty files separately. Use .agents/templates/handoff.md for human notes and test evidence. Never transfer credentials or uncommitted source via the artifact.
+
+Agent checks use a branch score starting at one plus conditions, loops, catch and case clauses. New or increased scores above 15 fail. Anonymous callbacks sharing a scope are grouped by maximum. Knip reports candidates for manual review. Confirm dynamic imports and framework entry points before deleting files.

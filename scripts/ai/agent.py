@@ -1,6 +1,8 @@
 """Run from repository root. No model call or remote issue write."""
 import json, os, re, subprocess as sp, sys, shutil
 from pathlib import Path
+from memory import handoff, select, LIMIT
+import hashlib
 
 def git(*args):
     return sp.check_output(['git',*args],text=True).strip()
@@ -35,6 +37,13 @@ def graph():
     root=local/'index'
     root.mkdir(parents=True,exist_ok=True)
     paths=set(sources())
+    stamp=local/'graph.sha256'
+    digest=hashlib.sha256()
+    for path in sorted(paths):
+        digest.update(path.as_posix().encode()+b'\0'+hashlib.sha256(path.read_bytes()).digest())
+    if (root/'graphify-out/graph.json').is_file() and stamp.exists() and stamp.read_text()==digest.hexdigest():
+        return
+    stamp.unlink(missing_ok=True)
     for folder in ['apps','packages']:
         for p in (root/folder).rglob('*'):
             if p.is_file() and p.relative_to(root) not in paths:
@@ -45,6 +54,7 @@ def graph():
         if not out.exists() or out.read_bytes()!=p.read_bytes():
             shutil.copyfile(p,out)
     sp.run(['graphify','update','.','--force'],cwd=root,check=True)
+    stamp.write_text(digest.hexdigest())
 
 def context(role,bench):
     import tiktoken
@@ -57,26 +67,27 @@ def context(role,bench):
     if not selected:
         selected=[Path(p) for p in git('ls-files','--',str(base)).splitlines() if p.endswith(('.md','.yml','.yaml','.mjs'))]
     def encode(p):
-        return enc.encode_ordinary(f'\n--- {p} ---\n'+p.read_text())
-    tokens=[]
-    for p in dict.fromkeys(files+selected):
-        part=encode(p)
-        if len(tokens)+len(part)<=6000:
-            tokens+=part
-        else:
-            print('Skipped',p,file=sys.stderr)
+        return enc.encode_ordinary(f'\n--- {p} ---\n'+p.read_text(encoding="utf8"))
+    budget=int(os.getenv('ZIN_CONTEXT_TOKENS', LIMIT))
+    tokens, skipped=select(files+selected, encode, budget)
+    for path in skipped:
+        print('Skipped',path,file=sys.stderr)
     if bench:
-        print(json.dumps(dict(role=role,encoding='o200k_base',source_only=sum(len(encode(p)) for p in paths),packet=len(tokens))))
+        print(json.dumps(dict(role=role,encoding='o200k_base',source_only=sum(len(encode(p)) for p in paths),packet=len(tokens),budget=budget,skipped=len(skipped))))
     else:
         print(enc.decode(tokens),end='')
 
-def mcp(client):
+def mcp(client, profile="full"):
     servers={'lingo':{'command':sys.executable,'args':[str(Path.cwd()/'scripts/ai/server.py')]},
              'atlassian':{'type':'http','url':'https://mcp.atlassian.com/v2/mcp'},
              'context7':{'type':'http','url':'https://mcp.context7.com/mcp'},
              'serena':{'command':'uvx','args':['--from','git+https://github.com/oraios/serena','serena','start-mcp-server','--project',str(Path.cwd())]},
              'playwright':{'command':'npx','args':['-y','@playwright/mcp','--isolated']},
              'thinking':{'command':'npx','args':['-y','@modelcontextprotocol/server-sequential-thinking']}}
+    profiles={'local':['lingo'], 'jira':['lingo','atlassian'], 'full':list(servers)}
+    if profile not in profiles:
+        raise ValueError('Choose local, jira or full')
+    servers={name:servers[name] for name in profiles[profile]}
     local.mkdir(exist_ok=True)
     if client=='codex':
         text=''
@@ -112,6 +123,11 @@ if __name__=='__main__':
         else:
             for role in args:
                 context(role,cmd=='bench')
+    elif cmd=='handoff':
+        report=json.dumps(handoff(*args),indent=2)
+        local.mkdir(exist_ok=True)
+        (local/'handoff.json').write_text(report,encoding='utf8')
+        print(report)
     elif cmd=='graph': graph()
     elif cmd=='mcp': mcp(*args)
     elif cmd=='review':
@@ -120,4 +136,4 @@ if __name__=='__main__':
             sp.run(['git','diff',*options,base,'--'],check=True)
         for command in [['node','scripts/boundaries.mjs'],['node','--test',*map(str,Path('tests/unit').glob('*.test.mjs'))]]:
             sp.run(command,check=True)
-    else: sys.exit('plan | context | bench | graph | mcp | review')
+    else: sys.exit('plan | context | bench | handoff | graph | mcp | review')

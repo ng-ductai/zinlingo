@@ -35,3 +35,5 @@ export type DirectoryEntry = {
   locked?: boolean;
   policyName?: string | null;
 };
+
+export const directoryPageSize = 25;
