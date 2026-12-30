@@ -174,9 +174,9 @@ const orgEdit = {
 await profile(orgEdit, 403, resumed);
 assert.equal((await profile(orgEdit)).data.timezone, timezone);
 await profile(orgEdit, 409);
-const sibling = (await access('branches', {
-  organizationId: branch.organizationId, name: 'Sibling',
-})).data;
+const sibling = { organizationId: branch.organizationId, name: 'Sibling' };
+await access('branches', sibling);
+await access('branches', sibling, 409);
 const edit = { kind: 'branch', id: branchId, version: revision, name: 'Sibling', timezone };
 await profile(edit, 409);
 await profile({ ...edit, name: 'West', timezone: 'Bad/Zone' }, 400);

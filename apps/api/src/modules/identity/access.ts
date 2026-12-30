@@ -170,6 +170,9 @@ export class AccessService {
         data: { actorId: actor.id, action: 'access', before: {}, after: { ...branch } },
       });
       return branch;
+    }).catch(error => {
+      if (error?.code === 'P2002') throw new ConflictException();
+      throw error;
     });
   }
   async assign(actor: Principal, body: unknown) {
