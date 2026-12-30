@@ -1,5 +1,9 @@
 # Zinlingo
 
+## [v6.12.0](https://github.com/ng-ductai/zinlingo/releases/tag/v6.12.0)
+
+Learner Identity & Account Recovery · [Jira Release](https://ngductai.atlassian.net/projects/LINGO/versions/10002/tab/release-report-all-issues) · [LINGO-68](https://ngductai.atlassian.net/browse/LINGO-68) · [LINGO-69](https://ngductai.atlassian.net/browse/LINGO-69) · [LINGO-70](https://ngductai.atlassian.net/browse/LINGO-70)
+
 ## [v6.11.0](https://github.com/ng-ductai/zinlingo/releases/tag/v6.11.0)
 
 Version Management & Release Automation · [Jira Release](https://ngductai.atlassian.net/projects/LINGO/versions/10001/tab/release-report-all-issues) · [LINGO-411](https://ngductai.atlassian.net/browse/LINGO-411)
