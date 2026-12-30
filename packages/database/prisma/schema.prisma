@@ -10,6 +10,7 @@ enum Role {
  ADMIN
 }
 model User {
+ branchRoles BranchRole[]
  preferences UserPreferences?
  memberships Membership[]
  contextCards ContextCard[]
@@ -297,6 +298,7 @@ model PlatformSettings {
  version Int @default(0)
 }
 model Organization {
+ branches Branch[]
  id String @id @default(uuid())
  name String
  values Json @default("{}")
@@ -330,4 +332,23 @@ model ConfigAudit {
  after Json
  createdAt DateTime @default(now())
  @@index([action,id])
+}
+
+model Branch {
+ id String @id @default(uuid())
+ organizationId String
+ organization Organization @relation(fields:[organizationId],references:[id],onDelete:Cascade)
+ name String
+ version Int @default(0)
+ roles BranchRole[]
+ @@unique([organizationId,name])
+}
+model BranchRole {
+ branchId String
+ userId String
+ branch Branch @relation(fields:[branchId], references:[id],onDelete:Cascade)
+ user User @relation(fields:[userId], references:[id],onDelete:Cascade)
+ role String
+ @@id([branchId,userId])
+ @@index([userId])
 }

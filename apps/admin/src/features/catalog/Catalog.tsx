@@ -1,3 +1,4 @@
+import { Access, type AccessView } from './Access';
 import { Operations } from './Operations';
 import { Defaults } from './Defaults';
 import { Courses } from '../studio/Courses';
@@ -23,7 +24,13 @@ export function Admin() {
     [q, search] = useState(''),
     [error, notice] = useState(''),
     [job, setJob] = useState('');
+  const access = useQuery({
+    queryKey: ['access'],
+    queryFn: () => api<AccessView>('access'),
+    retry: false,
+  });
   const overview = useQuery({
+    enabled: !!access.data?.admin,
     queryKey: ['admin'],
     queryFn: () => api<{ users: number; total: number; words: Word[] }>('admin/overview'),
   });
@@ -40,19 +47,19 @@ export function Admin() {
     notice('');
     try {
       await fn();
-      await overview.refetch();
+      if ((await access.refetch()).data?.admin) await overview.refetch();
     } catch {
       notice('Thao tác thất bại. Kiểm tra quyền quản trị, dữ liệu hoặc kết nối.');
     }
   }
-  const data = overview.data;
+  const data = access.data?.admin ? overview.data : undefined;
   return (
     <>
       <header>
         <section className="row spread">
           <Logo />
           Quản trị nội dung
-          {data && (
+          {access.data && (
             <Button
               onClick={() =>
                 perform(async () => {
@@ -68,8 +75,10 @@ export function Admin() {
       </header>
       <main>
         {error && <aside role="alert">{error}</aside>}
-        {overview.isPending ? (
+        {access.isPending || (access.data?.admin && overview.isPending) ? (
           'Đang tải…'
+        ) : access.data && !access.data.admin ? (
+          <Access view={access.data} />
         ) : !data ? (
           <form
             className="box stack"
@@ -77,8 +86,7 @@ export function Admin() {
               e.preventDefault();
               const creds = Object.fromEntries(new FormData(e.currentTarget));
               void perform(async () => {
-                const user = await api<{ role: string }>('login', creds);
-                if (user.role !== 'ADMIN') throw Error();
+                await api('login', creds);
               });
             }}
           >
@@ -119,6 +127,7 @@ export function Admin() {
               <Courses />
               <Studio />
             </details>
+            {access.data && <Access view={access.data} />}
             <Defaults />
             <Operations />
             <Billing />
