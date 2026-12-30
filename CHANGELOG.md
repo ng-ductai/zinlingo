@@ -1,0 +1,41 @@
+# Zinlingo
+
+## [v6.11.0](https://github.com/ng-ductai/zinlingo/releases/tag/v6.11.0)
+
+Version Management & Release Automation · [Jira Release](https://ngductai.atlassian.net/projects/LINGO/versions/10001/tab/release-report-all-issues) · [LINGO-411](https://ngductai.atlassian.net/browse/LINGO-411)
+
+## [v6.10.0](https://github.com/ng-ductai/zinlingo/releases/tag/v6.10.0)
+
+Learning Analytics & Reports · [Jira Release](https://ngductai.atlassian.net/projects/LINGO/versions/10000/tab/release-report-all-issues) · [LINGO-410](https://ngductai.atlassian.net/browse/LINGO-410)
+
+## [v6.9.0](https://github.com/ng-ductai/zinlingo/releases/tag/v6.9.0)
+
+Classroom & Student Management · [LINGO-409](https://ngductai.atlassian.net/browse/LINGO-409)
+
+## [v6.8.0](https://github.com/ng-ductai/zinlingo/releases/tag/v6.8.0)
+
+Branch RBAC · [LINGO-408](https://ngductai.atlassian.net/browse/LINGO-408)
+
+## [v6.7.0](https://github.com/ng-ductai/zinlingo/releases/tag/v6.7.0)
+
+Feature Flags, Admin Configuration & Audit Logs · [LINGO-404](https://ngductai.atlassian.net/browse/LINGO-404) · [LINGO-405](https://ngductai.atlassian.net/browse/LINGO-405) · [LINGO-406](https://ngductai.atlassian.net/browse/LINGO-406) · [LINGO-407](https://ngductai.atlassian.net/browse/LINGO-407)
+
+## [v6.6.0](https://github.com/ng-ductai/zinlingo/releases/tag/v6.6.0)
+
+Settings Center · [LINGO-400](https://ngductai.atlassian.net/browse/LINGO-400) · [LINGO-401](https://ngductai.atlassian.net/browse/LINGO-401) · [LINGO-402](https://ngductai.atlassian.net/browse/LINGO-402) · [LINGO-403](https://ngductai.atlassian.net/browse/LINGO-403)
+
+## [v6.5.0](https://github.com/ng-ductai/zinlingo/releases/tag/v6.5.0)
+
+Thẻ ôn theo ngữ cảnh
+
+## [v6.4.0](https://github.com/ng-ductai/zinlingo/releases/tag/v6.4.0)
+
+Nghe chép chính tả
+
+## [v6.3.0](https://github.com/ng-ductai/zinlingo/releases/tag/v6.3.0)
+
+Lộ trình khóa học
+
+## [v6.2.0](https://github.com/ng-ductai/zinlingo/releases/tag/v6.2.0)
+
+Zinlingo Learn, Media & Studio

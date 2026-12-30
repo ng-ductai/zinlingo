@@ -6,7 +6,21 @@ try {
     const page = await browser.newPage({ viewport: { width, height: 860 } });
     const errors = [];
     page.on('pageerror', (e) => errors.push(e.message));
+    const { version } = await (
+      await page.request.get('http://localhost:3000/api/v1/version')
+    ).json();
+    assert.match(version, /^\d+\.\d+\.\d+$/);
+    assert.equal(
+      (await (await page.request.get('http://localhost:3000/version.json')).json())
+        .version,
+      version
+    );
+    await page.route('**/version.json', (route) =>
+      route.fulfill({ json: { version: '99999.0.0' } })
+    );
     await page.goto('http://localhost:3000');
+    await page.getByText('Zinlingo v' + version, { exact: true }).waitFor();
+    await page.getByText(/Có bản mới/).waitFor();
     const click = (name) => page.getByRole('button', { name }).click();
     await click('Thử sức với 6 câu');
     for (const name of ['has', 'came', 'since', 'would', 'had I seen', 'susceptible']) {
@@ -33,6 +47,12 @@ try {
   }
   const admin = await browser.newPage();
   await admin.goto('http://localhost:3001');
+  const adminBuild = await (
+    await admin.request.get('http://localhost:3001/version.json')
+  ).json();
+  await admin
+    .getByText('Zinlingo Admin v' + adminBuild.version, { exact: true })
+    .waitFor();
   await admin.getByLabel('Tài khoản').fill('admin');
   await admin.getByLabel('Mật khẩu').fill(process.env.ADMIN_PASSWORD);
   await admin.getByRole('button', { name: 'Đăng nhập' }).click();

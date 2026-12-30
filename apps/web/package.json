@@ -16,5 +16,6 @@
     "zustand": "^5.0.8",
     "tailwindcss": "^4.1.0",
     "@tailwindcss/postcss": "^4.1.0"
-  }
+  },
+  "version": "6.11.0"
 }

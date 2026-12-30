@@ -1,0 +1,45 @@
+name: Release Zinlingo
+on:
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: Publish the checked version on main
+        type: boolean
+        default: false
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: zinlingo-release
+  cancel-in-progress: false
+jobs:
+  preview:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: node scripts/publish.mjs
+        env:
+          GH_TOKEN: ${{ github.token }}
+  publish:
+    needs: preview
+    if: inputs.publish && github.ref == 'refs/heads/main'
+    permissions:
+      contents: write
+      actions: read
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: node scripts/publish.mjs --publish
+        env:
+          GH_TOKEN: ${{ github.token }}

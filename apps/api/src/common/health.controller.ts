@@ -1,3 +1,5 @@
+import { Header } from '@nestjs/common';
+import { version } from '../../../../packages/config/version';
 import type { Response } from 'express';
 import { Controller, Get, Res } from '@nestjs/common';
 import { SkipThrottle } from '@nestjs/throttler';
@@ -8,6 +10,9 @@ import { HealthService } from './health.service';
 @Controller()
 export class Health {
   constructor(private health: HealthService) {}
+  @Get('api/v1/version') @Header('Cache-Control', 'no-store') info() {
+    return { version, api: 'v1' };
+  }
   @Get('live') live() {
     return { ok: true };
   }
