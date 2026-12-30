@@ -19,3 +19,5 @@
 - V6.7 · [Feature Flags, Admin Configuration và Audit Logs](operations-v6.7.md)
 
 - [V6.8 · LINGO-408 · Phân quyền chi nhánh](access-v6.8.md)
+
+- [V6.9 · LINGO-409 · Lớp học và kết quả](classrooms-v6.9.md)

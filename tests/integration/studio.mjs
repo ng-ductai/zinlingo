@@ -271,4 +271,46 @@ console.log(
   assert.equal(events[0].before.role, 'BRANCH_MANAGER');
   assert.equal(events[0].after.role, null);
   console.log('PASS branch isolation, delegation, revocation, audit');
+  const rooms = async (cookie) => (await call('classrooms', 200, cookie)).data;
+  const send = (cookie, data, status = 201) => call('classrooms', status, cookie, data);
+  await call('classrooms', 401);
+  const create = { action: 'create', branchId: first.id, name: 'English' };
+  await send(teacher, create, 403);
+  const {
+    data: { id: classroomId },
+  } = await send(admin, create);
+  const otherRoom = (await send(admin, { ...create, name: 'Other' })).data.id;
+  await grant(admin, 201, 4, 'TEACHER', credentials.username);
+  await send(admin, { action: 'teacher', classroomId, username: credentials.username });
+  const seat = { action: 'seat', classroomId, username, active: true };
+  await send(a, seat, 403);
+  await send(admin, seat);
+  const { edition: editionId } = (await call('academy', 200)).data.lessons.find(
+    (l) => l.id === 'A1-1'
+  );
+  const assignment = { action: 'assign', classroomId, editionId };
+  await send(a, { ...assignment, classroomId: otherRoom }, 403);
+  await send(a, assignment);
+  await send(a, assignment);
+  assert.equal((await rooms(a)).length, 1);
+  const turnIn = { ...assignment, action: 'submit' };
+  await send(teacher, { ...turnIn, score: 3 }, 400);
+  await send(teacher, turnIn, 409);
+  const run = { lesson: 'A1-1', id: randomUUID(), edition: editionId };
+  for (const [index, answer] of [
+    'rất vui được gặp bạn',
+    'is',
+    'good morning anna',
+  ].entries())
+    await call('academy/answer', 201, teacher, { ...run, index, answer });
+  assert.deepEqual((await rooms(a))[0].roster[0].results, []);
+  await send(teacher, turnIn);
+  await send(teacher, turnIn);
+  assert.deepEqual((await rooms(a))[0].roster[0].results, [{ editionId, score: 3 }]);
+  await send(admin, { ...seat, active: false });
+  assert.deepEqual(await rooms(teacher), []);
+  await send(teacher, turnIn, 403);
+  await grant(admin, 201, 5, null, credentials.username);
+  assert.deepEqual(await rooms(a), []);
+  console.log('PASS classroom isolation, delegation, submissions and removal');
 }

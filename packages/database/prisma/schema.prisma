@@ -10,6 +10,8 @@ enum Role {
  ADMIN
 }
 model User {
+ teaching Classroom[]
+ seats Seat[]
  branchRoles BranchRole[]
  preferences UserPreferences?
  memberships Membership[]
@@ -217,6 +219,7 @@ model Content {
  events ContentEvent[]
 }
 model Edition {
+ homework Homework[]
  id String @id
  key String
  content Content @relation(fields:[key],references:[key])
@@ -335,6 +338,7 @@ model ConfigAudit {
 }
 
 model Branch {
+ classrooms Classroom[]
  id String @id @default(uuid())
  organizationId String
  organization Organization @relation(fields:[organizationId],references:[id],onDelete:Cascade)
@@ -351,4 +355,45 @@ model BranchRole {
  role String
  @@id([branchId,userId])
  @@index([userId])
+}
+
+model Classroom {
+ id String @id @default(uuid())
+ branchId String
+ branch Branch @relation(fields:[branchId], references:[id],onDelete:Cascade)
+ name String
+ teacherId String?
+ teacher User? @relation(fields:[teacherId],references:[id],onDelete:SetNull)
+ seats Seat[]
+ homework Homework[]
+ @@unique([branchId,name])
+ @@index([teacherId])
+}
+model Seat {
+ active Boolean @default(true)
+ classroomId String
+ classroom Classroom @relation(fields:[classroomId], references:[id],onDelete:Cascade)
+ userId String
+ user User @relation(fields:[userId],references:[id],onDelete:Cascade)
+ submissions Submission[]
+ @@id([classroomId,userId])
+ @@index([userId])
+}
+model Homework {
+ classroomId String
+ classroom Classroom @relation(fields:[classroomId],references:[id],onDelete:Cascade)
+ editionId String
+ edition Edition @relation(fields:[editionId],references:[id])
+ submissions Submission[]
+ @@id([classroomId,editionId])
+}
+model Submission {
+ classroomId String
+ userId String
+ editionId String
+ seat Seat @relation(fields:[classroomId,userId],references:[classroomId,userId],onDelete:Cascade)
+ homework Homework @relation(fields:[classroomId,editionId],references:[classroomId,editionId],onDelete:Cascade)
+ score Int
+ submittedAt DateTime @default(now())
+ @@id([classroomId,userId,editionId])
 }
