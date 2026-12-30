@@ -10,6 +10,7 @@ enum Role {
  ADMIN
 }
 model User {
+ locked Boolean @default(false)
  verifiedEmail String? @unique
  googleSubject String? @unique
  challenges IdentityChallenge[]
@@ -341,6 +342,7 @@ model ConfigAudit {
 }
 
 model Branch {
+ policies BranchPolicy[]
  classrooms Classroom[]
  id String @id @default(uuid())
  organizationId String
@@ -350,7 +352,18 @@ model Branch {
  roles BranchRole[]
  @@unique([organizationId,name])
 }
+model BranchPolicy {
+ branchId String
+ name String
+ showStatus Boolean
+ branch Branch @relation(fields:[branchId], references:[id],onDelete:Cascade)
+ members BranchRole[]
+ @@id([branchId,name])
+}
+
 model BranchRole {
+ policyName String?
+ policy BranchPolicy? @relation(fields:[branchId,policyName],references:[branchId,name],onDelete:Restrict,onUpdate:NoAction)
  branchId String
  userId String
  branch Branch @relation(fields:[branchId], references:[id],onDelete:Cascade)

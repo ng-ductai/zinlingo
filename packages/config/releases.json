@@ -1,5 +1,14 @@
 [
   {
+    "version": "6.13.0",
+    "title": "Branch Directory & Account Controls",
+    "issues": [
+      "LINGO-413",
+      "LINGO-414",
+      "LINGO-415"
+    ]
+  },
+  {
     "version": "6.12.0",
     "title": "Learner Identity & Account Recovery",
     "jira": 10002,
