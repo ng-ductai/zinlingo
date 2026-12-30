@@ -1,6 +1,10 @@
+# Zinlingo v6.13.1 · Developer Experience
+
+LINGO-419–421 · [Cách chạy và kiểm tra Portal](../../README.md). Proxy chỉ dùng local. Staging và phát hành là các bước riêng.
+
 # Zinlingo v6.13 · Sprint 5
 
-[Quản trị tài khoản](access-v6.13.md) · Nhánh phát triển, chưa phát hành. Bản gần nhất trên main là v6.12.0.
+[Quản trị tài khoản](access-v6.13.md) · Đã merge vào main.
 
 # Zinlingo v6.12 · Sprint 4
 
