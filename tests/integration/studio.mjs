@@ -293,6 +293,12 @@ console.log(
   await send(a, assignment);
   await send(a, assignment);
   assert.equal((await rooms(a)).length, 1);
+  const report = async (cookie, status = 200, room = classroomId) =>
+    (await call('classrooms/' + room + '/report', status, cookie)).data;
+  await report('', 401);
+  await report(teacher, 403);
+  await report(a, 403, otherRoom);
+  assert.equal((await report(admin)).students[0].flag, 'none');
   const turnIn = { ...assignment, action: 'submit' };
   await send(teacher, { ...turnIn, score: 3 }, 400);
   await send(teacher, turnIn, 409);
@@ -305,12 +311,23 @@ console.log(
     await call('academy/answer', 201, teacher, { ...run, index, answer });
   assert.deepEqual((await rooms(a))[0].roster[0].results, []);
   await send(teacher, turnIn);
+  const shared = await report(a);
+  assert.equal(shared.submitted, 1);
+  assert.equal(shared.total, 1);
+  assert.equal(shared.average, 3);
+  assert.equal(shared.students[0].flag, 'ok');
+  assert.ok(!JSON.stringify(shared).includes('answers'));
   await send(teacher, turnIn);
+  assert.equal((await report(a)).students[0].last, shared.students[0].last);
   assert.deepEqual((await rooms(a))[0].roster[0].results, [{ editionId, score: 3 }]);
   await send(admin, { ...seat, active: false });
   assert.deepEqual(await rooms(teacher), []);
   await send(teacher, turnIn, 403);
+  assert.equal((await report(a)).students.length, 0);
   await grant(admin, 201, 5, null, credentials.username);
   assert.deepEqual(await rooms(a), []);
-  console.log('PASS classroom isolation, delegation, submissions and removal');
+  await report(a, 403);
+  console.log(
+    'PASS scoped analytics, classroom isolation, delegation, submissions and removal'
+  );
 }

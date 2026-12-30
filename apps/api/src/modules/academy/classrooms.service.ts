@@ -1,3 +1,4 @@
+import { summarize } from '../../../../../packages/contracts/analytics';
 import { ConflictException, ForbiddenException, Injectable } from '@nestjs/common';
 import { z } from 'zod';
 import type { Actor } from '../identity/auth';
@@ -77,6 +78,68 @@ export class ClassroomsService {
               .map((s) => ({ username: s.user.username, results: s.submissions })),
           };
         });
+      },
+      { isolationLevel: 'RepeatableRead' }
+    );
+  }
+  async report(actor: Principal, room: string) {
+    const classroomId = id.parse(room);
+    return this.db.$transaction(
+      async (tx) => {
+        const membership = (role: string) => ({
+          branch: { roles: { some: { userId: actor.id, role } } },
+        });
+        const row = await tx.classroom.findFirst({
+          where: {
+            id: classroomId,
+            ...(actor.role === 'ADMIN'
+              ? {}
+              : {
+                  OR: [
+                    membership('BRANCH_MANAGER'),
+                    { teacherId: actor.id, ...membership('TEACHER') },
+                  ],
+                }),
+          },
+          select: {
+            name: true,
+            branch: { select: { name: true } },
+            teacher: { select: { username: true } },
+            homework: {
+              where: { edition: { active: true } },
+              select: { editionId: true, edition: { select: { key: true } } },
+            },
+            seats: {
+              where: { active: true },
+              select: {
+                user: { select: { username: true } },
+                submissions: {
+                  select: { editionId: true, score: true, submittedAt: true },
+                },
+              },
+            },
+          },
+        });
+        if (!row) throw new ForbiddenException();
+        return summarize(
+          {
+            branch: row.branch.name,
+            name: row.name,
+            teacher: row.teacher?.username ?? null,
+            work: row.homework.map((w) => ({
+              editionId: w.editionId,
+              lesson: w.edition.key,
+            })),
+            roster: row.seats.map((s) => ({
+              username: s.user.username,
+              results: s.submissions.map((r) => ({
+                ...r,
+                submittedAt: r.submittedAt.toISOString(),
+              })),
+            })),
+          },
+          Date.now()
+        );
       },
       { isolationLevel: 'RepeatableRead' }
     );
@@ -171,7 +234,12 @@ export class ClassroomsService {
       await tx.submission.upsert({
         where: { classroomId_userId_editionId: { ...key, userId } },
         create: { ...key, userId, score: run.score },
-        update: { score: run.score },
+        update: {},
+      });
+      // Repeated submissions of the same score must not reset the alert clock.
+      await tx.submission.updateMany({
+        where: { ...key, userId, score: { lt: run.score } },
+        data: { score: run.score, submittedAt: new Date() },
       });
       return run;
     });

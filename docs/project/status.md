@@ -21,3 +21,6 @@
 - [V6.8 · LINGO-408 · Phân quyền chi nhánh](access-v6.8.md)
 
 - [V6.9 · LINGO-409 · Lớp học và kết quả](classrooms-v6.9.md)
+
+- [V6.10 · LINGO-410 · Báo cáo học tập](analytics-v6.10.md)
+- [Đối chiếu phiên bản](versioning.md)

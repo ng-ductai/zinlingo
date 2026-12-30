@@ -80,6 +80,17 @@ try {
   await choice.selectOption({ index: 1 });
   await branch.getByRole('button', { name: 'Giao bài', exact: true }).click();
   await branch.getByText(/Kết quả · 0\/0/).waitFor();
+  await branch.getByRole('button', { name: 'Báo cáo học tập', exact: true }).click();
+  await branch.getByText('Lớp chưa có học viên.', { exact: true }).waitFor();
+  const [file] = await Promise.all([
+    admin.waitForEvent('download'),
+    branch.getByRole('button', { name: 'Xuất Excel cả lớp' }).click(),
+  ]);
+  assert.match(file.suggestedFilename(), /^Zinlingo-Morning-.*\.xlsx$/);
+  const bytes = await (await import('node:fs/promises')).readFile(await file.path());
+  assert.equal(bytes.subarray(0, 2).toString(), 'PK');
+  for (let i = 1; i <= 4; i++)
+    assert.ok(bytes.includes(Buffer.from('xl/worksheets/sheet' + i + '.xml')));
 } finally {
   await browser.close();
 }
