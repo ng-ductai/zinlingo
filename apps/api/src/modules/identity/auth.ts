@@ -50,9 +50,9 @@ export class SessionStrategy extends PassportStrategy(Strategy) {
   async validate(payload: { sub: string; sid: string }) {
     const session = await this.db.session.findUnique({
       where: { id: payload.sid },
-      include: { user: { select: { role: true } } },
+      include: { user: { select: { role: true, locked: true } } },
     });
-    if (!session || session.userId !== payload.sub || session.expires <= new Date())
+    if (!session || session.user.locked || session.userId !== payload.sub || session.expires <= new Date())
       throw new UnauthorizedException();
     return { id: session.userId, sid: session.id, role: session.user.role };
   }
@@ -104,7 +104,7 @@ export class AuthService {
     const maxAge = 604800000;
     const session = await this.db.$transaction(async (tx) => {
       const current = await tx.user.updateMany({
-        where: { id: account.id, password: account.password },
+        where: { id: account.id, locked: false, password: account.password },
         data: { password: account.password },
       });
       if (!current.count) throw new UnauthorizedException();

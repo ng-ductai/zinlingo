@@ -126,3 +126,41 @@ for (let i = 0; i < 20; i++) {
 }
 assert.ok(activity.some((a) => a.mode === 'review' && a.total > 0));
 assert.ok(activity.some((a) => a.mode === 'quiz' && a.total > 0));
+
+const access = (path, body, status = 201, session = admin.cookie) =>
+  request('v1/access/' + path, status, body, session);
+const createBranch = async () => (await access('branches', {
+  organization: randomBytes(8).toString('hex'), name: 'Test',
+})).data;
+const branch = await createBranch();
+const other = await createBranch();
+const branchId = branch.id;
+const { username } = credentials;
+let revision = branch.version;
+await access('roles', { branchId, version: revision++, username, role: 'STUDENT' });
+const viewer = (await request('login', 201, credentials)).cookie;
+await access('directory', { branchId }, 403, viewer);
+const policy = { action: 'policy', name: 'Reader', showStatus: false };
+const configure = body => access('configure', { branchId, version: revision++, ...body });
+await configure(policy);
+await configure({ action: 'grant', username, policyName: policy.name });
+const list = await access('directory', { branchId, search: username }, 201, viewer);
+assert.deepEqual(list.data, [{ username, role:'STUDENT' }]);
+await access('directory', { branchId, locked: false }, 403, viewer);
+await access('directory', { branchId: other.id }, 403, viewer);
+const lock = { action: 'lock', username, locked: true };
+await access('configure', { branchId, version: revision, ...lock }, 403, viewer);
+await access('configure', { branchId, version: revision - 1, ...lock }, 409);
+await configure({ ...policy, showStatus: true });
+assert.equal((await access('directory', { branchId }, 201, viewer)).data[0].locked, false);
+await configure(lock);
+await request('me', 401, undefined, viewer);
+await request('login', 401, credentials);
+assert.equal((await access('directory', { branchId, locked:true })).data.length, 1);
+await configure({ ...lock, locked:false });
+await request('me', 401, undefined, viewer);
+const resumed = (await request('login', 201, credentials)).cookie;
+await configure({ action:'grant', username, policyName:null });
+await access('directory', { branchId }, 403, resumed);
+await configure({ ...policy, showStatus:null });
+console.log('Branch isolation, custom permissions and session revocation OK');
