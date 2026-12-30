@@ -22,7 +22,13 @@ assert.match((await request(portal,'/')).body,/Developer Portal/);
 assert.equal((await request('untrusted.invalid','/')).status,421);
 assert.equal((await request(portal,'/server.mjs')).status,404);
 assert.equal((await request(portal,'/health','POST')).status,405);
-const state=JSON.parse((await request(portal,'/health')).body);
+let state;
+for (let i=0; i<8; i++) {
+  state=JSON.parse((await request(portal,'/health')).body);
+  if (Object.values(state.services).every(Boolean)) break;
+  await new Promise(resolve=>setTimeout(resolve,5500));
+}
+assert.ok(Object.values(state.services).every(Boolean), JSON.stringify(state.services));
 assert.equal(Object.keys(state.services).length,8);
 for (const host of ['zinlingo','learn.zinlingo','admin.zinlingo']) {
   const h=host+'.localhost';

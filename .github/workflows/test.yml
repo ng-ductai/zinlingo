@@ -28,7 +28,7 @@ jobs:
       - run: node scripts/boundaries.mjs
       - run: node scripts/setup.mjs
       - run: docker compose --profile monitoring config -q
-      - run: BILLING_MODE=sandbox ZIN_PORT=18080 docker compose -f compose.yaml -f compose.dev.yaml up -d --build
+      - run: BILLING_MODE=sandbox ZIN_PORT=18080 docker compose -f compose.yaml -f compose.dev.yaml --profile monitoring up -d --build
       - run: |
           curl -fsS --retry 20 --retry-all-errors --max-time 5 --retry-delay 3 http://localhost:3000/api/words >/dev/null
           node --env-file=.env tests/integration/platform.mjs
@@ -46,6 +46,6 @@ jobs:
           ZIN_PORT: "18080"
         run: |
           curl --retry 15 --retry-all-errors --retry-delay 2 -fsS http://127.0.0.1:18080/ >/dev/null
-          node tests/integration/local-portal.mjs
+          node tests/integration/local-portal.mjs || { docker compose -f compose.yaml -f compose.dev.yaml --profile monitoring ps -a; docker compose -f compose.yaml -f compose.dev.yaml logs --tail 12 portal; exit 1; }
       - if: always()
-        run: docker compose -f compose.yaml -f compose.dev.yaml down -v
+        run: docker compose -f compose.yaml -f compose.dev.yaml --profile monitoring down -v

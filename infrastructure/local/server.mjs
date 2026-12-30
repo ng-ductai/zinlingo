@@ -17,11 +17,12 @@ function health() {
   expires = Date.now() + 5000;
   cached = Promise.all(Object.entries(probes).map(async ([key, target]) => {
     try {
-      const res = await fetch('http://' + target, {signal:AbortSignal.timeout(2200), redirect:'error'});
+      const res = await fetch('http://' + target, {method:key==='minio'?'HEAD':'GET', signal:AbortSignal.timeout(2200), redirect:'error'});
+      if (!res.ok) console.warn('Probe', key, res.status);
       const ok = res.ok && (!target.endsWith('.json') || (await res.json()).version === version);
       if (!res.bodyUsed) await res.body?.cancel();
       return [key, ok];
-    } catch { return [key,false]; }
+    } catch (err) { console.warn('Probe', key, err.cause?.code || err.name); return [key,false]; }
   })).then(Object.fromEntries);
   return cached;
 }
