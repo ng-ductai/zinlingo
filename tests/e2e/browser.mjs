@@ -64,6 +64,15 @@ try {
   await admin.reload();
   await admin.getByText(/Quản trị tính năng ·/).click();
   assert.equal(await media.isChecked(), true);
+  const org = 'QA-' + Date.now();
+  await admin.getByLabel('Tên tổ chức', { exact: true }).fill(org);
+  await admin.getByLabel('Tên chi nhánh', { exact: true }).fill('Central');
+  await admin.getByRole('button', { name: 'Tạo chi nhánh', exact: true }).click();
+  await admin.getByText(org + ' / Central · Quản trị hệ thống', { exact: true }).click();
+  const branch = admin.locator('details').filter({ hasText: org + ' / Central' });
+  const role = branch.getByRole('combobox', { name: 'Vai trò', exact: true });
+  await role.selectOption('BRANCH_MANAGER');
+  assert.equal(await role.inputValue(), 'BRANCH_MANAGER');
 } finally {
   await browser.close();
 }

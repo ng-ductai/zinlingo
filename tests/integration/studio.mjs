@@ -234,3 +234,41 @@ console.log(
     'PASS configuration, public projection, feature enforcement, version conflicts and audit'
   );
 }
+{
+  const username = 't_' + randomUUID().slice(0, 8);
+  const { cookie: teacher } = await call('register', 201, '', {
+    username,
+    password: randomUUID(),
+  });
+  const branch = { name: 'North', organization: randomUUID() };
+  await call('access', 401);
+  await call('access/branches', 403, a, branch);
+  const { data: first } = await call('access/branches', 201, admin, branch);
+  const { data: second } = await call('access/branches', 201, admin, {
+    organizationId: first.organizationId,
+    name: 'South',
+  });
+  const grant = (cookie, status, version, role, user = username, branchId = first.id) =>
+    call('access/roles', status, cookie, { branchId, version, role, username: user });
+  await grant(admin, 400, 0, 'ADMIN');
+  await grant(admin, 201, 0, 'BRANCH_MANAGER', credentials.username);
+  await grant(a, 409, 0, 'TEACHER');
+  await grant(a, 403, 0, 'TEACHER', username, second.id);
+  await grant(a, 403, 1, 'BRANCH_MANAGER');
+  await grant(a, 403, 1, null, credentials.username);
+  await grant(a, 201, 1, 'TEACHER');
+  await grant(teacher, 403, 2, 'STUDENT', credentials.username);
+  const view = async (cookie) => (await call('access', 200, cookie)).data.branches;
+  assert.equal((await view(a)).length, 1);
+  assert.deepEqual((await view(teacher))[0].members, [{ username, role: 'TEACHER' }]);
+  await call('admin/overview', 403, a);
+  await grant(a, 201, 2, 'STUDENT');
+  assert.equal((await view(teacher))[0].role, 'STUDENT');
+  await grant(admin, 201, 3, null, credentials.username);
+  await grant(a, 403, 4, null);
+  assert.deepEqual(await view(a), []);
+  const events = (await call('admin/audit?action=access', 200, admin)).data.items;
+  assert.equal(events[0].before.role, 'BRANCH_MANAGER');
+  assert.equal(events[0].after.role, null);
+  console.log('PASS branch isolation, delegation, revocation, audit');
+}
