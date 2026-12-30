@@ -1,3 +1,4 @@
+import type { PublicConfig } from '../../../../../packages/contracts/controls';
 import React, { createContext, useContext, useEffect } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { NextIntlClientProvider } from 'next-intl';
@@ -29,7 +30,28 @@ function useAccount() {
     if (!me.data) return local.change(patch);
     settings.save({ ...settings.data?.values, ...patch });
   };
-  return { me, prefs, change, settings };
+  const config = useQuery({
+    queryKey: ['configuration'],
+    queryFn: () => api<PublicConfig>('configuration'),
+    refetchInterval: 30000,
+    refetchOnWindowFocus: true,
+  });
+  const features = useQuery({
+    queryKey: ['features', me.data?.username],
+    enabled: !!me.data,
+    queryFn: () => api<{ cards: boolean }>('features/me'),
+    refetchInterval: 30000,
+    refetchOnWindowFocus: true,
+    gcTime: 0,
+  });
+  return {
+    me,
+    prefs,
+    change,
+    settings,
+    config: config.data,
+    cards: !!me.data && features.data?.cards === true,
+  };
 }
 const Account = createContext<ReturnType<typeof useAccount> | null>(null);
 export const usePreferences = () => useContext(Account)!;

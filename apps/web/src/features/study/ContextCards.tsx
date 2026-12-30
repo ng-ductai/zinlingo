@@ -20,6 +20,7 @@ export function Lookup({
   meaning,
   example,
 }: { source: Source; meaning: string; example: string } & Props) {
+  const { cards } = usePreferences();
   const client = useQueryClient(),
     t = context[lang];
   const save = useMutation({
@@ -33,7 +34,7 @@ export function Lookup({
       <p lang="vi">{meaning}</p>
       {!user || save.error?.message === '401' ? (
         <small>{t.login}</small>
-      ) : save.isSuccess ? (
+      ) : !cards ? null : save.isSuccess ? (
         <small role="status">{t.saved}</small>
       ) : (
         <Button disabled={save.isPending} onClick={() => save.mutate()}>

@@ -7,10 +7,11 @@ import { PrismaRecordAdapter } from './infrastructure/prisma-record.adapter';
 import { FsrsScheduler } from './infrastructure/fsrs.adapter';
 import { Module } from '@nestjs/common';
 
+import { SettingsModule } from '../settings/settings.module';
 import { StorageModule } from '../../infrastructure/storage.module';
 import { IdentityModule } from '../identity/identity.module';
 @Module({
-  imports: [StorageModule, IdentityModule],
+  imports: [SettingsModule, StorageModule, IdentityModule],
   controllers: [StudyController, ContextController],
   providers: [
     StudyService,

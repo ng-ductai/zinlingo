@@ -1,5 +1,7 @@
 import { Module, Controller, Get, Post, Body, Req, UseGuards } from '@nestjs/common';
 import { AuthGuard } from '@nestjs/passport';
+import { ControlsService } from '../settings/controls.service';
+import { SettingsModule } from '../settings/settings.module';
 import { StorageModule } from '../../infrastructure/storage.module';
 import { AdminGuard } from '../identity/auth';
 import { IdentityModule } from '../identity/identity.module';
@@ -7,8 +9,12 @@ import type { Actor } from '../identity/auth';
 import { StudioService } from './studio.service';
 @Controller('api/v1')
 class StudioController {
-  constructor(private service: StudioService) {}
-  @Get('media') media() {
+  constructor(
+    private service: StudioService,
+    private controls: ControlsService
+  ) {}
+  @Get('media') async media() {
+    await this.controls.requireFeature('media');
     return this.service.media();
   }
   @Get('admin/studio') @UseGuards(AuthGuard('jwt'), AdminGuard) list() {
@@ -22,7 +28,7 @@ class StudioController {
   }
 }
 @Module({
-  imports: [StorageModule, IdentityModule],
+  imports: [SettingsModule, StorageModule, IdentityModule],
   controllers: [StudioController],
   providers: [StudioService],
 })

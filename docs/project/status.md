@@ -15,3 +15,5 @@
 - V6.5 · Sprint 3 — [Context cards and FSRS](context-v6.5.md)
 
 - V6.6 · [Settings Center, User Preferences và Multi-tenant](settings-v6.6.md)
+
+- V6.7 · [Feature Flags, Admin Configuration và Audit Logs](operations-v6.7.md)

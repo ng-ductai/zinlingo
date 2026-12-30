@@ -26,12 +26,16 @@ const policy = (row: { values: unknown; locked: string[] }): Policy => ({
 @Injectable()
 export class SettingsService {
   constructor(private db: Repository) {}
-  async platform(body?: unknown) {
+  async platform(actorId?: string, body?: unknown) {
     const row =
       body === undefined
         ? await this.db.platformSettings.findUniqueOrThrow({ where: { id: 1 } })
         : await this.db.$transaction(async (tx) => {
+            if (!actorId) throw new ForbiddenException();
             const input = adminUpdate.parse(body);
+            const before = await tx.platformSettings.findUniqueOrThrow({
+              where: { id: 1 },
+            });
             const result = await tx.platformSettings.updateMany({
               where: { id: 1, version: input.version },
               data: {
@@ -41,7 +45,13 @@ export class SettingsService {
               },
             });
             if (!result.count) throw new ConflictException();
-            return tx.platformSettings.findUniqueOrThrow({ where: { id: 1 } });
+            const after = await tx.platformSettings.findUniqueOrThrow({
+              where: { id: 1 },
+            });
+            await tx.configAudit.create({
+              data: { actorId, action: 'settings', before, after },
+            });
+            return after;
           });
     return { ...resolveSettings(policy(row)), values: row.values, version: row.version };
   }
