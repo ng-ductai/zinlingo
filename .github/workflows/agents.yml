@@ -21,3 +21,20 @@ jobs:
       - run: python3 scripts/ai/agent.py review "$(git merge-base HEAD "$BASE")"
         env:
           BASE: ${{ github.event.pull_request.base.sha || 'HEAD^' }}
+      - run: python3 scripts/ai/test_agent.py
+      - name: Check changed functions and report unused code
+        env:
+          BASE: ${{ github.event.pull_request.base.sha || 'HEAD^' }}
+        run: |
+          npm install --prefix "$RUNNER_TEMP/quality" --ignore-scripts --no-audit --no-fund typescript@5.9.3 knip@5.61.2
+          NODE_PATH="$RUNNER_TEMP/quality/node_modules" node scripts/ai/quality.cjs "$BASE"
+          "$RUNNER_TEMP/quality/node_modules/.bin/knip" --no-exit-code --include files,dependencies,exports --reporter compact
+      - name: Generate handoff for main
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        run: python3 scripts/ai/agent.py handoff
+      - uses: actions/upload-artifact@v4
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        with:
+          name: handoff-${{ github.sha }}
+          path: .ai-local/handoff.json
+          include-hidden-files: true

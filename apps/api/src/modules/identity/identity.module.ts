@@ -1,5 +1,6 @@
 import { IdentityController, IdentityService } from './recovery';
-import { AccessService, AccessController } from './access';
+import { AccessController } from './access.controller';
+import { AccessService } from './access';
 import { Module } from '@nestjs/common';
 import { JwtModule } from '@nestjs/jwt';
 import { PassportModule } from '@nestjs/passport';

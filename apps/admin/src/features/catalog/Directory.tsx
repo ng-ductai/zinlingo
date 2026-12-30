@@ -1,12 +1,13 @@
 import React, { useState } from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { api } from '../../../../../packages/api-client';
-import type { AccessView, DirectoryEntry } from '../../../../../packages/contracts/access';
+import { directoryPageSize, type AccessView, type DirectoryEntry } from '../../../../../packages/contracts/access';
 import { directory } from '../../../../../packages/i18n/directory';
 
 type Branch = AccessView['branches'][number];
 export function Directory({ branch, admin }: { branch: Branch; admin: boolean }) {
-  const t = directory.vi;
+  const language = typeof document === 'undefined' ? 'vi' : document.documentElement.lang;
+  const t = directory[/^en(-|$)/i.test(language) ? 'en' : 'vi'];
   const client = useQueryClient();
   const [filter, setFilter] = useState({ search: '', status: '', offset: 0 });
   const [open, setOpen] = useState(false);
@@ -62,8 +63,8 @@ export function Directory({ branch, admin }: { branch: Branch; admin: boolean })
           </>}
         </div>)}
       <div className="row">
-        <button disabled={!filter.offset} onClick={() => setFilter({...filter, offset:filter.offset-25})}>{t.prev}</button>
-        <button disabled={rows.data?.length !== 25} onClick={() => setFilter({...filter, offset:filter.offset+25})}>{t.next}</button>
+        <button disabled={!filter.offset} onClick={() => setFilter({...filter, offset:filter.offset - directoryPageSize})}>{t.prev}</button>
+        <button disabled={rows.data?.length !== directoryPageSize} onClick={() => setFilter({...filter, offset:filter.offset + directoryPageSize})}>{t.next}</button>
       </div>
       {admin && <>
         <form className="row" onSubmit={e => {

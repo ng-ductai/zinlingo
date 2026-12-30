@@ -1,5 +1,23 @@
 [
   {
+    "version": "6.14.0",
+    "title": "Code Quality & AI Efficiency",
+    "issues": [
+      "LINGO-422",
+      "LINGO-423",
+      "LINGO-424",
+      "LINGO-425",
+      "LINGO-426",
+      "LINGO-427",
+      "LINGO-428",
+      "LINGO-429",
+      "LINGO-430",
+      "LINGO-431",
+      "LINGO-432",
+      "LINGO-433"
+    ]
+  },
+  {
     "version": "6.13.1",
     "title": "Local Developer Portal",
     "jira": 10004,
