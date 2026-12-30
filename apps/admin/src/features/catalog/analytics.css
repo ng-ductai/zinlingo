@@ -1,0 +1,47 @@
+.insight {
+  padding-block: 16px;
+  min-width: 0;
+}
+.insight .metrics {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 170px), 1fr));
+}
+.insight .metrics div {
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+  padding: 14px;
+  color: var(--muted);
+}
+.insight strong {
+  display: block;
+  font-size: 26px;
+  color: var(--brand);
+}
+.insight .bars {
+  display: grid;
+  grid-template-columns: 34px 1fr 40px;
+  align-items: center;
+  gap: 12px;
+}
+.insight progress {
+  width: 100%;
+  accent-color: var(--brand);
+}
+.insight h5 {
+  font-size: 16px;
+  margin: 0;
+}
+.insight table {
+  width: 100%;
+  text-align: left;
+  border-collapse: collapse;
+}
+.insight :is(td, th) {
+  padding: 10px;
+  border-bottom: 1px solid var(--line);
+}
+.insight input[type='checkbox'] {
+  width: auto;
+}

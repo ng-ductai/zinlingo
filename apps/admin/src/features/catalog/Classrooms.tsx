@@ -1,3 +1,4 @@
+import { Analytics } from './Analytics';
 import React from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { api } from '../../../../../packages/api-client';
@@ -60,7 +61,9 @@ export function Classrooms({ branch: b }: { branch: AccessView['branches'][numbe
     <section className="stack">
       <div className="row spread">
         <h3>Lớp học</h3>
-        <button onClick={() => rooms.refetch()}>Cập nhật kết quả</button>
+        <button onClick={() => client.invalidateQueries({ queryKey: ['classrooms'] })}>
+          Cập nhật kết quả
+        </button>
       </div>
       {manager && form('Tạo lớp', { action: 'create', branchId: b.id }, 'name')}
       {rooms.isError || lessons.isError || save.isError ? (
@@ -78,6 +81,7 @@ export function Classrooms({ branch: b }: { branch: AccessView['branches'][numbe
                 {r.name} · {r.roster.length} học viên
               </h4>
               <div>Giáo viên · {r.teacher ?? 'Chưa phân công'}</div>
+              <Analytics id={r.id} />
               {manager && (
                 <>
                   {form(
