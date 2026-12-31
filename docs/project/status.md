@@ -1,5 +1,7 @@
 # Zinlingo v6.17.0
 
+[Campus ERP v6.18–7.0 · roadmap, thiết kế và 68 ticket Jira](roadmap-v7.md) — kế hoạch riêng cho trung tâm, chưa phát hành.
+
 LINGO-61, LINGO-63 · Media xuất TXT và WebVTT theo lựa chọn hiện bản dịch. Studio xuất song ngữ. Mốc kết thúc lấy từ câu kế tiếp, câu cuối cộng 4 giây. Đang chờ duyệt.
 
 ## Zinlingo v6.16.0

@@ -1,5 +1,7 @@
 # Nhập backlog Zinlingo V6.2
 
+[Campus ERP v6.18–7.0 · roadmap, thiết kế và 68 ticket Jira](../project/roadmap-v7.md) — kế hoạch riêng cho trung tâm, chưa phát hành.
+
 Tên hiển thị đề xuất là **Zinlingo**. Giữ nguyên Jira key **LINGO** trên ngductai.atlassian.net. Chưa gửi dữ liệu lên Jira. Không sửa LINGO-1 đến LINGO-3. CSV không có cột Work item key và không cập nhật ticket có sẵn. Các số 61001–61396 là tham chiếu tạm trong lần nhập.
 
 Nếu đã nhập đủ 360 mục V6.1, chỉ dùng import/06-ui-v62.csv. Kiểm tra bằng `project = LINGO AND labels = "lingo-v6-2"` trước khi nhập để tránh trùng. Các nhóm S41–S44 được nối cuối để giữ ID, có thể ưu tiên trước V7.

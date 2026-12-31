@@ -1,5 +1,7 @@
 # Kế hoạch sản phẩm
 
+[Campus ERP v6.18–7.0 · roadmap, thiết kế và 68 ticket Jira](../project/roadmap-v7.md) — kế hoạch riêng cho trung tâm, chưa phát hành.
+
 | Đợt | Learn | Media và Studio | Điều kiện ra mắt |
 |---|---|---|---|
 | 6.1 | Tiến độ theo phiên bản | CMS, tập song ngữ, TXT và VTT | Xác nhận nâng cấp, phân quyền và lượt cũ |
