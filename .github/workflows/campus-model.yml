@@ -1,0 +1,17 @@
+name: Campus model
+on:
+  pull_request:
+    paths:
+      - 'specs/005-campus/**'
+      - '.github/workflows/campus-model.yml'
+permissions:
+  contents: read
+jobs:
+  postgres:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify isolated PostgreSQL model
+        run: |
+          export PATH="$(pg_config --bindir):$PATH"
+          sh specs/005-campus/check.sh
