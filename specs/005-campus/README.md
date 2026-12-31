@@ -31,3 +31,18 @@ Mọi bảng nghiệp vụ có organizationId. Dùng khóa ngoại ghép với o
 - Quốc gia dùng ISO 3166-1 alpha-2, tiền dùng ISO 4217 và số chữ số phần lẻ có phiên bản, locale BCP 47, múi giờ IANA. Lưu thời điểm UTC, ngày nghiệp vụ tại địa phương và múi giờ khi tạo. Cấu hình giao diện kế thừa nền tảng → tenant → pháp nhân → chi nhánh → người dùng. Chính sách tài chính khóa tại pháp nhân và vùng thuế.
 - Lưu nguyên tệ, tiền chức năng và tiền trình bày riêng. API gửi minor dạng chuỗi, tính bằng decimal. Tỷ giá là số đơn vị tiền chức năng cho một đơn vị nguyên tệ. Quy đổi minor bằng amount × rate × 10^(digits đích − digits nguồn), làm tròn theo chính sách đã lưu. Ví dụ thử 100 cent USD × 25.000 VND/USD cho 25.000 VND. Không mặc định tỷ giá 1 khi thiếu dữ liệu. Ghi nguồn, ngày, phiên bản, số làm tròn và chênh lệch khi thanh toán. Bản mẫu giới hạn phân bổ cùng tiền. Khác tiền phải có giao dịch chuyển đổi riêng.
 - Báo cáo hợp nhất giữ nguyên sổ từng pháp nhân, chọn ngày và bộ tỷ giá, loại trừ giao dịch nội bộ trước khi tổng hợp. Thiếu tỷ giá thì báo phần chưa thể tổng hợp. Tách số đã thu, doanh thu ghi nhận và dư nợ.
+
+## Chu trình tài chính và kiểm soát
+
+1. Chốt giá tại server theo hợp đồng. Phát sinh nghĩa vụ từng kỳ. Xác minh chữ ký webhook và số tiền, khóa receipt và charge theo thứ tự cố định trước phân bổ. Tiền thừa nằm riêng. Khóa idempotency cùng payload trả kết quả cũ, khác payload trả 409.
+2. Người lập và duyệt thu chi, hoàn tiền, thay đổi tỷ giá và mở lại kỳ phải khác nhau. Đối soát số dư đầu + thu − chi với sao kê cuối ca. Tách phí, giao dịch lệch và hoàn một phần.
+3. TaxPolicy chọn theo pháp nhân, khu vực, thời điểm, loại dịch vụ và đối tượng. Tách học phí, tài liệu, thi, dịch vụ phụ, học trực tuyến và phần mềm. Không chịu thuế khác thuế suất 0%. Giá chưa thuế tính thuế trên giá ròng, giá gồm thuế tách theo quy tắc đã duyệt. Chốt snapshot từng dòng, cách phân bổ chiết khấu và sai số. Thiếu hoặc trùng quy tắc thì dừng.
+4. InvoiceProvider có issue, lookup, adjust, replace, download. Thử MISA và Viettel trước, sau đó VNPT và FPT. Trạng thái draft → approved → submitting → issued hoặc rejected. Timeout chuyển unknown và tra cứu theo khóa yêu cầu trước khi thử lại. Phiếu thu và hóa đơn có vòng đời riêng. Lưu chứng từ gốc, phản hồi, mã tham chiếu và lịch sử sửa bằng chứng từ liên kết. Khóa nhà cung cấp chỉ lưu dưới dạng tham chiếu secret.
+5. Ghi sổ theo sự kiện đã duyệt trong kỳ mở. Mẫu dùng số dương cho Nợ, âm cho Có, tổng tiền chức năng bằng 0 cho mỗi chứng từ. Sổ thực tế cần journal header và khóa kỳ khi post, bút toán đảo riêng, phân bổ doanh thu theo chính sách kế toán, đối chiếu sổ phụ và lập bảng cân đối phát sinh, kết quả kinh doanh, dòng tiền.
+6. Mỗi nước cần người phụ trách phê duyệt thời điểm lập hóa đơn, biểu mẫu, thuế, chữ ký, lưu trữ, quyền riêng tư và điều kiện truyền dữ liệu trước khi bật. Mặc định tắt giao dịch thật. Thiết kế không xác nhận tuân thủ tại bất kỳ nước nào.
+
+## Lộ trình chuyển đổi
+
+Thêm bảng song song và cờ theo tenant. Đối chiếu từng Branch với chủ thể vận hành, không tự suy đoán mã thuế hay đồng tiền. Backfill theo lô có checkpoint, kiểm tra liên kết mồ côi, số dư theo tiền, số dòng, quyền và kết quả shadow read. Thử hai tenant và hai múi giờ trước khi bật từng cơ sở. Nếu sai lệch, dừng ghi, giữ sự kiện chờ, quay lại luồng cũ và đối soát trước khi phát lại. Không xóa chứng từ đã phát hành.
+
+SQL mẫu kiểm tra ranh giới tenant, FK pháp nhân, chống trùng và cân sổ. Chưa cài kiểm soát kỳ hiệu lực, quyền cấp cơ sở, định khoản, chuyển đổi FX, tính thuế, hạn mức hoàn hay kết nối nhà cung cấp. Các điều kiện này nằm trong backlog.
