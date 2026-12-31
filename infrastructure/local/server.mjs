@@ -1,7 +1,7 @@
 import {createServer} from 'node:http';
 import {readFileSync} from 'node:fs';
 
-const assets = new Map(['index.html','portal.css','portal.js'].map(file => [
+const assets = new Map(['index.html','portal.css','portal.js','progress.mjs','dashboard.mjs'].map(file => [
   file, readFileSync(new URL(file, import.meta.url))
 ]));
 const {version} = JSON.parse(readFileSync(process.env.VERSION_FILE || '/version.json'));
@@ -37,6 +37,6 @@ createServer(async (req,res) => {
   }
   const key = req.url === '/' ? 'index.html' : req.url.slice(1);
   if (!assets.has(key)) return res.writeHead(404).end();
-  res.setHeader('Content-Type',({'index.html':'text/html','portal.js':'text/javascript','portal.css':'text/css'})[key]+'; charset=utf-8');
+  res.setHeader('Content-Type',({'index.html':'text/html','portal.js':'text/javascript','progress.mjs':'text/javascript','dashboard.mjs':'text/javascript','portal.css':'text/css'})[key]+'; charset=utf-8');
   res.end(assets.get(key));
 }).listen(8080, process.env.BIND_ADDRESS || '0.0.0.0');

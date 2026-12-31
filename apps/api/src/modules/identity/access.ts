@@ -7,92 +7,14 @@ import { z } from 'zod';
 import { Repository } from '../../infrastructure/repository';
 import { type Actor } from './auth';
 import {
-  directoryPageSize,
   editable,
   roles,
-  type DirectoryEntry, type AccessView,
 } from '../../../../../packages/contracts/access';
 type Principal = Actor['user'];
 const name = z.string().trim().min(1).max(80);
 @Injectable()
 export class AccessService {
   constructor(private db: Repository) {}
-  async view(actor: Principal): Promise<AccessView> {
-    const admin = actor.role === 'ADMIN';
-    const organizations = admin
-      ? await this.db.organization.findMany({ select: { id: true, name: true, version: true, timezone: true } })
-      : [];
-    const rows = await this.db.branch.findMany({
-      where: admin ? {} : { suspended: false, roles: { some: { userId: actor.id } } },
-      include: {
-        policies: admin ? { select: { name: true, showStatus: true } } : false,
-        organization: { select: { name: true } },
-        roles: {
-          select: { policy: true, role: true, userId: true, user: { select: { username: true } } },
-        },
-      },
-      orderBy: { name: 'asc' },
-    });
-    return {
-      admin,
-      organizations,
-      branches: rows.flatMap((row) => {
-        const role = admin ? 'ADMIN' : row.roles.find((m) => m.userId === actor.id)?.role;
-        if (!role) return [];
-        const manage = role === 'ADMIN' || role === 'BRANCH_MANAGER';
-        const policy = row.roles.find(m => m.userId === actor.id)?.policy;
-        const members = row.roles
-          .filter(
-            (m) =>
-              manage ||
-              m.userId === actor.id ||
-              (role === 'TEACHER' && m.role === 'STUDENT')
-          )
-          .map((m) => ({ username: m.user.username, role: m.role }));
-        return [
-          {
-            id: row.id,
-            name: row.name, timezone: row.timezone, suspended: row.suspended,
-            organization: row.organization.name,
-            role,
-            version: manage ? row.version : 0,
-            directory: manage || !!policy,
-            showStatus: manage || !!policy?.showStatus,
-            policies: admin ? row.policies : undefined,
-            members,
-          },
-        ];
-      }),
-    };
-  }
-  async directory(actor: Principal, body: unknown): Promise<DirectoryEntry[]> {
-    const { branchId, search, locked, offset } = z.object({
-      branchId: z.string().uuid(), search: z.string().trim().max(80).default(''),
-      locked: z.boolean().optional(), offset: z.number().int().min(0).max(1000000).default(0),
-    }).strict().parse(body);
-    return this.db.$transaction(async tx => {
-      const admin = actor.role === 'ADMIN';
-      if (!await tx.branch.count({ where: { id: branchId, suspended: false } })) throw new ForbiddenException();
-      const member = await tx.branchRole.findUnique({
-        where: { branchId_userId: { branchId, userId: actor.id } }, include: { policy: true },
-      });
-      const manager = admin || member?.role === 'BRANCH_MANAGER';
-      const show = manager || member?.policy?.showStatus;
-      if ((!manager && !member?.policy) || (!show && locked !== undefined))
-        throw new ForbiddenException();
-      const rows = await tx.branchRole.findMany({
-        where: { branchId, user: { username: { contains: search, mode: 'insensitive' }, locked } },
-        select: { role: true, policyName: true, user: { select: { username: true, locked: true } } },
-        orderBy: { user: { username: 'asc' } }, take: directoryPageSize, skip: offset,
-      });
-      return rows.map(m => ({
-        username: m.user.username, role: m.role,
-        ...(show ? { locked: m.user.locked } : {}),
-        ...(admin ? { policyName: m.policyName } : {}),
-      }));
-    }, { isolationLevel: 'RepeatableRead' });
-  }
-
   async configure(actor: Principal, body: unknown) {
     if (actor.role !== 'ADMIN') throw new ForbiddenException();
     const scope = { branchId: z.string().uuid(), version: z.number().int().nonnegative().max(2147483646) };

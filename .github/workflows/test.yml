@@ -25,7 +25,7 @@ jobs:
           node-version: 24
       - name: Validate desktop launchers
         run: |
-          bash -n scripts/Zinlingo-6.13.1-macOS.command
+          bash -n scripts/Zinlingo-6.16.0-macOS.command
           pwsh -NoProfile -File scripts/check-launcher.ps1
       - run: node scripts/release.mjs check
       - run: node --test tests/unit/*.test.mjs
@@ -50,6 +50,7 @@ jobs:
           ZIN_PORT: "18080"
         run: |
           curl --retry 15 --retry-all-errors --retry-delay 2 -fsS http://127.0.0.1:18080/ >/dev/null
+          node /tmp/browser/progress.mjs
           node tests/integration/local-portal.mjs || { docker compose -f compose.yaml -f compose.dev.yaml --profile monitoring ps -a; docker compose -f compose.yaml -f compose.dev.yaml logs --tail 12 portal; exit 1; }
       - if: always()
         run: docker compose -f compose.yaml -f compose.dev.yaml --profile monitoring down -v

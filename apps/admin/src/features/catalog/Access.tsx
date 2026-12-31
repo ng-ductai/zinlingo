@@ -2,7 +2,7 @@ import { Profile } from './Profile';
 import { Directory } from './Directory';
 import { Classrooms } from './Classrooms';
 import React, { useState } from 'react';
-import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { useInfiniteQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { api } from '../../../../../packages/api-client';
 import { assignable, type AccessView } from '../../../../../packages/contracts/access';
 export type { AccessView };
@@ -13,6 +13,7 @@ const labels: Record<string, string> = {
   STUDENT: 'Học viên',
 };
 export function Access({ view }: { view: AccessView }) {
+  const [expanded, setExpanded] = useState<Record<string, boolean>>({});
   const [org, setOrg] = useState('');
   const client = useQueryClient();
   const save = useMutation({
@@ -74,18 +75,16 @@ export function Access({ view }: { view: AccessView }) {
       {view.branches.map((b) => {
         const options = assignable(b.role);
         return (
-          <details key={b.id}>
+          <details key={b.id} onToggle={event => {
+            const open = event.currentTarget.open;
+            setExpanded(prev => ({ ...prev, [b.id]: open }));
+          }}>
             <summary>
               {b.organization} / {b.name} · {labels[b.role]}
             </summary>
             {view.admin && <Profile record={b} busy={save.isPending} save={update} />}
             {!b.suspended && <>
             {b.directory && <Directory branch={b} admin={view.admin} />}
-            {b.members.map((m) => (
-              <p key={m.username}>
-                {m.username} · {labels[m.role]}
-              </p>
-            ))}
             {!!options.length && (
               <form
                 key={b.version}
@@ -130,7 +129,7 @@ export function Access({ view }: { view: AccessView }) {
                 <button disabled={save.isPending}>Áp dụng</button>
               </form>
             )}
-            {b.role !== 'STUDENT' && <Classrooms branch={b} />}
+            {expanded[b.id] && <Roster branch={b} />}
             </>}
           </details>
         );
@@ -142,4 +141,32 @@ export function Access({ view }: { view: AccessView }) {
       ) : null}
     </section>
   );
+}
+
+type Branch = AccessView['branches'][number];
+type Page = { members: Branch['members']; next: number | null };
+
+function Roster({ branch }: { branch: Branch }) {
+  const roster = useInfiniteQuery({
+    queryKey: ['access', 'roster', branch.id, branch.version, branch.role],
+    queryFn: ({ pageParam }) => api<Page>('access/roster', {
+      branchId: branch.id, offset: pageParam,
+    }),
+    initialPageParam: 0,
+    getNextPageParam: page => page.next,
+    gcTime: 0,
+    retry: false,
+  });
+  const members = roster.data?.pages.flatMap(page => page.members) ?? [];
+  if (roster.isError) return <button onClick={() => roster.refetch()}>Tải lại danh sách</button>;
+  if (roster.isPending) return <p role="status">Đang tải thành viên…</p>;
+  return <>
+    {members.map(m => <p key={m.username}>{m.username} · {labels[m.role]}</p>)}
+    {roster.hasNextPage && (
+      <button disabled={roster.isFetching} onClick={() => roster.fetchNextPage()}>
+        Tải thêm thành viên
+      </button>
+    )}
+    {branch.role !== 'STUDENT' && <Classrooms branch={{ ...branch, members }} />}
+  </>;
 }

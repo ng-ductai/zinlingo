@@ -1,16 +1,18 @@
 # Zinlingo
 
-[Hướng dẫn agent v6.14](docs/agents.md) · [Trạng thái mã nguồn](docs/project/status.md) · Launcher bên dưới dành riêng cho v6.13.1.
+[Hướng dẫn agent v6.14](docs/agents.md) · [Trạng thái mã nguồn](docs/project/status.md) · Launcher bên dưới dành riêng cho v6.16.0.
 **Học tự nhiên. Nói tự tin.** · Learn naturally. Speak confidently.
 
-## Chạy Zinlingo v6.13.1 trên Windows và macOS
+[Dashboard tiến độ và kiểm tra staging](docs/runbooks/staging.md) · [Tệp mẫu để thử dashboard](docs/runbooks/progress.example.json)
+
+## Chạy Zinlingo v6.16.0 trên Windows và macOS
 
 Cài [Docker Desktop](https://www.docker.com/products/docker-desktop/) và chọn Linux containers. Dừng bản cũ trước vì các cổng dùng chung. Lần đầu cần Internet để tải [bản mã nguồn cố định](https://github.com/ng-ductai/zinlingo/commit/807181ecffd5d75e3731c9747e9d6a66305d190e) và build Docker. Không cần Git hay Node.js trên máy.
 
-- **Windows** · [Mở launcher](scripts/Zinlingo-6.13.1-Windows.cmd), chọn **Download raw file**, giữ đuôi `.cmd` và nhấp đúp. Thư mục dữ liệu cấu hình là `%LOCALAPPDATA%\Zinlingo\6.13.1`.
-- **macOS** · [Mở launcher](scripts/Zinlingo-6.13.1-macOS.command), chọn **Download raw file**. Nếu tải qua trình duyệt, trong Terminal chạy `chmod +x "$HOME/Downloads/Zinlingo-6.13.1-macOS.command"` một lần. Sau đó nhấp đúp trong Finder. Thư mục cấu hình là `~/Library/Application Support/Zinlingo/6.13.1`. Nếu macOS chặn tệp, kiểm tra nguồn trước khi cấp phép theo cài đặt của máy.
+- **Windows** · [Mở launcher](scripts/Zinlingo-6.16.0-Windows.cmd), chọn **Download raw file**, giữ đuôi `.cmd` và nhấp đúp. Thư mục dữ liệu cấu hình là `%LOCALAPPDATA%\Zinlingo\6.16.0`.
+- **macOS** · [Mở launcher](scripts/Zinlingo-6.16.0-macOS.command), chọn **Download raw file**. Nếu tải qua trình duyệt, trong Terminal chạy `chmod +x "$HOME/Downloads/Zinlingo-6.16.0-macOS.command"` một lần. Sau đó nhấp đúp trong Finder. Thư mục cấu hình là `~/Library/Application Support/Zinlingo/6.16.0`. Nếu macOS chặn tệp, kiểm tra nguồn trước khi cấp phép theo cài đặt của máy.
 
-Cả hai launcher mở [Developer Portal](http://dev.zinlingo.localhost) khi ứng dụng sẵn sàng. Dùng tài khoản `admin` và giá trị `ADMIN_PASSWORD` trong file `.env` riêng của bản cài. Nhấn **Enter** để giữ ứng dụng chạy hoặc **S + Enter** để dừng. Nhấp đúp lại để khởi động. Project Compose `zinlingo6131` có dữ liệu riêng, không tự sao chép DB 6.13.0. Không chạy đồng thời hai phiên bản.
+Cả hai launcher mở [Developer Portal](http://dev.zinlingo.localhost) khi ứng dụng sẵn sàng. Dùng tài khoản `admin` và giá trị `ADMIN_PASSWORD` trong file `.env` riêng của bản cài. Nhấn **Enter** để giữ ứng dụng chạy hoặc **S + Enter** để dừng. Nhấp đúp lại để khởi động. Project Compose `zinlingo6160` có dữ liệu riêng, không tự sao chép DB 6.13.0. Không chạy đồng thời hai phiên bản.
 
 | Dịch vụ | Tên miền local | Cổng trực tiếp |
 | --- | --- | --- |
@@ -29,17 +31,17 @@ Nếu cổng 80 bận, chạy launcher từ thư mục tải xuống với biế
 
 ```powershell
 $env:ZIN_PORT="8080"
-.\Zinlingo-6.13.1-Windows.cmd
+.\Zinlingo-6.16.0-Windows.cmd
 ```
 
 ```sh
-ZIN_PORT=8080 ./Zinlingo-6.13.1-macOS.command
+ZIN_PORT=8080 ./Zinlingo-6.16.0-macOS.command
 ```
 
 Để dừng sau khi đóng cửa sổ, mở Terminal hoặc PowerShell trong thư mục con `app` của bản cài rồi chạy:
 
 ```sh
-docker compose -p zinlingo6131 --env-file ../.env -f compose.local.yaml -f compose.dev.yaml --profile monitoring stop
+docker compose -p zinlingo6160 --env-file ../.env -f compose.local.yaml -f compose.dev.yaml --profile monitoring stop
 ```
 
 **Từ source checkout** có file .env đã chuẩn bị theo hướng dẫn bên dưới, chạy tại gốc repo:
