@@ -1,3 +1,4 @@
+import { canExport, downloadTranscript } from '../../../../../packages/utils/transcript';
 import React, { useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { api } from '../../../../../packages/api-client';
@@ -56,6 +57,12 @@ export function Media({
         <B aria-pressed={vi} onClick={() => toggle(!vi)}>
           {vi ? t.hide : t.show}
         </B>
+        {(['txt', 'vtt'] as const).map((format) => (
+          <B key={format} disabled={!canExport(episode.segments)}
+            onClick={() => downloadTranscript(episode.key, episode.segments, format, vi)}>
+            {t.download} {format.toUpperCase()} · {vi ? 'EN + VI' : 'EN'}
+          </B>
+        ))}
         {episode.video && (
           <a
             href={'https://www.youtube.com/watch?v=' + episode.video}
