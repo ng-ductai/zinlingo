@@ -7,6 +7,18 @@
 <section><div><h2 id="summary" aria-live="polite">Đang kiểm tra dịch vụ…</h2><small id="time">Cập nhật mỗi 15 giây</small></div>
 <button id="refresh">Kiểm tra lại</button></section>
 <div id="cards"></div>
+<div id="delivery">
+<h2>Tiến độ dự án</h2>
+<p>Chọn bản tổng hợp Jira trên máy. Chỉ tính Story và Task thực tế. Tệp chỉ được đọc trong trình duyệt.</p>
+<label>Ảnh chụp JSON <input id="snapshot" type="file" accept=".json,application/json"></label>
+<div id="feedback" role="alert"></div>
+<div id="results" hidden>
+<p><strong id="metric"></strong><span id="stats" role="status"></span></p>
+<label>Phạm vi <select id="scope"><option value="">Tất cả</option><option>MVP</option><option>Production</option><option>Future</option></select></label>
+<details open><summary>Tiến độ theo module</summary><div id="groups"></div></details>
+</div>
+</div>
+<script type="module" src="/dashboard.mjs"></script>
 <h2>Tài liệu và phát triển</h2>
 <nav><a id="docs">Swagger ↗</a>
 <a href="https://github.com/ng-ductai/zinlingo">GitHub ↗</a>

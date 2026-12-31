@@ -261,6 +261,13 @@ console.log(
   const view = async (cookie) => (await call('access', 200, cookie)).data.branches;
   assert.equal((await view(a)).length, 1);
   assert.deepEqual((await view(teacher))[0].members, [{ username, role: 'TEACHER' }]);
+  const roster = (branchId, offset, status = 201) =>
+    call('access/roster', status, teacher, { branchId, offset });
+  assert.deepEqual((await roster(first.id, 0)).data.members, (await view(teacher))[0].members);
+  assert.deepEqual((await roster(first.id, 1)).data, { members: [], next: null });
+  await roster(second.id, 0, 403);
+  await roster(first.id, -1, 400);
+  assert.deepEqual((await call('access/summary', 200, teacher)).data.branches[0].members, []);
   await call('admin/overview', 403, a);
   await grant(a, 201, 2, 'STUDENT');
   assert.equal((await view(teacher))[0].role, 'STUDENT');

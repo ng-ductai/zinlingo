@@ -1,5 +1,17 @@
 [
   {
+    "version": "6.16.0",
+    "title": "Staging readiness & Developer Portal",
+    "jira": 10007,
+    "issues": [
+      "LINGO-434",
+      "LINGO-435",
+      "LINGO-436",
+      "LINGO-437",
+      "LINGO-438"
+    ]
+  },
+  {
     "version": "6.15.0",
     "title": "Organization & Branch Management",
     "jira": 10006,

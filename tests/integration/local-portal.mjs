@@ -22,6 +22,10 @@ assert.match((await request(portal,'/')).body,/Developer Portal/);
 assert.equal((await request('untrusted.invalid','/')).status,421);
 assert.equal((await request(portal,'/server.mjs')).status,404);
 assert.equal((await request(portal,'/health','POST')).status,405);
+assert.match((await request(portal,'/')).body, /Tiến độ dự án/);
+for (const asset of ['dashboard.mjs', 'progress.mjs'])
+  assert.equal((await request(portal, '/' + asset)).status, 200);
+assert.equal((await request(portal, '/jira.json')).status, 404);
 let state;
 for (let i=0; i<8; i++) {
   state=JSON.parse((await request(portal,'/health')).body);

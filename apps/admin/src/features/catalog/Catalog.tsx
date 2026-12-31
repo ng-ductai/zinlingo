@@ -27,7 +27,7 @@ export function Admin() {
     [job, setJob] = useState('');
   const access = useQuery({
     queryKey: ['access'],
-    queryFn: () => api<AccessView>('access'),
+    queryFn: () => api<AccessView>('access/summary'),
     retry: false,
   });
   const overview = useQuery({
