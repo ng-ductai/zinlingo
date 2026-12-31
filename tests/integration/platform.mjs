@@ -164,3 +164,41 @@ await configure({ action:'grant', username, policyName:null });
 await access('directory', { branchId }, 403, resumed);
 await configure({ ...policy, showStatus:null });
 console.log('Branch isolation, custom permissions and session revocation OK');
+
+const profile = (body, status, session) => access('profile', body, status, session);
+const timezone = 'Asia/Bangkok';
+const orgEdit = {
+  kind: 'organization', id: branch.organizationId, version: 0,
+  name: randomBytes(8).toString('hex'), timezone,
+};
+await profile(orgEdit, 403, resumed);
+assert.equal((await profile(orgEdit)).data.timezone, timezone);
+await profile(orgEdit, 409);
+const sibling = { organizationId: branch.organizationId, name: 'Sibling' };
+await access('branches', sibling);
+await access('branches', sibling, 409);
+const edit = { kind: 'branch', id: branchId, version: revision, name: 'Sibling', timezone };
+await profile(edit, 409);
+await profile({ ...edit, name: 'West', timezone: 'Bad/Zone' }, 400);
+await profile({ ...edit, name: 'West' });
+revision++;
+const scope = async () => (await request('v1/access', 200, undefined, resumed)).data.branches.map(b => b.id);
+assert.ok(!(await scope()).includes(other.id));
+await access('roles', { branchId: other.id, version: 0, username, role: 'STUDENT' });
+const changeState = { kind: 'status', id: branchId, suspended: true, version: revision };
+await profile(changeState, 403, resumed);
+const room = { action: 'create', branchId, name: 'Persist' };
+const rooms = () => request('v1/classrooms', 201, room, admin.cookie);
+const saved = (await rooms()).data;
+await profile(changeState);
+await profile(changeState, 409);
+assert.ok(!(await scope()).includes(branchId));
+assert.ok((await scope()).includes(other.id));
+await request('v1/classrooms', 403, room, admin.cookie);
+await access('directory', { branchId }, 403);
+const resumeBranch = { ...changeState, version: revision + 1, suspended: false };
+await profile(resumeBranch, 403, resumed);
+await profile(resumeBranch);
+assert.ok((await scope()).includes(branchId));
+assert.equal((await rooms()).data.id, saved.id);
+console.log('Branch profile, isolation, conflicts and restore OK');

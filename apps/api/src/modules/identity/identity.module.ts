@@ -1,3 +1,4 @@
+import { ProfilesService } from './profiles.service';
 import { IdentityController, IdentityService } from './recovery';
 import { AccessController } from './access.controller';
 import { AccessService } from './access';
@@ -15,7 +16,7 @@ import { StorageModule } from '../../infrastructure/storage.module';
     JwtModule.register({ secret: secret(), signOptions: { expiresIn: '7d' } }),
   ],
   controllers: [IdentityController, AccessController, AuthController],
-  providers: [IdentityService, AccessService, SessionStrategy, AuthService, AdminGuard],
+  providers: [ProfilesService, IdentityService, AccessService, SessionStrategy, AuthService, AdminGuard],
   exports: [AdminGuard, PassportModule],
 })
 export class IdentityModule {}

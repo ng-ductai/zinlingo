@@ -20,10 +20,10 @@ export class AccessService {
   async view(actor: Principal): Promise<AccessView> {
     const admin = actor.role === 'ADMIN';
     const organizations = admin
-      ? await this.db.organization.findMany({ select: { id: true, name: true } })
+      ? await this.db.organization.findMany({ select: { id: true, name: true, version: true, timezone: true } })
       : [];
     const rows = await this.db.branch.findMany({
-      where: admin ? {} : { roles: { some: { userId: actor.id } } },
+      where: admin ? {} : { suspended: false, roles: { some: { userId: actor.id } } },
       include: {
         policies: admin ? { select: { name: true, showStatus: true } } : false,
         organization: { select: { name: true } },
@@ -52,7 +52,7 @@ export class AccessService {
         return [
           {
             id: row.id,
-            name: row.name,
+            name: row.name, timezone: row.timezone, suspended: row.suspended,
             organization: row.organization.name,
             role,
             version: manage ? row.version : 0,
@@ -72,6 +72,7 @@ export class AccessService {
     }).strict().parse(body);
     return this.db.$transaction(async tx => {
       const admin = actor.role === 'ADMIN';
+      if (!await tx.branch.count({ where: { id: branchId, suspended: false } })) throw new ForbiddenException();
       const member = await tx.branchRole.findUnique({
         where: { branchId_userId: { branchId, userId: actor.id } }, include: { policy: true },
       });
@@ -103,7 +104,7 @@ export class AccessService {
     const { branchId, version } = input;
     return this.db.$transaction(async tx => {
       const changed = await tx.branch.updateMany({
-        where: { id: branchId, version }, data: { version: { increment: 1 } },
+        where: { id: branchId, version, suspended: false }, data: { version: { increment: 1 } },
       });
       if (!changed.count) throw new ConflictException();
       const audit = (before: Record<string,string|boolean|null>, after: Record<string,string|boolean|null>) =>
@@ -169,6 +170,9 @@ export class AccessService {
         data: { actorId: actor.id, action: 'access', before: {}, after: { ...branch } },
       });
       return branch;
+    }).catch(error => {
+      if (error?.code === 'P2002') throw new ConflictException();
+      throw error;
     });
   }
   async assign(actor: Principal, body: unknown) {
@@ -190,7 +194,7 @@ export class AccessService {
       )
         throw new ForbiddenException();
       const lock = await tx.branch.updateMany({
-        where: { id: branchId, version },
+        where: { id: branchId, version, suspended: false },
         data: { version: { increment: 1 } },
       });
       if (!lock.count) throw new ConflictException();

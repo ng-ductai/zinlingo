@@ -106,6 +106,17 @@ try {
     admin.waitForEvent('download'),
     branch.getByRole('button', { name: 'Xuất Excel cả lớp' }).click(),
   ]);
+  admin.once('dialog', dialog => dialog.accept());
+  await branch.getByRole('button', { name: 'Tạm ngưng chi nhánh' }).click();
+  await branch.getByRole('button', { name: 'Kích hoạt lại' }).waitFor();
+  assert.equal(await branch.getByPlaceholder('Tên lớp').count(), 0);
+  await branch.getByRole('button', { name: 'Kích hoạt lại' }).click();
+  await branch.getByRole('heading', { name: /Morning · 0 học viên/ }).waitFor();
+  await branch.getByLabel('Đổi tên chi nhánh').fill('North');
+  await branch.getByLabel('Múi giờ IANA').fill('Asia/Bangkok');
+  await branch.getByRole('button', { name: 'Lưu hồ sơ' }).click();
+  await admin.getByText(org + ' / North · Quản trị hệ thống', { exact: true }).waitFor();
+  await checkIsolation(browser, admin, org);
   assert.match(file.suggestedFilename(), /^Zinlingo-Morning-.*\.xlsx$/);
   const bytes = await (await import('node:fs/promises')).readFile(await file.path());
   assert.equal(bytes.subarray(0, 2).toString(), 'PK');
@@ -113,4 +124,42 @@ try {
     assert.ok(bytes.includes(Buffer.from('xl/worksheets/sheet' + i + '.xml')));
 } finally {
   await browser.close();
+}
+
+async function checkIsolation(browser, admin, org) {
+  const learner = await browser.newPage();
+  await learner.goto('http://localhost:3000');
+  const username = 'scope_' + Date.now();
+  const request = async (page, path, body, expected = body ? 201 : 200) => {
+    const result = await page.evaluate(async ({ path, body }) => {
+      const response = await fetch('/api/' + path, {
+        method: body ? 'POST' : 'GET',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(body),
+      });
+      return { status: response.status, data: await response.json() };
+    }, { path, body });
+    assert.equal(result.status, expected, path);
+    return result.data;
+  };
+  await request(learner, 'register', { username, password: crypto.randomUUID().replaceAll('-', '').slice(0, 20) });
+  const access = 'v1/access';
+  const first = (await request(admin, access)).branches.find(b => b.organization === org);
+  const second = await request(admin, access + '/branches', { organization: org + '-2', name: 'North' });
+  const grant = b => request(admin, access + '/roles', {
+    branchId: b.id, version: b.version, username, role: 'STUDENT',
+  });
+  const visible = async () => (await request(learner, access)).branches.map(b => b.id).sort();
+  await grant(first);
+  assert.deepEqual(await visible(), [first.id]);
+  await grant(second);
+  const both = [first.id, second.id].sort();
+  assert.deepEqual(await visible(), both);
+  const pause = { kind: 'status', id: first.id, version: first.version + 1, suspended: true };
+  await request(learner, access + '/profile', pause, 403);
+  await request(admin, access + '/profile', pause);
+  assert.deepEqual(await visible(), [second.id]);
+  await request(admin, access + '/profile', { ...pause, version: pause.version + 1, suspended: false });
+  assert.deepEqual(await visible(), both);
+  await learner.close();
 }
