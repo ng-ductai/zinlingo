@@ -1,5 +1,5 @@
 $ErrorActionPreference = 'Stop'
-$src = [IO.File]::ReadAllText((Join-Path $PSScriptRoot 'Zinlingo-6.13.1-Windows.cmd'))
+$src = [IO.File]::ReadAllText((Join-Path $PSScriptRoot 'Zinlingo-6.16.0-Windows.cmd'))
 $parts = $src -split '(?m)^# POWERSHELL_START\r?$'
 if ($parts.Count -ne 2 -or $src -match '(?<!\r)\n') { throw 'Invalid CMD wrapper or line endings' }
 $null = [scriptblock]::Create($parts[1])
