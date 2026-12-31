@@ -1,5 +1,15 @@
 [
   {
+    "version": "6.15.0",
+    "title": "Organization & Branch Management",
+    "jira": 10006,
+    "issues": [
+      "LINGO-416",
+      "LINGO-417",
+      "LINGO-418"
+    ]
+  },
+  {
     "version": "6.14.0",
     "title": "Code Quality & AI Efficiency",
     "issues": [

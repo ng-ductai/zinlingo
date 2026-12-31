@@ -1,5 +1,9 @@
 # Zinlingo
 
+## [v6.15.0](https://github.com/ng-ductai/zinlingo/releases/tag/v6.15.0)
+
+Organization & Branch Management · [Jira Release](https://ngductai.atlassian.net/projects/LINGO/versions/10006/tab/release-report-all-issues) · [LINGO-416](https://ngductai.atlassian.net/browse/LINGO-416) · [LINGO-417](https://ngductai.atlassian.net/browse/LINGO-417) · [LINGO-418](https://ngductai.atlassian.net/browse/LINGO-418)
+
 ## [v6.14.0](https://github.com/ng-ductai/zinlingo/releases/tag/v6.14.0)
 
 Code Quality & AI Efficiency · [Jira Release](https://ngductai.atlassian.net/projects/LINGO/versions/10005/tab/release-report-all-issues) · [LINGO-422](https://ngductai.atlassian.net/browse/LINGO-422) · [LINGO-423](https://ngductai.atlassian.net/browse/LINGO-423) · [LINGO-424](https://ngductai.atlassian.net/browse/LINGO-424) · [LINGO-425](https://ngductai.atlassian.net/browse/LINGO-425) · [LINGO-426](https://ngductai.atlassian.net/browse/LINGO-426) · [LINGO-427](https://ngductai.atlassian.net/browse/LINGO-427) · [LINGO-428](https://ngductai.atlassian.net/browse/LINGO-428) · [LINGO-429](https://ngductai.atlassian.net/browse/LINGO-429) · [LINGO-430](https://ngductai.atlassian.net/browse/LINGO-430) · [LINGO-431](https://ngductai.atlassian.net/browse/LINGO-431) · [LINGO-432](https://ngductai.atlassian.net/browse/LINGO-432) · [LINGO-433](https://ngductai.atlassian.net/browse/LINGO-433)

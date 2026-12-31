@@ -1,6 +1,6 @@
-# Zinlingo v6.14.0
+# Zinlingo v6.15.0
 
-Phạm vi kỹ thuật LINGO-422 đến LINGO-433 gồm quản trị tài khoản, kiểm soát chất lượng và công cụ agent. LINGO-416 đến LINGO-418 có phạm vi riêng. Xem Jira để xác nhận sprint và trạng thái từng việc.
+Sprint 6 · LINGO-416, LINGO-417, LINGO-418 · [Quản lý tổ chức và chi nhánh](branch-profiles.md). Chạy migration 20261231003000_branch_profiles trước khi cập nhật API. Dữ liệu cũ mặc định dùng Asia/Ho_Chi_Minh. Xem Jira để kiểm tra trạng thái staging riêng tại LINGO-412.
 
 Phiên bản ở đây mô tả mã nguồn. Kiểm tra GitHub Releases trước khi báo đã phát hành. Launcher 6.13.1 vẫn chạy bản 6.13.1. Xem [lịch sử](history-through-6.13.md) khi cần điều tra phiên bản cũ.
 
