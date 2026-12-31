@@ -1,4 +1,8 @@
-# Zinlingo v6.16.0
+# Zinlingo v6.17.0
+
+LINGO-61, LINGO-63 · Media xuất TXT và WebVTT theo lựa chọn hiện bản dịch. Studio xuất song ngữ. Mốc kết thúc lấy từ câu kế tiếp, câu cuối cộng 4 giây. Đang chờ duyệt.
+
+## Zinlingo v6.16.0
 
 LINGO-434–438 · [Staging và Developer Portal](../runbooks/staging.md). Giữ LINGO-412 mở đến khi nghiệm thu email và Google thật.
 

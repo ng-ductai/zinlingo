@@ -1,5 +1,14 @@
 [
   {
+    "version": "6.17.0",
+    "title": "Studio and Media transcript exports",
+    "jira": 10008,
+    "issues": [
+      "LINGO-61",
+      "LINGO-63"
+    ]
+  },
+  {
     "version": "6.16.0",
     "title": "Staging readiness & Developer Portal",
     "jira": 10007,

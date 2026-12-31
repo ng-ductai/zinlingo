@@ -1,3 +1,4 @@
+import { canExport, downloadTranscript } from '../../../../../packages/utils/transcript';
 import React, { useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { api } from '../../../../../packages/api-client';
@@ -25,17 +26,6 @@ const states: Record<string, string> = {
   REVIEW: 'Chờ duyệt',
   ARCHIVED: 'Đã lưu trữ',
 };
-const stamp = (ms: number) => new Date(ms).toISOString().slice(11, 23);
-function download(key: string, content: string, ext: string) {
-  const url = URL.createObjectURL(
-    new Blob([content], { type: 'text/plain;charset=utf-8' })
-  );
-  const a = document.createElement('a');
-  a.href = url;
-  a.download = key + '.' + ext;
-  a.click();
-  setTimeout(() => URL.revokeObjectURL(url), 2000);
-}
 export function Studio() {
   const list = useQuery({
     queryKey: ['studio'],
@@ -316,44 +306,15 @@ export function Studio() {
                 Gỡ khỏi danh mục
               </B>
             )}
-            <B
-              onClick={() =>
-                download(
-                  key,
-                  d.segments
-                    .map((s) => s.speaker + ' · ' + s.en + '\n' + s.vi)
-                    .join('\n\n'),
-                  'txt'
-                )
-              }
-            >
-              Kịch bản
-            </B>
-            <B
-              onClick={() =>
-                download(
-                  key,
-                  'WEBVTT\n\n' +
-                    d.segments
-                      .map(
-                        (s, i) =>
-                          stamp(s.ms) +
-                          ' --> ' +
-                          stamp(d.segments[i + 1]?.ms ?? s.ms + 4000) +
-                          '\n' +
-                          [s.en, s.vi]
-                            .join('\n')
-                            .replaceAll('&', '&amp;')
-                            .replaceAll('<', '&lt;')
-                            .replaceAll('>', '&gt;')
-                      )
-                      .join('\n\n'),
-                  'vtt'
-                )
-              }
-            >
-              Phụ đề VTT
-            </B>
+            {(['txt', 'vtt'] as const).map((format) => (
+              <B key={format} disabled={!canExport(d.segments)}
+                onClick={() => downloadTranscript(key, d.segments, format, true)}>
+                {format === 'txt' ? 'Kịch bản TXT' : 'Phụ đề VTT'}
+              </B>
+            ))}
+            {!canExport(d.segments) && (
+              <small>Điền đủ hai ngôn ngữ và đặt mốc thời gian tăng dần từ 0 để tải tệp.</small>
+            )}
           </div>
           <p role="status">{msg}</p>
           {item && (

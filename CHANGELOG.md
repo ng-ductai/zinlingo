@@ -1,5 +1,9 @@
 # Zinlingo
 
+## [v6.17.0](https://github.com/ng-ductai/zinlingo/releases/tag/v6.17.0)
+
+Studio and Media transcript exports · [Jira Release](https://ngductai.atlassian.net/projects/LINGO/versions/10008/tab/release-report-all-issues) · [LINGO-61](https://ngductai.atlassian.net/browse/LINGO-61) · [LINGO-63](https://ngductai.atlassian.net/browse/LINGO-63)
+
 ## [v6.16.0](https://github.com/ng-ductai/zinlingo/releases/tag/v6.16.0)
 
 Staging readiness & Developer Portal · [Jira Release](https://ngductai.atlassian.net/projects/LINGO/versions/10007/tab/release-report-all-issues) · [LINGO-434](https://ngductai.atlassian.net/browse/LINGO-434) · [LINGO-435](https://ngductai.atlassian.net/browse/LINGO-435) · [LINGO-436](https://ngductai.atlassian.net/browse/LINGO-436) · [LINGO-437](https://ngductai.atlassian.net/browse/LINGO-437) · [LINGO-438](https://ngductai.atlassian.net/browse/LINGO-438)
