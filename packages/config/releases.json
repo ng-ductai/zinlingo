@@ -1,5 +1,15 @@
 [
   {
+    "version": "6.19.0",
+    "title": "Campus tenant boundaries",
+    "jira": 10010,
+    "issues": [
+      "LINGO-446",
+      "LINGO-447",
+      "LINGO-449"
+    ]
+  },
+  {
     "version": "6.18.0",
     "title": "Studio restore and Media lesson links",
     "jira": 10009,

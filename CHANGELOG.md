@@ -1,5 +1,9 @@
 # Zinlingo
 
+## [v6.19.0](https://github.com/ng-ductai/zinlingo/releases/tag/v6.19.0)
+
+Campus tenant boundaries · [Jira Release](https://ngductai.atlassian.net/projects/LINGO/versions/10010/tab/release-report-all-issues) · [LINGO-446](https://ngductai.atlassian.net/browse/LINGO-446) · [LINGO-447](https://ngductai.atlassian.net/browse/LINGO-447) · [LINGO-449](https://ngductai.atlassian.net/browse/LINGO-449)
+
 ## [v6.18.0](https://github.com/ng-ductai/zinlingo/releases/tag/v6.18.0)
 
 Studio restore and Media lesson links · [Jira Release](https://ngductai.atlassian.net/projects/LINGO/versions/10009/tab/release-report-all-issues) · [LINGO-54](https://ngductai.atlassian.net/browse/LINGO-54) · [LINGO-59](https://ngductai.atlassian.net/browse/LINGO-59) · [LINGO-62](https://ngductai.atlassian.net/browse/LINGO-62)
