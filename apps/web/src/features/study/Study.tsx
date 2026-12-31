@@ -158,11 +158,19 @@ export function Study() {
     window.scrollTo(0, 0);
   }, [tab, topic]);
   React.useEffect(() => {
-    if (new URLSearchParams(location.search).has('course')) {
+    const params = new URLSearchParams(location.search);
+    const lesson = params.get('lesson');
+    if (lesson && /^[A-Za-z0-9-]{2,48}$/.test(lesson)) {
+      go(2, lesson);
+
+    } else if (params.has('course')) {
       setTab(2);
       setTopic(-1);
     }
   }, []);
+  React.useEffect(() => {
+    if (focus && !me.data && !me.isLoading && new URLSearchParams(location.search).has('lesson')) open('login');
+  }, [focus, me.data, me.isLoading]);
   const disabled = (k: keyof typeof prefs) =>
     !!me.data && (!settings.data || settings.pending || settings.data.locked.includes(k));
   const [forgot, setForgot] = React.useState(false);
@@ -305,9 +313,10 @@ export function Study() {
             lang={prefs.language}
             speak={speak}
             learn={(k) => {
-              selectLesson(k);
-              setTab(2);
-              setTopic(-1);
+              go(2, k);
+              const url = new URL(location.href);
+              url.searchParams.set('lesson', k);
+              history.replaceState(history.state, '', url);
               if (!me.data) open('login');
             }}
           />
@@ -423,7 +432,12 @@ export function Study() {
           <Academy
             stop={stop}
             focus={focus}
-            clear={() => selectLesson('')}
+            clear={() => {
+              selectLesson('');
+              const url = new URL(location.href);
+              url.searchParams.delete('lesson');
+              history.replaceState(history.state, '', url);
+            }}
             key={me.data?.username || 'guest'}
             user={me.data?.username || ''}
             lang={prefs.language}

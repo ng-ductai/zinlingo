@@ -55,7 +55,10 @@ export function Studio() {
       return;
     load(row);
   }
-  async function act(action: string) {
+  async function act(action: string, edition?: string) {
+    if (edition && !window.confirm(
+      'Khôi phục ' + edition + ' thành bản nháp? Thay đổi chưa lưu sẽ mất. Bản công khai được giữ nguyên.'
+    )) return;
     if (
       action === 'archive' &&
       !window.confirm('Gỡ khỏi Learn và Media? Lịch sử được giữ lại.')
@@ -68,6 +71,7 @@ export function Studio() {
         key,
         version: item?.version || 0,
         action,
+        ...(edition ? { edition } : {}),
         ...(action === 'save' ? { level, draft: d } : {}),
       });
       const updated = await list.refetch({ throwOnError: true });
@@ -324,9 +328,9 @@ export function Studio() {
                 <B
                   key={r.id}
                   disabled={item.stage === 'REVIEW'}
-                  onClick={() => set(r.data)}
+                  onClick={() => act('restore', r.id)}
                 >
-                  Nạp {r.id}
+                  Khôi phục {r.id} thành nháp
                 </B>
               ))}
               {item.events.map((x) => (

@@ -21,12 +21,14 @@ type Props = {
 };
 export function Academy({ user, lang, login, speak, stop, focus, clear }: Props) {
   const { config } = usePreferences();
+  const [missing, setMissing] = useState(false);
   const a = useAcademy(user),
     t = academy[lang],
     { current: c, profile: p } = a;
   React.useEffect(() => {
     if (focus && user && a.book.data && a.catalog.data && !a.catalog.isFetching) {
       const l = a.catalog.data.lessons.find((x) => x.id === focus);
+      setMissing(!l);
       if (l) a.start(l);
       clear?.();
     }
@@ -355,6 +357,7 @@ export function Academy({ user, lang, login, speak, stop, focus, clear }: Props)
     lessons.find((l) => l.level === p?.level && a.progress(l) < 3);
   return (
     <fieldset disabled={a.busy} className="academy">
+      {missing && <p role="status">{{vi: 'Bài này đã được gỡ. Hãy chọn bài khác.', en: 'Lesson unavailable. Choose another lesson.'}[lang]}</p>}
       <div className="row ac-tabs">
         {config?.dictation && (
           <B aria-pressed={a.view === 'dictation'} onClick={() => a.show('dictation')}>

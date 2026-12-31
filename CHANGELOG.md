@@ -1,5 +1,9 @@
 # Zinlingo
 
+## [v6.18.0](https://github.com/ng-ductai/zinlingo/releases/tag/v6.18.0)
+
+Studio restore and Media lesson links · [Jira Release](https://ngductai.atlassian.net/projects/LINGO/versions/10009/tab/release-report-all-issues) · [LINGO-54](https://ngductai.atlassian.net/browse/LINGO-54) · [LINGO-59](https://ngductai.atlassian.net/browse/LINGO-59) · [LINGO-62](https://ngductai.atlassian.net/browse/LINGO-62)
+
 ## [v6.17.0](https://github.com/ng-ductai/zinlingo/releases/tag/v6.17.0)
 
 Studio and Media transcript exports · [Jira Release](https://ngductai.atlassian.net/projects/LINGO/versions/10008/tab/release-report-all-issues) · [LINGO-61](https://ngductai.atlassian.net/browse/LINGO-61) · [LINGO-63](https://ngductai.atlassian.net/browse/LINGO-63)

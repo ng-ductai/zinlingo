@@ -104,6 +104,7 @@ export class StudioService {
   async edit(actor: string, input: unknown) {
     const cmd = z
       .discriminatedUnion('action', [
+        meta.extend({ action: z.literal('restore'), edition: z.string().min(1).max(64) }).strict(),
         meta.extend({ action: z.literal('save'), level: z.enum(levels), draft }).strict(),
         meta
           .extend({ action: z.enum(['review', 'return', 'publish', 'archive']) })
@@ -116,6 +117,7 @@ export class StudioService {
       if ((old?.version ?? 0) !== version) throw new ConflictException();
       const next = version + 1;
       const stage = {
+        restore: 'DRAFT',
         save: 'DRAFT',
         review: 'REVIEW',
         return: 'DRAFT',
@@ -129,6 +131,7 @@ export class StudioService {
         });
       } else {
         const valid = {
+          restore: ['LIVE', 'ARCHIVED', 'DRAFT'],
           save: ['LIVE', 'ARCHIVED', 'DRAFT'],
           review: ['DRAFT'],
           return: ['REVIEW'],
@@ -140,12 +143,18 @@ export class StudioService {
           (cmd.action === 'save' && old.level !== cmd.level)
         )
           throw new ConflictException();
+        let replacement = cmd.action === 'save' ? cmd.draft : undefined;
+        if (cmd.action === 'restore') {
+          const revision = await tx.edition.findFirst({ where: { key, id: cmd.edition } });
+          if (!revision) throw new ConflictException();
+          replacement = draft.parse(revision.data);
+        }
         const update = await tx.content.updateMany({
           where: { key, version },
           data: {
             version: next,
             stage,
-            ...(cmd.action === 'save' ? { draft: cmd.draft } : {}),
+            ...(replacement ? { draft: replacement } : {}),
           },
         });
         if (!update.count) throw new ConflictException();
@@ -166,7 +175,7 @@ export class StudioService {
             });
         }
       }
-      await tx.contentEvent.create({ data: { key, action, actor, version: next } });
+      await tx.contentEvent.create({ data: { key, action: cmd.action === 'restore' ? 'restore ' + cmd.edition : action, actor, version: next } });
       return { key, version: next, stage };
     });
   }
