@@ -1,5 +1,9 @@
 # Zinlingo
 
+## [v6.20.0](https://github.com/ng-ductai/zinlingo/releases/tag/v6.20.0)
+
+Campus legal entities and branches · [Jira Release](https://ngductai.atlassian.net/projects/LINGO/versions/10011/tab/release-report-all-issues) · [LINGO-448](https://ngductai.atlassian.net/browse/LINGO-448) · [LINGO-450](https://ngductai.atlassian.net/browse/LINGO-450) · [LINGO-451](https://ngductai.atlassian.net/browse/LINGO-451)
+
 ## [v6.19.0](https://github.com/ng-ductai/zinlingo/releases/tag/v6.19.0)
 
 Campus tenant boundaries · [Jira Release](https://ngductai.atlassian.net/projects/LINGO/versions/10010/tab/release-report-all-issues) · [LINGO-446](https://ngductai.atlassian.net/browse/LINGO-446) · [LINGO-447](https://ngductai.atlassian.net/browse/LINGO-447) · [LINGO-449](https://ngductai.atlassian.net/browse/LINGO-449)
