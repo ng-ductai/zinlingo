@@ -305,6 +305,7 @@ model PlatformSettings {
  version Int @default(0)
 }
 model Organization {
+ campusSuspended Boolean @default(false)
  timezone String @default("Asia/Ho_Chi_Minh")
  version Int @default(0)
  branches Branch[]
@@ -344,6 +345,8 @@ model ConfigAudit {
 }
 
 model Branch {
+ resources CampusResource[]
+ @@unique([organizationId,id])
  timezone String @default("Asia/Ho_Chi_Minh")
  suspended Boolean @default(false)
  policies BranchPolicy[]
@@ -426,4 +429,13 @@ model IdentityChallenge {
  email String
  expires DateTime
  @@unique([userId,purpose])
+}
+
+model CampusResource {
+ organizationId String
+ branchId String
+ resourceKey String
+ kind String
+ branch Branch @relation(fields:[organizationId,branchId], references:[organizationId,id], onDelete:Restrict,onUpdate:NoAction)
+ @@id([organizationId,branchId,kind,resourceKey])
 }

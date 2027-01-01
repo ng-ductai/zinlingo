@@ -1,4 +1,8 @@
-# Zinlingo v6.18.0
+# Zinlingo v6.19.0
+
+LINGO-440 · Campus dùng BranchRole làm quyền thành viên tại chi nhánh. GET /api/v1/campus/:org/:branch/scope. RLS chỉ áp dụng tài nguyên Campus mới. Dùng role không BYPASSRLS. Khóa cache, file và job là hợp đồng cho adapter tương lai.
+
+## Zinlingo v6.18.0
 
 LINGO-54, 59, 62 · Khôi phục edition thành nháp theo version, chặn ghi đè, liên kết ?lesson= từ Media. Chờ duyệt.
 
