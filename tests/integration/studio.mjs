@@ -60,7 +60,12 @@ await edit('publish', 1, 409);
 await edit('review', 1);
 await edit('return', 2);
 await edit('review', 3);
-await edit('publish', 4);
+const publish = async () => (await fetch(base + path, {
+  method: 'POST',
+  headers: { cookie: admin, origin: 'http://localhost:3000', 'Content-Type': 'application/json' },
+  body: JSON.stringify({ key, action: 'publish', version: 4 }),
+})).status;
+assert.deepEqual((await Promise.all([publish(), publish()])).sort(), [201, 409]);
 assert.equal((await live()).edition, (await episode()).edition);
 assert(!('right' in (await live())) && !('rights' in (await episode())));
 const attempt = {
@@ -97,6 +102,21 @@ assert.equal(
 console.log(
   'PASS RBAC, validation, workflow, stale edits, projections, archive, pinned history'
 );
+
+const restore = { action: 'restore', key, version: 10, edition: attempt.edition };
+await call(path, 403, a, restore);
+await call(path, 409, admin, { ...restore, edition: 'other@5' });
+await call(path, 201, admin, restore);
+await call(path, 409, admin, restore);
+assert.equal(await episode(), undefined);
+await edit('review', 11);
+await edit('publish', 12);
+assert.equal((await episode()).edition, key + '@13');
+assert.equal((await episode()).title, 'Meet me');
+const revisions = (await call(path, 200, admin)).data.find(x => x.key === key).revisions;
+assert.equal(revisions.filter(x => x.active).length, 1);
+assert.equal(revisions.find(x => x.id === key + '@8').data.title, 'Revised');
+await edit('archive', 13);
 
 // LINGO-400..403. Exercise policy changes only on the disposable test platform.
 {

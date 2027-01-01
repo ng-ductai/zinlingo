@@ -1,4 +1,8 @@
-# Zinlingo v6.17.0
+# Zinlingo v6.18.0
+
+LINGO-54, 59, 62 · Khôi phục edition thành nháp theo version, chặn ghi đè, liên kết ?lesson= từ Media. Chờ duyệt.
+
+## Zinlingo v6.17.0
 
 [Campus ERP v6.18–7.0 · roadmap, thiết kế và 68 ticket Jira](roadmap-v7.md) — kế hoạch riêng cho trung tâm, chưa phát hành.
 

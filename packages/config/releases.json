@@ -1,5 +1,15 @@
 [
   {
+    "version": "6.18.0",
+    "title": "Studio restore and Media lesson links",
+    "jira": 10009,
+    "issues": [
+      "LINGO-54",
+      "LINGO-59",
+      "LINGO-62"
+    ]
+  },
+  {
     "version": "6.17.0",
     "title": "Studio and Media transcript exports",
     "jira": 10008,
