@@ -1,5 +1,9 @@
 # Zinlingo
 
+## [v6.21.0](https://github.com/ng-ductai/zinlingo/releases/tag/v6.21.0)
+
+Campus admissions CRM · [Jira Release](https://ngductai.atlassian.net/projects/LINGO/versions/10012/tab/release-report-all-issues) · [LINGO-452](https://ngductai.atlassian.net/browse/LINGO-452) · [LINGO-455](https://ngductai.atlassian.net/browse/LINGO-455) · [LINGO-459](https://ngductai.atlassian.net/browse/LINGO-459)
+
 ## [v6.20.0](https://github.com/ng-ductai/zinlingo/releases/tag/v6.20.0)
 
 Campus legal entities and branches · [Jira Release](https://ngductai.atlassian.net/projects/LINGO/versions/10011/tab/release-report-all-issues) · [LINGO-448](https://ngductai.atlassian.net/browse/LINGO-448) · [LINGO-450](https://ngductai.atlassian.net/browse/LINGO-450) · [LINGO-451](https://ngductai.atlassian.net/browse/LINGO-451)

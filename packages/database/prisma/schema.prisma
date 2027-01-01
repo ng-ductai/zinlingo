@@ -346,6 +346,7 @@ model ConfigAudit {
 }
 
 model Branch {
+ leads AdmissionLead[]
  assignments BranchAssignment[]
  resources CampusResource[]
  @@unique([organizationId,id])
@@ -467,4 +468,34 @@ model BranchAssignment {
  branch Branch @relation(fields:[organizationId,branchId],references:[organizationId,id],onDelete:Restrict,onUpdate:NoAction)
  entity LegalEntity @relation(fields:[organizationId,entityId],references:[organizationId,id],onDelete:Restrict,onUpdate:NoAction)
  @@id([organizationId,branchId,version])
+}
+
+model AdmissionLead {
+ id String @id @default(uuid())
+ organizationId String
+ branchId String
+ source String
+ reference String
+ name String
+ contact String
+ consentedAt DateTime @default(now()) @db.Timestamptz
+ createdBy String
+ advisor String?
+ appointment DateTime? @db.Timestamptz
+ version Int @default(0)
+ branch Branch @relation(fields:[organizationId,branchId], references:[organizationId,id],onUpdate:NoAction,onDelete:NoAction)
+ student CampusStudent?
+ @@unique([organizationId,branchId,source,reference])
+ @@unique([organizationId,branchId,id])
+}
+
+model CampusStudent {
+ id String @id @default(uuid())
+ organizationId String
+ branchId String
+ leadId String @unique
+ createdBy String
+ createdAt DateTime @default(now()) @db.Timestamptz
+ lead AdmissionLead @relation(fields:[organizationId,branchId,leadId],references:[organizationId,branchId,id],onDelete:NoAction,onUpdate:NoAction)
+ @@unique([organizationId,branchId,leadId])
 }

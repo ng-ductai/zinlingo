@@ -1,4 +1,8 @@
-# Zinlingo v6.20.0
+# Zinlingo v6.21.0
+
+LINGO-452, 455, 459 · Quản lý chi nhánh mở Tuyển sinh trong danh sách thành viên. API GET/POST /api/v1/campus/:org/:branch/leads. Ghi nhận đồng ý tại lúc nhập, chống trùng theo cơ sở, nguồn và mã. Giao lịch cho giáo viên hoặc quản lý tại cơ sở. Giờ nhập theo máy, lưu UTC. Chuyển đổi tạo CampusStudent liên kết nguồn, chưa tạo tài khoản đăng nhập hay ghi danh lớp. Chạy migration admissions sau v6.20.
+
+## Zinlingo v6.20.0
 
 LINGO-441 · API pháp nhân và lịch sử gán cơ sở. Chưa bật nghiệp vụ tài chính.
 

@@ -1,3 +1,4 @@
+import { Admissions } from './Admissions';
 import { Profile } from './Profile';
 import { Directory } from './Directory';
 import { Classrooms } from './Classrooms';
@@ -167,6 +168,7 @@ function Roster({ branch }: { branch: Branch }) {
         Tải thêm thành viên
       </button>
     )}
+    {branch.role === 'BRANCH_MANAGER' && branch.organizationId && <Admissions key={branch.id} org={branch.organizationId} branch={branch.id} />}
     {branch.role !== 'STUDENT' && <Classrooms branch={{ ...branch, members }} />}
   </>;
 }
