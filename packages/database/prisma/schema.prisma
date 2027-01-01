@@ -10,6 +10,8 @@ enum Role {
  ADMIN
 }
 model User {
+ studentProfiles CampusStudent[]
+ contracts TeachingContract[]
  locked Boolean @default(false)
  verifiedEmail String? @unique
  googleSubject String? @unique
@@ -346,6 +348,8 @@ model ConfigAudit {
 }
 
 model Branch {
+ contracts TeachingContract[]
+ peopleEvents PeopleEvent[]
  leads AdmissionLead[]
  assignments BranchAssignment[]
  resources CampusResource[]
@@ -384,6 +388,7 @@ model BranchRole {
 }
 
 model Classroom {
+ teachingSlots TeachingSlot[]
  id String @id @default(uuid())
  branchId String
  branch Branch @relation(fields:[branchId], references:[id],onDelete:Cascade)
@@ -396,6 +401,7 @@ model Classroom {
  @@index([teacherId])
 }
 model Seat {
+ pausedUntil DateTime? @db.Timestamptz
  active Boolean @default(true)
  classroomId String
  classroom Classroom @relation(fields:[classroomId], references:[id],onDelete:Cascade)
@@ -490,6 +496,9 @@ model AdmissionLead {
 }
 
 model CampusStudent {
+ userId String?
+ account User? @relation(fields:[userId],references:[id],onDelete:Restrict,onUpdate:NoAction)
+ @@unique([organizationId,userId])
  id String @id @default(uuid())
  organizationId String
  branchId String
@@ -498,4 +507,38 @@ model CampusStudent {
  createdAt DateTime @default(now()) @db.Timestamptz
  lead AdmissionLead @relation(fields:[organizationId,branchId,leadId],references:[organizationId,branchId,id],onDelete:NoAction,onUpdate:NoAction)
  @@unique([organizationId,branchId,leadId])
+}
+
+model TeachingContract {
+ id String @id @default(uuid())
+ branchId String
+ userId String
+ branch Branch @relation(fields:[branchId],references:[id],onDelete:NoAction,onUpdate:NoAction)
+ user User @relation(fields:[userId],references:[id],onDelete:NoAction,onUpdate:NoAction)
+ duty String
+ starts DateTime @db.Date
+ ends DateTime @db.Date
+ slots TeachingSlot[]
+ @@unique([branchId,userId,duty,starts])
+}
+
+model TeachingSlot {
+ id String @id @default(uuid())
+ contractId String
+ classroomId String
+ contract TeachingContract @relation(fields:[contractId],references:[id],onDelete:NoAction,onUpdate:NoAction)
+ classroom Classroom @relation(fields:[classroomId],references:[id],onDelete:NoAction,onUpdate:NoAction)
+ day DateTime @db.Date
+ @@unique([contractId,classroomId,day])
+}
+
+model PeopleEvent {
+ id String @id @default(uuid())
+ branchId String
+ branch Branch @relation(fields:[branchId],references:[id],onDelete:NoAction,onUpdate:NoAction)
+ actor String
+ action String
+ detail Json
+ at DateTime @default(now()) @db.Timestamptz
+ @@index([branchId,at])
 }

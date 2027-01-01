@@ -1,3 +1,4 @@
+import { PeopleController } from './people';
 import { AdmissionsController } from './admissions';
 import { EntitiesController } from './entities';
 import { Campus, CampusController } from './campus';
@@ -10,7 +11,7 @@ import { SettingsController } from './settings.controller';
 import { SettingsService } from './settings.service';
 @Module({
   imports: [StorageModule, IdentityModule],
-  controllers: [AdmissionsController, EntitiesController, CampusController, SettingsController, ControlsController],
+  controllers: [PeopleController, AdmissionsController, EntitiesController, CampusController, SettingsController, ControlsController],
   providers: [Campus, SettingsService, ControlsService, CardsGuard],
   exports: [Campus, ControlsService, CardsGuard],
 })

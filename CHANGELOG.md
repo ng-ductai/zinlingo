@@ -1,5 +1,9 @@
 # Zinlingo
 
+## [v6.22.0](https://github.com/ng-ductai/zinlingo/releases/tag/v6.22.0)
+
+Campus students and teaching assignments · [Jira Release](https://ngductai.atlassian.net/projects/LINGO/versions/10013/tab/release-report-all-issues) · [LINGO-453](https://ngductai.atlassian.net/browse/LINGO-453) · [LINGO-456](https://ngductai.atlassian.net/browse/LINGO-456) · [LINGO-458](https://ngductai.atlassian.net/browse/LINGO-458)
+
 ## [v6.21.0](https://github.com/ng-ductai/zinlingo/releases/tag/v6.21.0)
 
 Campus admissions CRM · [Jira Release](https://ngductai.atlassian.net/projects/LINGO/versions/10012/tab/release-report-all-issues) · [LINGO-452](https://ngductai.atlassian.net/browse/LINGO-452) · [LINGO-455](https://ngductai.atlassian.net/browse/LINGO-455) · [LINGO-459](https://ngductai.atlassian.net/browse/LINGO-459)

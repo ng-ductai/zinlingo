@@ -1,4 +1,8 @@
-# Zinlingo v6.21.0
+# Zinlingo v6.22.0
+
+LINGO-453, 456, 458 · Quản lý chi nhánh mở Hồ sơ học viên và phân công giảng dạy trong danh sách thành viên. Migration people sau admissions. GET/POST /api/v1/campus/:org/:branch/people. Mỗi tổ chức liên kết một hồ sơ cho mỗi tài khoản học viên. Bảo lưu từng lớp, hết hạn tự hiển thị lại. Quản lý duyệt chuyển lớp cùng cơ sở kèm lý do, giữ lịch sử nộp bài. Hợp đồng giáo viên và trợ giảng dùng tài khoản TEACHER theo từng cơ sở. Phân công tính theo ngày, gồm hai ngày biên, không tự cấp quyền giáo viên chính.
+
+## Zinlingo v6.21.0
 
 LINGO-452, 455, 459 · Quản lý chi nhánh mở Tuyển sinh trong danh sách thành viên. API GET/POST /api/v1/campus/:org/:branch/leads. Ghi nhận đồng ý tại lúc nhập, chống trùng theo cơ sở, nguồn và mã. Giao lịch cho giáo viên hoặc quản lý tại cơ sở. Giờ nhập theo máy, lưu UTC. Chuyển đổi tạo CampusStudent liên kết nguồn, chưa tạo tài khoản đăng nhập hay ghi danh lớp. Chạy migration admissions sau v6.20.
 
