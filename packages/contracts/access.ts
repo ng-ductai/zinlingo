@@ -20,6 +20,7 @@ export type AccessView = {
     id: string;
     name: string;
     organization: string;
+    organizationId?: string;
     timezone: string;
     suspended: boolean;
     role: string;

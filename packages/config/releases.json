@@ -1,5 +1,15 @@
 [
   {
+    "version": "6.21.0",
+    "title": "Campus admissions CRM",
+    "jira": 10012,
+    "issues": [
+      "LINGO-452",
+      "LINGO-455",
+      "LINGO-459"
+    ]
+  },
+  {
     "version": "6.20.0",
     "title": "Campus legal entities and branches",
     "jira": 10011,

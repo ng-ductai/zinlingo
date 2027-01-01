@@ -51,6 +51,7 @@ export class AccessQueries {
             id: row.id,
             name: row.name, timezone: row.timezone, suspended: row.suspended,
             organization: row.organization.name,
+            organizationId: row.organizationId,
             role,
             version: manage ? row.version : 0,
             directory: manage || !!policy,
