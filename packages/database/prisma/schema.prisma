@@ -305,6 +305,7 @@ model PlatformSettings {
  version Int @default(0)
 }
 model Organization {
+ entities LegalEntity[]
  campusSuspended Boolean @default(false)
  timezone String @default("Asia/Ho_Chi_Minh")
  version Int @default(0)
@@ -345,6 +346,7 @@ model ConfigAudit {
 }
 
 model Branch {
+ assignments BranchAssignment[]
  resources CampusResource[]
  @@unique([organizationId,id])
  timezone String @default("Asia/Ho_Chi_Minh")
@@ -438,4 +440,31 @@ model CampusResource {
  kind String
  branch Branch @relation(fields:[organizationId,branchId], references:[organizationId,id], onDelete:Restrict,onUpdate:NoAction)
  @@id([organizationId,branchId,kind,resourceKey])
+}
+
+model LegalEntity {
+ organizationId String
+ organization Organization @relation(fields:[organizationId],references:[id],onDelete:Restrict,onUpdate:NoAction)
+ id String @default(uuid())
+ name String
+ country String
+ registration String
+ currency String
+ assignments BranchAssignment[]
+ @@id([organizationId,id])
+ @@unique([organizationId,country,registration])
+}
+
+model BranchAssignment {
+ organizationId String
+ branchId String
+ entityId String
+ version Int
+ locale String
+ timezone String
+ changedBy String
+ changedAt DateTime @default(now()) @db.Timestamptz
+ branch Branch @relation(fields:[organizationId,branchId],references:[organizationId,id],onDelete:Restrict,onUpdate:NoAction)
+ entity LegalEntity @relation(fields:[organizationId,entityId],references:[organizationId,id],onDelete:Restrict,onUpdate:NoAction)
+ @@id([organizationId,branchId,version])
 }

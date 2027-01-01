@@ -46,3 +46,14 @@ Mọi bảng nghiệp vụ có organizationId. Dùng khóa ngoại ghép với o
 Thêm bảng song song và cờ theo tenant. Đối chiếu từng Branch với chủ thể vận hành, không tự suy đoán mã thuế hay đồng tiền. Backfill theo lô có checkpoint, kiểm tra liên kết mồ côi, số dư theo tiền, số dòng, quyền và kết quả shadow read. Thử hai tenant và hai múi giờ trước khi bật từng cơ sở. Nếu sai lệch, dừng ghi, giữ sự kiện chờ, quay lại luồng cũ và đối soát trước khi phát lại. Không xóa chứng từ đã phát hành.
 
 SQL mẫu kiểm tra ranh giới tenant, FK pháp nhân, chống trùng và cân sổ. Chưa cài kiểm soát kỳ hiệu lực, quyền cấp cơ sở, định khoản, chuyển đổi FX, tính thuế, hạn mức hoàn hay kết nối nhà cung cấp. Các điều kiện này nằm trong backlog.
+
+## API thử nghiệm v6.19–6.20
+
+Tiền tố /api/v1/campus/{org}. Máy chủ dùng User từ JWT và kiểm tra BranchRole đang hiệu lực với đúng cặp tổ chức và cơ sở. Membership của Settings chưa cấp quyền Campus. Role ứng dụng phải là NOSUPERUSER NOBYPASSRLS. Không cấp tài khoản SQL cho client. Chưa có adapter lưu file, cache hay consumer Campus chạy thực tế.
+
+- GET /{branch}/scope trả phạm vi hiện tại. Cơ sở hoặc Campus bị treo trả 403.
+- GET và POST /entities dành cho quản trị nền tảng. Ví dụ dữ liệu thử `{"name":"Demo","country":"VN","registration":"TEST-1","currency":"VND"}`. Hiện kiểm tra định dạng mã, chưa xác minh đăng ký thực hay chính sách quốc gia.
+- POST /{branch}/assignments chỉ quản trị nền tảng. Truyền entityId, version hiện tại của Branch, timezone IANA và locale. Ghi phiên bản mới và tăng version trong cùng giao dịch. Bản cũ trả 409.
+- GET /{branch}/assignments dành cho quản trị nền tảng hoặc quản lý đúng chi nhánh, trả tối đa 50 lần gán mới nhất.
+
+Trước rollout cần kiểm tra role thật, backfill và giao diện quản trị. Không xóa dữ liệu khi rollback. Bản thử live-scope.sql dùng hai migration thật với bảng nền tối giản.

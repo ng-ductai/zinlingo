@@ -1,3 +1,4 @@
+import { EntitiesController } from './entities';
 import { Campus, CampusController } from './campus';
 import { ControlsService } from './controls.service';
 import { ControlsController, CardsGuard } from './controls.controller';
@@ -8,7 +9,7 @@ import { SettingsController } from './settings.controller';
 import { SettingsService } from './settings.service';
 @Module({
   imports: [StorageModule, IdentityModule],
-  controllers: [CampusController, SettingsController, ControlsController],
+  controllers: [EntitiesController, CampusController, SettingsController, ControlsController],
   providers: [Campus, SettingsService, ControlsService, CardsGuard],
   exports: [Campus, ControlsService, CardsGuard],
 })
