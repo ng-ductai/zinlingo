@@ -1,4 +1,5 @@
 export type Room = {
+  syllabus?: Pick<import('./course').Course, 'title' | 'revision' | 'chapters'> | null;
   id: string;
   branchId: string;
   branch: string;

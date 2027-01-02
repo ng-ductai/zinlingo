@@ -1,5 +1,9 @@
 # Zinlingo
 
+## [v6.23.0](https://github.com/ng-ductai/zinlingo/releases/tag/v6.23.0)
+
+Campus courses, term access and waitlists · [Jira Release](https://ngductai.atlassian.net/projects/LINGO/versions/10014/tab/release-report-all-issues) · [LINGO-454](https://ngductai.atlassian.net/browse/LINGO-454) · [LINGO-457](https://ngductai.atlassian.net/browse/LINGO-457) · [LINGO-460](https://ngductai.atlassian.net/browse/LINGO-460)
+
 ## [v6.22.0](https://github.com/ng-ductai/zinlingo/releases/tag/v6.22.0)
 
 Campus students and teaching assignments · [Jira Release](https://ngductai.atlassian.net/projects/LINGO/versions/10013/tab/release-report-all-issues) · [LINGO-453](https://ngductai.atlassian.net/browse/LINGO-453) · [LINGO-456](https://ngductai.atlassian.net/browse/LINGO-456) · [LINGO-458](https://ngductai.atlassian.net/browse/LINGO-458)

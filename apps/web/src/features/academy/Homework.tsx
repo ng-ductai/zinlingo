@@ -48,6 +48,7 @@ export function Homework({
           <h3>
             {r.branch} · {r.name}
           </h3>
+          {r.syllabus && <Syllabus data={r.syllabus} lessons={lessons} lang={lang} start={start} />}
           {!r.work.length && <p>{t.empty}</p>}
           {r.work.map((w) => {
             const lesson = lessons.find((l) => l.edition === w.editionId);
@@ -90,4 +91,21 @@ export function Homework({
       ))}
     </section>
   );
+}
+
+function Syllabus({ data, lessons, lang, start }: {
+  data: NonNullable<Room['syllabus']>; lessons: Lesson[]; lang: 'vi' | 'en'; start: (l: Lesson) => void;
+}) {
+  return <details>
+    <summary>{data.title} · v{data.revision}</summary>
+    {data.chapters.map((chapter, i) => <section key={i}>
+      <h4>{chapter.title}</h4>
+      {chapter.lessons.map(step => {
+        const lesson = lessons.find(l => l.id === step.key);
+        return lesson && <Button key={step.key} onClick={() => start(lesson)}>
+          {lang === 'vi' ? lesson.vi : lesson.title}
+        </Button>;
+      })}
+    </section>)}
+  </details>;
 }

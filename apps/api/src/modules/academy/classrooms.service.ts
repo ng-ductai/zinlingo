@@ -1,3 +1,4 @@
+import { reserve } from './term-seats';
 import type { Prisma } from '@prisma/client';
 import { summarize } from '../../../../../packages/contracts/analytics';
 import { ConflictException, ForbiddenException, Injectable } from '@nestjs/common';
@@ -88,6 +89,7 @@ export class ClassroomsService {
             branchId: r.branchId,
             branch: r.branch.name,
             name: r.name,
+            syllabus: r.syllabus as Room["syllabus"],
             teacher: r.teacher?.username ?? null,
             student,
             work: r.homework.map((h) => ({
@@ -199,11 +201,8 @@ export class ClassroomsService {
           });
         else {
           const key = { classroomId, userId: target.userId };
-          await tx.seat.upsert({
-            where: { classroomId_userId: key },
-            create: { ...key, active: c.active },
-            update: { active: c.active },
-          });
+          if (c.active) await reserve(tx, classroomId, target.userId, false);
+          else await tx.seat.updateMany({ where: key, data: { active: false } });
         }
         return { ok: true };
       }
@@ -255,5 +254,8 @@ export class ClassroomsService {
 }
 
 function availableSeat() {
-  return { active: true, OR: [{ pausedUntil: null }, { pausedUntil: { lte: new Date() } }] };
+  const now = new Date();
+  return { active: true, classroom: { OR: [
+    { capacity: null }, { opensAt: { lte: now }, closesAt: { gt: now } },
+  ] }, OR: [{ pausedUntil: null }, { pausedUntil: { lte: new Date() } }] };
 }

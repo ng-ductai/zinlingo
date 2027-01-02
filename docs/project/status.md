@@ -1,4 +1,10 @@
-# Zinlingo v6.22.0
+# Zinlingo v6.23.0
+
+LINGO-454, 457, 460 · Sau migration terms, quản lý cơ sở mở Đào tạo trong danh sách thành viên. GET/POST /api/v1/campus/:org/:branch/terms. Chọn khóa đã có nội dung, giờ máy đổi thành UTC. Mỗi kỳ dùng một lớp mới và chụp tiêu đề, phiên bản, chương cùng mã bài. Nội dung luyện tập công khai theo mã bài hiện hành. Lượt học cũ giữ kết quả riêng.
+
+Ghi danh trước ngày mở được phép. Bảo lưu giữ chỗ. Khi hết chỗ, ghi danh mới vào hàng chờ. Quản lý xác nhận người đầu hàng khi có chỗ, không tự động nhận. API lớp cũ và chuyển lớp trả 409 nếu hết chỗ hoặc vượt hàng. Quyền lớp và nộp bài từ ngày mở đến trước ngày kết thúc. Khóa tự học và lịch sử cá nhân độc lập. Lớp cũ giữ thời hạn và sĩ số không giới hạn.
+
+## Zinlingo v6.22.0
 
 LINGO-453, 456, 458 · Quản lý chi nhánh mở Hồ sơ học viên và phân công giảng dạy trong danh sách thành viên. Migration people sau admissions. GET/POST /api/v1/campus/:org/:branch/people. Mỗi tổ chức liên kết một hồ sơ cho mỗi tài khoản học viên. Bảo lưu từng lớp, hết hạn tự hiển thị lại. Quản lý duyệt chuyển lớp cùng cơ sở kèm lý do, giữ lịch sử nộp bài. Hợp đồng giáo viên và trợ giảng dùng tài khoản TEACHER theo từng cơ sở. Phân công tính theo ngày, gồm hai ngày biên, không tự cấp quyền giáo viên chính.
 

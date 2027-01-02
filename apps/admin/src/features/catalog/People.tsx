@@ -9,6 +9,7 @@ type RecordSet = {
     slots: { id: string; classroomId: string; day: string }[] }[];
   history: { id: string; action: string; at: string; detail: Record<string,string> }[];
 };
+const historyLabels: Record<string,string> = { open: 'Mở lớp', reserve: 'Đăng ký', remove: 'Rút tên' };
 const labels: Record<string,string> = {
   link: 'Liên kết', pause: 'Bảo lưu', transfer: 'Chuyển lớp', contract: 'Hợp đồng', assign: 'Phân công',
 };
@@ -61,7 +62,7 @@ function Records({ data, save }: { data: RecordSet; save: (body: object) => void
       {s.day.slice(0,10)} · {c.user.username} · {c.duty} · {data.rooms.find(x => x.id === s.classroomId)?.name}
     </p>))}
     <details><summary>50 thao tác gần nhất</summary>
-      {data.history.map(h => <p key={h.id}>{new Date(h.at).toLocaleString('vi-VN')} · {labels[h.action]} ·
+      {data.history.map(h => <p key={h.id}>{new Date(h.at).toLocaleString('vi-VN')} · {labels[h.action] || historyLabels[h.action]} ·
         {h.detail.username || data.students.find(s => s.id === h.detail.student)?.lead.name}
         {' '}{h.detail.reason || h.detail.day || h.detail.until}</p>)}
     </details>
