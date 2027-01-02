@@ -1,5 +1,15 @@
 [
   {
+    "version": "6.23.0",
+    "title": "Campus courses, term access and waitlists",
+    "jira": 10014,
+    "issues": [
+      "LINGO-454",
+      "LINGO-457",
+      "LINGO-460"
+    ]
+  },
+  {
     "version": "6.22.0",
     "title": "Campus students and teaching assignments",
     "jira": 10013,

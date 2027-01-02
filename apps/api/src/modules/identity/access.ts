@@ -141,11 +141,13 @@ export class AccessService {
           where: { branchId, teacherId: userId },
           data: { teacherId: null },
         });
-      if (old === 'STUDENT')
+      if (old === 'STUDENT') {
+        await tx.waitEntry.deleteMany({ where: { userId, classroom: { branchId } } });
         await tx.seat.updateMany({
           where: { userId, classroom: { branchId } },
           data: { active: false },
         });
+      }
       if (role === null) await tx.branchRole.delete({ where });
       else
         await tx.branchRole.upsert({

@@ -436,6 +436,41 @@ await edit('archive', 13);
   await grant(admin, 201, 5, null, credentials.username);
   assert.deepEqual(await rooms(a), []);
   await report(a, 403);
+  // Term seats share a branch lock with transfers and the original classroom API.
+  const peerName = 'p_' + randomUUID().slice(0,8);
+  const peer = (await call('register', 201, '', { username: peerName, password: randomUUID() })).cookie;
+  await grant(admin, 201, 6, 'BRANCH_MANAGER', credentials.username);
+  await grant(admin, 201, 7, 'STUDENT', peerName);
+  const courseInput = { locale: 'en', slug: 'course-' + randomUUID(), title: 'Starter',
+    chapters: [{ title: 'One', lessons: [{ key: 'A1-1', requires: [] }] }] };
+  const course = (await call('admin/courses', 201, admin, courseInput)).data;
+  const terms = campus + '/' + first.id + '/terms';
+  const openTerm = { action: 'open', course: course.id, revision: 1, name: 'January', capacity: 1,
+    start: new Date(Date.now()-60000).toISOString(), end: new Date(Date.now()+86400000).toISOString() };
+  await call(terms, 403, peer, openTerm);
+  await call(terms.replace(first.id, second.id), 403, a, openTerm);
+  const term = (await call(terms, 201, a, openTerm)).data.id;
+  const register = username => call(terms, 201, a, { action: 'reserve', room: term, username });
+  const both = await Promise.all([register(username),register(peerName)]);
+  assert.deepEqual(both.map(x => x.data.status).sort(), ['enrolled','waiting']);
+  const [winner,waiter] = both[0].data.status === 'enrolled' ? [username,peerName] : [peerName,username];
+  const account = name => name === username ? teacher : peer;
+  await send(admin, { ...seat, classroomId: term, username: waiter }, 409);
+  assert.equal((await register(waiter)).data.status, 'waiting');
+  await call('admin/courses', 201, admin, { ...courseInput, title: 'Updated', id: course.id, revision: 1 });
+  await call(terms, 409, a, { ...openTerm, name: 'Stale' });
+  const classroom = async name => (await rooms(account(name))).find(row => row.id === term);
+  assert.equal((await classroom(winner)).syllabus.title, 'Starter');
+  assert.equal(await classroom(waiter), undefined);
+  await call(terms, 201, a, { action: 'remove', room: term, username: winner });
+  assert.equal((await register(waiter)).data.status, 'enrolled');
+  assert.equal(await classroom(winner), undefined);
+  assert.equal((await classroom(waiter)).syllabus.revision, 1);
+  const future = (await call(terms, 201, a, { ...openTerm, revision: 2, name: 'Future',
+    start: new Date(Date.now()+3600000).toISOString() })).data.id;
+  await call(terms, 201, a, { action: 'reserve', room: future, username: winner });
+  assert(!(await rooms(account(winner))).some(row => row.id === future));
+  console.log('PASS revision snapshots, last seat, waitlist and term visibility');
   console.log(
     'PASS scoped analytics, classroom isolation, delegation, submissions and removal'
   );

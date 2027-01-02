@@ -1,3 +1,4 @@
+import { reserve } from '../academy/term-seats';
 import { Body, ConflictException, Controller, ForbiddenException, Get, Param, Post, Req, UseGuards } from '@nestjs/common';
 import { AuthGuard } from '@nestjs/passport';
 import { Prisma } from '@prisma/client';
@@ -123,6 +124,6 @@ export class PeopleController {
     const moved = await tx.seat.updateMany({ where: { ...where,
       OR: [{ pausedUntil: null }, { pausedUntil: { lte: new Date() } }] }, data: { active: false } });
     if (!moved.count) throw new ConflictException();
-    await tx.seat.upsert({ where: { classroomId_userId: dest }, create: dest, update: { active: true, pausedUntil: null } });
+    await reserve(tx, cmd.target, userId, false);
   }
 }

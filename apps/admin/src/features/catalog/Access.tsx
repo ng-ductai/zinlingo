@@ -1,3 +1,4 @@
+import { Terms } from './Terms';
 import { People } from './People';
 import { Admissions } from './Admissions';
 import { Profile } from './Profile';
@@ -171,6 +172,7 @@ function Roster({ branch }: { branch: Branch }) {
     )}
     {branch.role === 'BRANCH_MANAGER' && branch.organizationId && <Admissions key={branch.id} org={branch.organizationId} branch={branch.id} />}
     {branch.role === 'BRANCH_MANAGER' && branch.organizationId && <People key={'people-' + branch.id} org={branch.organizationId} branch={branch.id} />}
+    {branch.role === 'BRANCH_MANAGER' && branch.organizationId && <Terms org={branch.organizationId} branch={branch.id} />}
     {branch.role !== 'STUDENT' && <Classrooms branch={{ ...branch, members }} />}
   </>;
 }
