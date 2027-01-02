@@ -1,3 +1,4 @@
+import { Schedule } from './Schedule';
 import React, { useState } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { api } from '../../../../../packages/api-client';
@@ -70,6 +71,7 @@ export function Terms({ org, branch }: { org: string; branch: string }) {
         <button>Mở lớp</button>
       </form>
       {save.isError && <p role="alert">Kiểm tra thời hạn, tên lớp, tài khoản và phiên bản giáo trình.</p>}
+      <Schedule key={path} path={'campus/' + org + '/' + branch + '/schedule'} rooms={data.rooms} />
       {data.rooms.map(room => <Roster key={room.id} room={room} save={save.mutate} />)}
     </fieldset>}
   </details>;

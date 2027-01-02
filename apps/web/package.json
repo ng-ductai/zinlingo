@@ -17,5 +17,5 @@
     "tailwindcss": "^4.1.0",
     "@tailwindcss/postcss": "^4.1.0"
   },
-  "version": "6.23.0"
+  "version": "6.24.0"
 }

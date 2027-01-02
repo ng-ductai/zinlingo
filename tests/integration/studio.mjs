@@ -474,4 +474,37 @@ await edit('archive', 13);
   console.log(
     'PASS scoped analytics, classroom isolation, delegation, submissions and removal'
   );
+  {
+  await grant(admin, 201, 8, 'TEACHER');
+  const calendar = campus + '/' + first.id + '/schedule';
+  const timetable = async () => (await call(calendar, 200, a)).data;
+  await call(calendar, 403, peer);
+  const initial = await timetable();
+  const classId = (await call(terms,201,a,{ ...openTerm, revision: 2, name: 'Timetable',
+    start: '2027-01-01T00:00:00Z', end: '2099-02-01T00:00:00Z' })).data.id;
+  const booking = { action: 'book', classId, contract: initial.contracts[0].id,
+    room: 'A1', local: '2027-01-12T12:00', minutes: 45, weeks: 2, token: randomUUID() };
+  await call(calendar,403,peer,booking);
+  const requests = [booking,{ ...booking, token: randomUUID() }];
+  const raced = await Promise.all(requests.map(body => fetch(base+calendar, { method: 'POST',
+    headers: { cookie: a, origin: 'http://localhost:3000', 'Content-Type':'application/json' },
+    body: JSON.stringify(body) })));
+  assert.deepEqual(raced.map(x => x.status).sort(),[201,409]);
+  const won = raced.findIndex(x => x.status === 201);
+  const booked = await raced[won].json();
+  assert.deepEqual((await call(calendar,201,a,requests[won])).data, booked);
+  await call(calendar,409,a,{ ...requests[won], room: 'A2' });
+  assert.equal((await timetable()).lessons.length,2);
+  const move = { action:'move', token:randomUUID(), id:booked.ids[0], revision:1,
+    local:'2027-01-13T12:00', minutes:45, room:'B1' };
+  await call(calendar,201,a,move);
+  await call(calendar,201,a,move);
+  await call(calendar,409,a,{ ...move, token:randomUUID() });
+  const cancel = { action:'cancel', token:randomUUID(), id:move.id, revision:2 };
+  await call(calendar,201,a,cancel);
+  await call(calendar,201,a,cancel);
+  const finalCalendar = await timetable();
+  assert.equal(finalCalendar.notices.length,2);
+  assert.deepEqual(finalCalendar.lessons.filter(x => !x.cancelled).map(x => x.id),[booked.ids[1]]);
+  }
 }

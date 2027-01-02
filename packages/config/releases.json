@@ -1,5 +1,16 @@
 [
   {
+    "version": "6.24.0",
+    "title": "Campus timetable and concurrency controls",
+    "jira": 10015,
+    "issues": [
+      "LINGO-463",
+      "LINGO-466",
+      "LINGO-469",
+      "LINGO-504"
+    ]
+  },
+  {
     "version": "6.23.0",
     "title": "Campus courses, term access and waitlists",
     "jira": 10014,
