@@ -1,5 +1,6 @@
 import { BadRequestException, ConflictException, ForbiddenException, HttpException, Injectable } from '@nestjs/common';
 import { randomUUID } from 'node:crypto';
+import type { Prisma } from '@prisma/client';
 import { z } from 'zod';
 import type { Actor } from '../identity/auth';
 import { Campus } from '../settings/campus';
@@ -20,6 +21,7 @@ const schema = z.discriminatedUnion('action', [
   z.object({ ...existing, action: z.literal('move'), ...timing }).strict(),
   z.object({ ...existing, action: z.literal('cancel') }).strict(),
 ]);
+type TimedCommand = Exclude<z.infer<typeof schema>, { action: 'cancel' }>;
 type Lesson = { id: string; class: string; contract: string; revision: number };
 
 @Injectable()
@@ -81,29 +83,7 @@ export class ScheduleService {
           await tx.$executeRaw`UPDATE "CampusSession" SET cancelled=true,revision=revision+1 WHERE id=${c.id} AND branch=${branch}`;
           ids.push(c.id);
         } else {
-          const classId = c.action === 'book' ? c.classId : target!.class;
-          const contract = c.action === 'book' ? c.contract : target!.contract;
-          const term = await tx.classroom.findFirst({ where: { id: classId, branchId: branch } });
-          const staff = await tx.teachingContract.findFirst({ where: { id: contract, branchId: branch, duty: 'TEACHER' } });
-          if (!term?.opensAt || !term.closesAt || !staff || !await tx.branchRole.findFirst({
-            where: { branchId: branch, userId: staff.userId, role: 'TEACHER' } })) throw new ForbiddenException();
-          const times = scheduleTimes(c.local,site.timezone,c.action === 'book' ? c.weeks : 1,c.choice);
-          if (!times.length) throw new BadRequestException('Check local time and DST');
-          const day = new Intl.DateTimeFormat('sv-SE',{ timeZone: site.timezone });
-          for (const start of times) {
-            const end = new Date(+start + c.minutes*60000);
-            if (start < term.opensAt || end > term.closesAt || day.format(start) < staff.starts.toISOString().slice(0,10)
-              || day.format(+end-1) > staff.ends.toISOString().slice(0,10)) throw new ConflictException();
-            const key = c.action === 'book' ? randomUUID() : c.id;
-            if (c.action === 'book') {
-              await tx.$executeRaw`INSERT INTO "CampusSession"(id,org,branch,class,contract,teacher,room,starts,ends)
-                VALUES(${key},${org},${branch},${classId},${contract},${staff.userId},${c.room},${start},${end})`;
-            } else {
-              await tx.$executeRaw`UPDATE "CampusSession" SET room=${c.room},starts=${start},ends=${end},revision=revision+1
-                WHERE id=${key} AND branch=${branch}`;
-            }
-            ids.push(key);
-          }
+          ids.push(...await this.place(tx,org,branch,site.timezone,c,target));
         }
         await tx.$executeRaw`INSERT INTO "ScheduleAction"(org,branch,actor,token,payload,result)
           VALUES(${org},${branch},${actor},${c.token},${payload}::jsonb,${JSON.stringify({ids})}::jsonb)`;
@@ -113,5 +93,34 @@ export class ScheduleService {
       if ((e as {meta?:{code?:string}})?.meta?.code === '23P01') throw new ConflictException();
       throw e;
     }
+  }
+
+  private async place(tx: Prisma.TransactionClient, org: string, branch: string, timezone: string,
+    c: TimedCommand, target: Lesson | undefined) {
+    const ids: string[] = [];
+    const classId = c.action === 'book' ? c.classId : target!.class;
+    const contract = c.action === 'book' ? c.contract : target!.contract;
+    const term = await tx.classroom.findFirst({ where: { id: classId, branchId: branch } });
+    const staff = await tx.teachingContract.findFirst({ where: { id: contract, branchId: branch, duty: 'TEACHER' } });
+    if (!term?.opensAt || !term.closesAt || !staff || !await tx.branchRole.findFirst({
+      where: { branchId: branch, userId: staff.userId, role: 'TEACHER' } })) throw new ForbiddenException();
+    const times = scheduleTimes(c.local,timezone,c.action === 'book' ? c.weeks : 1,c.choice);
+    if (!times.length) throw new BadRequestException('Check local time and DST');
+    const day = new Intl.DateTimeFormat('sv-SE',{ timeZone: timezone });
+    for (const start of times) {
+      const end = new Date(+start + c.minutes*60000);
+      if (start < term.opensAt || end > term.closesAt || day.format(start) < staff.starts.toISOString().slice(0,10)
+        || day.format(+end-1) > staff.ends.toISOString().slice(0,10)) throw new ConflictException();
+      const key = c.action === 'book' ? randomUUID() : c.id;
+      if (c.action === 'book') {
+        await tx.$executeRaw`INSERT INTO "CampusSession"(id,org,branch,class,contract,teacher,room,starts,ends)
+          VALUES(${key},${org},${branch},${classId},${contract},${staff.userId},${c.room},${start},${end})`;
+      } else {
+        await tx.$executeRaw`UPDATE "CampusSession" SET room=${c.room},starts=${start},ends=${end},revision=revision+1
+          WHERE id=${key} AND branch=${branch}`;
+      }
+      ids.push(key);
+    }
+    return ids;
   }
 }
