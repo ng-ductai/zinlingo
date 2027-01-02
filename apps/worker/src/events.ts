@@ -2,6 +2,7 @@ import { PrismaClient } from '@prisma/client';
 import { Queue, Worker } from 'bullmq';
 import {
   completed,
+  noticeKind, campusNotice, type CampusNotice,
   completion,
   retryDelay,
   type EventBus,
@@ -25,12 +26,24 @@ export function startEvents(db: PrismaClient) {
       });
     },
   };
-  const consumer = new Worker<Completion>(
+  const consumer = new Worker<Completion | CampusNotice>(
     name,
     async (job) => {
       const e = job.data;
-      if (e.kind !== completed || job.id !== e.id)
-        throw Error('Unsupported event');
+      if(job.id!==e.id) throw Error('Unsupported event');
+      if(e.kind===noticeKind) {
+        const n=campusNotice(e.id,e.org,e.branch,e.student,e.session,e.action);
+        await db.$transaction(async tx=>{
+          const receipt=await tx.consumedEvent.createMany({data:[{id:n.id}],skipDuplicates:true});
+          if(!receipt.count) return;
+          await tx.$queryRaw`SELECT set_config('campus.org',${n.org},true),set_config('campus.branch',${n.branch},true)`;
+          await tx.$executeRaw`INSERT INTO "CampusNotice"(id,org,branch,student,session,action)
+            VALUES(${n.id},${n.org},${n.branch},${n.student},${n.session},${n.action}) ON CONFLICT(id) DO NOTHING`;
+        });
+        log('worker',{event:'campus.notice.delivered'});
+        return;
+      }
+      if(e.kind!==completed) throw Error('Unsupported event');
       const { day, mode } = completion(e.id, e.day, e.mode);
       await db.$transaction(async (tx) => {
         const receipt = await tx.consumedEvent.createMany({
@@ -60,14 +73,19 @@ export function startEvents(db: PrismaClient) {
       let delay = 1000;
       try {
         const rows = await db.outbox.findMany({
-          where: { sentAt: null, kind: completed },
+          where: { sentAt: null, kind: { in:[completed,noticeKind] } },
           orderBy: { createdAt: 'asc' },
           take: 50,
         });
         for (const row of rows) {
           if (stopped) break;
-          const payload = row.payload as { day: string; mode: string };
-          await bus.publish(completion(row.id, payload.day, payload.mode));
+          if(row.kind===noticeKind) {
+            const n=row.payload as unknown as CampusNotice;
+            await bus.publish(campusNotice(row.id,n.org,n.branch,n.student,n.session,n.action));
+          } else {
+            const payload=row.payload as {day:string;mode:string};
+            await bus.publish(completion(row.id,payload.day,payload.mode));
+          }
           await db.outbox.updateMany({
             where: { id: row.id, sentAt: null },
             data: { sentAt: new Date() },

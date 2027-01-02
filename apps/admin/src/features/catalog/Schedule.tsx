@@ -1,3 +1,4 @@
+import { Attendance } from './Attendance';
 import React, { useState } from 'react';
 import { useMutation, useQuery } from '@tanstack/react-query';
 import { api } from '../../../../../packages/api-client';
@@ -53,6 +54,7 @@ export function Schedule({ path, rooms }: { path:string; rooms:{ id:string; name
           save.mutate({ action:'cancel', id:l.id, revision:l.revision, token:crypto.randomUUID() }); }}>Hủy buổi</button>
       </>}
     </article>)}
+    <Attendance path={path.replace(/schedule$/,'attendance')} lessons={data.lessons} zone={data.timezone} />
     <strong>Thông báo gần đây</strong>
     {data.notices.map(n=><div key={n.created+n.id}>{time(n.created)} · {n.action==='move'?'Dời':'Hủy'} buổi
       {' '}{rooms.find(x=>x.id===data.lessons.find(l=>l.id===n.id)?.class)?.name}</div>)}

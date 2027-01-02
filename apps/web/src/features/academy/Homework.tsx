@@ -1,3 +1,4 @@
+import { MyAttendance } from './MyAttendance';
 import React from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { api } from '../../../../../packages/api-client';
@@ -37,9 +38,10 @@ export function Homework({
   const { rooms, save } = useHomework(user);
   const enrolled = rooms.data?.filter((r) => r.student);
   if (rooms.isError) return <p role="alert">{t.error}</p>;
-  if (!enrolled?.length) return null;
+  if (!enrolled?.length) return <MyAttendance user={user} lang={lang} />;
   return (
     <section className="box stack">
+      <MyAttendance user={user} lang={lang} />
       <h2>{t.title}</h2>
       <p>{t.hint}</p>
       {save.isError && <p role="alert">{t.error}</p>}
