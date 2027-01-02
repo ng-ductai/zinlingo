@@ -1,7 +1,8 @@
 import { PGlite } from '@electric-sql/pglite';
+import { btree_gist } from '@electric-sql/pglite/contrib/btree_gist';
 import { readFileSync, readdirSync } from 'node:fs';
 import assert from 'node:assert/strict';
-const db = new PGlite();
+const db = new PGlite({ extensions: { btree_gist } });
 const dir = 'packages/database/prisma/migrations/';
 try {
   for (const name of readdirSync(dir)

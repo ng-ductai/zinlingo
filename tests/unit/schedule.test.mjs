@@ -1,0 +1,11 @@
+import { strict as assert } from 'node:assert';
+import { scheduleTimes } from '../../apps/api/src/modules/academy/schedule-times.ts';
+const iso = (...args) => scheduleTimes(...args).map(date => date.toISOString());
+assert.deepEqual(iso('2027-03-14T02:30','America/New_York',1),[]);
+assert.deepEqual(iso('2027-11-07T01:30','America/New_York',1),[]);
+assert.deepEqual(iso('2027-11-07T01:30','America/New_York',1,'early'),['2027-11-07T05:30:00.000Z']);
+assert.deepEqual(iso('2027-11-07T01:30','America/New_York',1,'late'),['2027-11-07T06:30:00.000Z']);
+assert.deepEqual(iso('2027-03-07T09:00','America/New_York',2),['2027-03-07T14:00:00.000Z','2027-03-14T13:00:00.000Z']);
+assert.deepEqual(iso('2027-01-12T12:00','Asia/Ho_Chi_Minh',1),['2027-01-12T05:00:00.000Z']);
+assert.deepEqual(iso('2027-02-30T12:00','Asia/Ho_Chi_Minh',1),[]);
+console.log('PASS 7 schedule time cases');

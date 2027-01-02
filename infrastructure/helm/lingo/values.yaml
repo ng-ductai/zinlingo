@@ -1,5 +1,5 @@
 registry: ghcr.io/ng-ductai
-tag: "6.23.0"
+tag: "6.24.0"
 pullPolicy: IfNotPresent
 apiSecret: lingo-api-env
 workerSecret: lingo-worker-env

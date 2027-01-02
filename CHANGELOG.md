@@ -1,5 +1,9 @@
 # Zinlingo
 
+## [v6.24.0](https://github.com/ng-ductai/zinlingo/releases/tag/v6.24.0)
+
+Campus timetable and concurrency controls · [Jira Release](https://ngductai.atlassian.net/projects/LINGO/versions/10015/tab/release-report-all-issues) · [LINGO-463](https://ngductai.atlassian.net/browse/LINGO-463) · [LINGO-466](https://ngductai.atlassian.net/browse/LINGO-466) · [LINGO-469](https://ngductai.atlassian.net/browse/LINGO-469) · [LINGO-504](https://ngductai.atlassian.net/browse/LINGO-504)
+
 ## [v6.23.0](https://github.com/ng-ductai/zinlingo/releases/tag/v6.23.0)
 
 Campus courses, term access and waitlists · [Jira Release](https://ngductai.atlassian.net/projects/LINGO/versions/10014/tab/release-report-all-issues) · [LINGO-454](https://ngductai.atlassian.net/browse/LINGO-454) · [LINGO-457](https://ngductai.atlassian.net/browse/LINGO-457) · [LINGO-460](https://ngductai.atlassian.net/browse/LINGO-460)
