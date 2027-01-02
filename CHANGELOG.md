@@ -1,5 +1,9 @@
 # Zinlingo
 
+## [v6.25.0](https://github.com/ng-ductai/zinlingo/releases/tag/v6.25.0)
+
+Campus attendance, makeup and event delivery · [Jira Release](https://ngductai.atlassian.net/projects/LINGO/versions/10016/tab/release-report-all-issues) · [LINGO-465](https://ngductai.atlassian.net/browse/LINGO-465) · [LINGO-468](https://ngductai.atlassian.net/browse/LINGO-468) · [LINGO-471](https://ngductai.atlassian.net/browse/LINGO-471) · [LINGO-505](https://ngductai.atlassian.net/browse/LINGO-505)
+
 ## [v6.24.0](https://github.com/ng-ductai/zinlingo/releases/tag/v6.24.0)
 
 Campus timetable and concurrency controls · [Jira Release](https://ngductai.atlassian.net/projects/LINGO/versions/10015/tab/release-report-all-issues) · [LINGO-463](https://ngductai.atlassian.net/browse/LINGO-463) · [LINGO-466](https://ngductai.atlassian.net/browse/LINGO-466) · [LINGO-469](https://ngductai.atlassian.net/browse/LINGO-469) · [LINGO-504](https://ngductai.atlassian.net/browse/LINGO-504)

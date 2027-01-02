@@ -1,3 +1,5 @@
+import { AttendanceController, MyAttendanceController } from './attendance.controller';
+import { AttendanceService } from './attendance.service';
 import { ScheduleController } from './schedule.controller';
 import { ScheduleService } from './schedule.service';
 import { TermsService } from './terms.service';
@@ -56,9 +58,9 @@ class GradingController {
   controllers: [
     ClassroomsController,
     AcademyController,
-    CoursesController, TermsController, ScheduleController,
+    CoursesController, TermsController, ScheduleController, AttendanceController, MyAttendanceController,
     GradingController,
   ],
-  providers: [ScheduleService, TermsService, ClassroomsService, AcademyService, CoursesService],
+  providers: [AttendanceService, ScheduleService, TermsService, ClassroomsService, AcademyService, CoursesService],
 })
 export class AcademyModule {}

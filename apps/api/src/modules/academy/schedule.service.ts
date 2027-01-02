@@ -78,6 +78,10 @@ export class ScheduleService {
           [target] = await tx.$queryRaw<Lesson[]>`SELECT id,class,contract,revision FROM "CampusSession"
             WHERE branch=${branch} AND id=${c.id} AND NOT cancelled`;
           if (!target || target.revision !== c.revision) throw new ConflictException();
+          const pinned = await tx.$queryRaw<unknown[]>`SELECT 1 FROM "AttendanceClosed" WHERE class=${target.class}
+            UNION ALL SELECT 1 FROM "AttendanceRecord" WHERE session=${target.id}
+            UNION ALL SELECT 1 FROM "MakeupPass" WHERE used=${target.id} LIMIT 1`;
+          if (pinned.length) throw new ConflictException('Attendance exists');
         }
         if (c.action === 'cancel') {
           await tx.$executeRaw`UPDATE "CampusSession" SET cancelled=true,revision=revision+1 WHERE id=${c.id} AND branch=${branch}`;
@@ -101,6 +105,8 @@ export class ScheduleService {
     const classId = c.action === 'book' ? c.classId : target!.class;
     const contract = c.action === 'book' ? c.contract : target!.contract;
     const term = await tx.classroom.findFirst({ where: { id: classId, branchId: branch } });
+    const closed = await tx.$queryRaw<unknown[]>`SELECT 1 FROM "AttendanceClosed" WHERE class=${classId}`;
+    if (closed.length) throw new ConflictException('Term closed');
     const staff = await tx.teachingContract.findFirst({ where: { id: contract, branchId: branch, duty: 'TEACHER' } });
     if (!term?.opensAt || !term.closesAt || !staff || !await tx.branchRole.findFirst({
       where: { branchId: branch, userId: staff.userId, role: 'TEACHER' } })) throw new ForbiddenException();

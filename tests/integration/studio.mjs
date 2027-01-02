@@ -506,5 +506,55 @@ await edit('archive', 13);
   const finalCalendar = await timetable();
   assert.equal(finalCalendar.notices.length,2);
   assert.deepEqual(finalCalendar.lessons.filter(x => !x.cancelled).map(x => x.id),[booked.ids[1]]);
+  // Attendance: exactly one result, a durable one-time makeup, correction history and close.
+  await call(terms,201,a,{action:'reserve',room:classId,username:peerName});
+  const makeupRoom=(await call(terms,201,a,{...openTerm,revision:2,name:'Makeup',capacity:2,
+    start:'2027-01-01T00:00:00Z',end:'2099-02-01T00:00:00Z'})).data.id;
+  const target=(await call(calendar,201,a,{...booking,classId:makeupRoom,room:'A2',
+    local:'2027-01-26T12:00',weeks:1,token:randomUUID()})).data.ids[0];
+  const att=campus+'/'+first.id+'/attendance';
+  const session=booked.ids[1];
+  const detail=async(id=session)=>(await call(att+'/'+id,200,a)).data;
+  const student=(await detail()).roster.find(x=>x.username===peerName).userId;
+  await call(att+'/'+session,403,peer);
+  await call(att+'/'+session,200,teacher);
+  const mark={action:'mark',session,student,status:'ABSENT',revision:0,token:randomUUID()};
+  await call(att,403,peer,mark);
+  const duplicate=await Promise.all(Array.from({length:8},()=>call(att,201,a,mark)));
+  assert(duplicate.every(x=>x.data.after.revision===1));
+  await call(att,409,a,{...mark,token:randomUUID()});
+  const correct={...mark,token:randomUUID(),status:'LATE',revision:1,reason:'Checked sign-in'};
+  await call(att,201,a,correct);
+  await call(att,409,a,{...correct,token:randomUUID()});
+  const absent={...correct,status:'ABSENT',revision:2,token:randomUUID()};
+  await call(att,201,a,absent);
+  const excuse={action:'excuse',session,student,revision:3,reason:'Approved',expires:'2099-01-31T00:00:00Z',token:randomUUID()};
+  await call(att,409,a,{...excuse,expires:'2000-01-01T00:00:00Z'});
+  await call(att,201,a,excuse);
+  const redeem={action:'redeem',session,student,target,token:randomUUID()};
+  await call(att,201,a,redeem);
+  await call(att,201,a,redeem);
+  await call(att,409,a,{...redeem,token:randomUUID()});
+  assert.equal((await detail(target)).roster[0].userId,student);
+  await call(att,201,a,{...mark,session:target,status:'PRESENT',token:randomUUID()});
+  const beforeClose=await detail();
+  assert.equal(beforeClose.records[0].status,'EXCUSED');
+  assert.equal(beforeClose.history.length,5);
+  await call(att,201,a,{action:'close',classId,token:randomUUID()});
+  assert((await detail()).closed);
+  await call(att,409,a,{...correct,revision:4,token:randomUUID()});
+  await call(calendar,409,a,{action:'cancel',id:session,revision:1,token:randomUUID()});
+  const begin=Date.now();
+  await Promise.all(Array.from({length:12},()=>detail()));
+  console.log('PASS attendance concurrency, replay, close, makeup; 12 reads ms',Date.now()-begin);
+  let personal;
+  for(let i=0;i<30;i++){
+    personal=(await call('attendance/me',200,peer)).data;
+    if(personal.notices.length>=6) break;
+    await new Promise(r=>setTimeout(r,1000));
+  }
+  assert.equal(personal.history.length,2);
+  assert.equal(personal.notices.length,6);
+  assert.equal((await call('attendance/me',200,teacher)).data.notices.length,0);
   }
 }
