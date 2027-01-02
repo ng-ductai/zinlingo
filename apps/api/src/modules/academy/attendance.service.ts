@@ -74,7 +74,7 @@ export class AttendanceService {
       WHERE session=${session} GROUP BY status`;
     try {
       const client = await bounded(this.db.jobs.client);
-      await bounded(client.set(key,JSON.stringify(data),'EX',30));
+      await bounded(client.set(key,JSON.stringify(data),{EX:30}));
     } catch { /* database remains authoritative */ }
     return data;
   }
