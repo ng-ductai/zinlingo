@@ -1,3 +1,4 @@
+import { TermsService } from './terms.service';
 import { TermsController } from './terms.controller';
 import { ClassroomsController } from './classrooms.controller';
 import { ClassroomsService } from './classrooms.service';
@@ -56,6 +57,6 @@ class GradingController {
     CoursesController, TermsController,
     GradingController,
   ],
-  providers: [ClassroomsService, AcademyService, CoursesService],
+  providers: [TermsService, ClassroomsService, AcademyService, CoursesService],
 })
 export class AcademyModule {}
