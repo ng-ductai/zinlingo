@@ -63,7 +63,7 @@ export class ClassroomsService {
                     { branchId: { in: ids('TEACHER') }, teacherId: userId },
                     {
                       branchId: { in: ids('STUDENT') },
-                      seats: { some: { userId, active: true } },
+                      seats: { some: { userId, ...availableSeat() } },
                     },
                   ],
                 } },
@@ -73,7 +73,7 @@ export class ClassroomsService {
             teacher: { select: { username: true } },
             homework: { include: { edition: { select: { key: true, active: true } } } },
             seats: {
-              where: { active: true },
+              where: availableSeat(),
               include: {
                 user: { select: { username: true } },
                 submissions: { select: { editionId: true, score: true } },
@@ -132,7 +132,7 @@ export class ClassroomsService {
               select: { editionId: true, edition: { select: { key: true } } },
             },
             seats: {
-              where: { active: true },
+              where: availableSeat(),
               select: {
                 user: { select: { username: true } },
                 submissions: {
@@ -229,7 +229,7 @@ export class ClassroomsService {
       }
       if (
         role !== 'STUDENT' ||
-        !(await tx.seat.count({ where: { classroomId, userId, active: true } }))
+        !(await tx.seat.count({ where: { classroomId, userId, ...availableSeat() } }))
       )
         throw new ForbiddenException();
       if (!(await tx.homework.count({ where: key }))) throw new ConflictException();
@@ -252,4 +252,8 @@ export class ClassroomsService {
       return run;
     });
   }
+}
+
+function availableSeat() {
+  return { active: true, OR: [{ pausedUntil: null }, { pausedUntil: { lte: new Date() } }] };
 }

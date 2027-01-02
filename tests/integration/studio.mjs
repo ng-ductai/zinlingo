@@ -332,8 +332,45 @@ await edit('archive', 13);
   await roster(first.id, -1, 400);
   assert.deepEqual((await call('access/summary', 200, teacher)).data.branches[0].members, []);
   await call('admin/overview', 403, a);
+  const staffPath = campus + '/' + first.id + '/people';
+  const staffRoom = (await call('classrooms', 201, admin, { action: 'create', branchId: first.id, name: 'Workshop' })).data.id;
+  for (const duty of ['TEACHER', 'ASSISTANT']) {
+    await call(staffPath, 201, a, { action: 'contract', username, duty, starts: '2027-01-01', ends: '2027-01-31' });
+    const contract = (await call(staffPath, 200, a)).data.contracts.find(c => c.duty === duty).id;
+    const slot = { action: 'assign', room: staffRoom, day: '2027-01-31', contract };
+    await call(staffPath, 201, a, slot);
+    await call(staffPath, 409, a, { ...slot, day: '2027-02-01' });
+  }
   await grant(a, 201, 2, 'STUDENT');
   assert.equal((await view(teacher))[0].role, 'STUDENT');
+  const people = campus + '/' + first.id + '/people';
+  const changeProfile = (data, status = 201) => call(people, status, a, data);
+  const student = converted.student.id;
+  await call(people, 403, teacher);
+  await call(people.replace(first.id, second.id), 403, a);
+  await changeProfile({ action: 'link', student, username });
+  await changeProfile({ action: 'link', student, username }, 409);
+  const makeRoom = async name => (await call('classrooms', 201, admin,
+    { action: 'create', branchId: first.id, name })).data.id;
+  const room = await makeRoom('Intake');
+  const target = await makeRoom('Advanced');
+  const roomSeat = { action: 'seat', classroomId: room, username, active: true };
+  await call('classrooms', 201, admin, roomSeat);
+  const pause = { action: 'pause', student, room, until: new Date(Date.now()+86400000).toISOString() };
+  await changeProfile(pause);
+  assert.equal((await call('classrooms', 200, teacher)).data.length, 0);
+  const move = { action: 'transfer', student, room, target, approved: true, reason: 'Level change' };
+  await changeProfile(move, 409);
+  await changeProfile({ ...pause, until: null });
+  await changeProfile({ ...move, approved: false }, 400);
+  const results = await Promise.all([move, move].map(async data => (await fetch(base + people, {
+    method: 'POST', headers: { cookie: a, origin: 'http://localhost:3000', 'Content-Type': 'application/json' },
+    body: JSON.stringify(data),
+  })).status));
+  assert.deepEqual(results.sort(), [201,409]);
+  assert.deepEqual((await call('classrooms', 200, teacher)).data.map(row => row.id), [target]);
+  await call('classrooms', 201, admin, { ...roomSeat, classroomId: target, active: false });
+  assert.equal((await call(people, 200, a)).data.history.filter(x => x.action === 'transfer').length, 1);
   await grant(admin, 201, 3, null, credentials.username);
   await call(scope, 403, a);
   await call(leads, 403, a);
